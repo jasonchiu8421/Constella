@@ -2,7 +2,7 @@
 
 Constella aims to make workplace AI fair to the people whose expertise makes it useful. It helps people work together through their own agents while protecting employee rights and company data.
 
-**Stage 2 complete.** [Team MVP specification](specs/spec.md) approved 2026-12-16 · [Eight-stage plan](work/README.md)
+**Stage 3 active.** [High-level design review](work/03-high-level-design/README.md) · [Eight-stage plan](work/README.md)
 
 - [Product definition](docs/product.md) and [governing principles](.specify/memory/constitution.md) — why we are building Constella.
 - [Team MVP specification](specs/spec.md) — approved requirements and acceptance scenarios.

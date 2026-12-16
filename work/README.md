@@ -8,7 +8,7 @@
 
 **2026-12-16 · Stage 2 complete.** Jason approved the [Team MVP specification](../specs/spec.md) as a whole. It establishes 100 functional and non-functional requirements and 38 acceptance scenarios under GPLv3.
 
-**Next: Stage 3 — High-level design.** Paused awaiting Jason's explicit go-ahead. Will define system responsibilities and boundaries in [docs/architecture.md](../docs/architecture.md).
+**2026-12-16 · Stage 3 active.** Jason approved the [five-step high-level design plan](03-high-level-design/README.md). Develop the working architecture document throughout the review. Publish system responsibilities and boundaries in [docs/architecture.md](../docs/architecture.md) only after whole-document approval.
 
 ## What to bring forward and when
 
@@ -29,7 +29,7 @@ When Jason authorizes a transition, update this plan, README and AGENTS together
 
 ## Documents and intermediate work
 
-The numbered folders contain intermediate work, not approved scope. Empty folders reserve names only. Keep review notes and draft diagrams with the stage; Git ignores only its `scratch/` exports and temporary extracts.
+The numbered folders contain intermediate work, not approved scope. Empty folders reserve names only. Keep review notes and draft diagrams with the stage; Git ignores only its `scratch/` exports and temporary extracts. State clearly upfront when creating a document whether it is for temporary working use or a durable intermediate record.
 
 Draft and revise in the active stage folder. Approval of individual points does not approve the document. Only when Jason approves the whole document, publish it to its output location, replacing any previous version. Keep one current approved specification in `specs/` with stable identifiers, sources and examples. Link to it rather than maintaining parallel copies. Keep cross-stage decisions in `docs/decisions/`.
 

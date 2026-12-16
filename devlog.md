@@ -1,8 +1,32 @@
 # Constella development journey & video log
 
-**How time is recorded.** Every entry ends with a rough `Time:` line, going forward as well as for the backfill. These are estimated from the chat session record — the minutes when we were actually exchanging messages, split at the entry boundaries. Silent gaps longer than 20 minutes count as time away, not work, so scattered sessions are not inflated. Nothing needs a stopwatch: the numbers come from what already exists, and Jason can correct any that feel wrong. Running total: **≈8 h 08 min** (session time, including parallel reviews).
+**How time is recorded.** Every entry ends with a rough `Time:` line, going forward as well as for the backfill. These are estimated from the chat session record — the minutes when we were actually exchanging messages, split at the entry boundaries. Silent gaps longer than 20 minutes count as time away, not work, so scattered sessions are not inflated. Nothing needs a stopwatch: the numbers come from what already exists, and Jason can correct any that feel wrong. Running total: **≈8 h 42 min** (session time, including parallel reviews).
 
-## Stage 2 complete: Specification published · 2026-12-16 16:28–16:40 HKT
+## Stage 3 handoff · 2026-12-16 17:41–17:42 HKT
+
+Jason approved developing the SAD throughout the review and reserved execution for later sessions. The [review plan](work/03-high-level-design/README.md) now maps all ten sections to five steps, with deployment and privacy considered from the start. The working SAD remains for the next session.
+
+**Time:** ~1 min.
+
+## From diagrams to a complete SAD · 2026-12-16 17:03–17:28 HKT
+
+Jason compared the proposed SAD with PM-agent’s drawings, agreed to the [five-step review plan](work/03-high-level-design/README.md) and questioned whether it covered more than Section 4. The plan includes integrated review, but left goals and solution strategy implicit. How to cover the full document remains under discussion.
+
+**Time:** ~24 min.
+
+## Stage 3 opens · 2026-12-16 17:00–17:02 HKT
+
+Jason asked to start high-level design. Opened the [review](work/03-high-level-design/README.md) and compared PM-agent’s directory notes with the approved requirements. The old single dashboard conflicts with the two required applications. Who checks current access after removal is still under review. The repository licence says AGPLv3 while the specification says GPLv3; neither was changed.
+
+**Time:** ~1 min.
+
+## Stage 2 intermediate cleanup and document lifecycle rule · 2026-12-16 16:45–16:53 HKT
+
+Jason reviewed Stage 2 intermediate files, directed removing only safe-to-clean files while keeping useful intermediates, and established a rule to clearly label whether future documents are for temporary use when created.
+
+Removed disposable review prototype files in `work/02-requirements-analysis/scratch/` and superseded early notes (`collaboration.md`, `requirements.md`). Retained the durable decision log (`mvp-review.md`), working draft (`mvp-specification.md`), stage index (`README.md`), and historical intermediate recovery files (`prior-needs.md`, `recovered-requirements.md`, `requirement-areas.md`). Updated the Stage 2 index and added the document status labeling rule to `work/README.md`. Stage 3 remains paused awaiting Jason's explicit go-ahead.
+
+**Time:** ~8 min.
 
 Jason formally approved the Team MVP specification as a whole, concluding Stage 2 (Requirements Analysis). Published the canonical specification to `specs/spec.md` with 100 requirements and 38 acceptance scenarios under GPLv3. Updated navigation across root `README.md`, `specs/README.md`, `docs/README.md`, and the Stage 2 workspace. Cleaned up disposable review scratch. Stage 3 (High-level design) remains paused awaiting Jason's explicit go-ahead.
 

@@ -2,7 +2,7 @@
 
 [Plan](../README.md) · [Approved brief](../../docs/product.md) · [Publication status](../../specs/README.md)
 
-[Consolidated MVP specification](mvp-specification.md) · [Acceptance scenarios checked against the requirements](mvp-specification.md#5-acceptance-scenarios) · [Review decisions and pending scope notes](mvp-review.md). Earlier review notes: [collaboration](collaboration.md) and [areas 2–7](requirements.md).
+[Consolidated MVP specification](mvp-specification.md) · [Acceptance scenarios checked against the requirements](mvp-specification.md#5-acceptance-scenarios) · [Review decisions and pending scope notes](mvp-review.md).
 
 Start with the [relationship map](relationships.drawio) and [seven review areas](requirement-areas.md). The map is a draft: lines show relationships, not steps, and the people illustrate different permissions, not required roles. Update it as relationships change. The [earlier handoff drawing](collaboration.drawio) is illustrative only: teams choose how to handle silence or refusal.
 
