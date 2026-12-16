@@ -1,0 +1,2 @@
+# Keep review material in Git; ignore disposable exports and extracts only.
+/work/*/scratch/

@@ -15,7 +15,7 @@ Parked until Stage 2. Do not use this in Stage 1. Read after independently outli
 
 ## Answers to recover without repeating the interview
 
-These are historical candidates, not new approvals. Source labels below are searchable in `../PM-agent/specs/requirements.md` from the Constella root. Check the [lookup rules](../plans/development.md#archive-boundary) before asking about a gap.
+These are historical candidates, not new approvals. Source labels below are searchable in `../PM-agent/specs/requirements.md` from the Constella root. Check the [lookup rules](../README.md#archive-boundary) before asking about a gap.
 
 | Topic | Previously stated outcome | Source label |
 |---|---|---|

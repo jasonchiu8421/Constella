@@ -1,15 +1,15 @@
-<<<<<<< HEAD
 # Constella
 
-**Active: Stage 1 — Product Definition.** Review the [product brief](spec.md) with Jason. The [development plan](plans/development.md) explains what to recover from PM-agent at each stage. Requirements analysis is paused.
+Constella aims to make workplace AI fair to the people whose expertise makes it useful. It helps people work together through their own agents while protecting employee rights and company data.
 
-[Development journey and video log](devlog.md) · Milestones and turning points, not a source of product approvals.
+**Stage 2 — [Resume requirements analysis](work/02-requirements-analysis/README.md)** · [Eight-stage plan](work/README.md)
+
+- [Product definition](docs/product.md) and [governing principles](.specify/memory/constitution.md) — why we are building Constella.
+- [Team MVP draft](work/02-requirements-analysis/mvp-specification.md) · [Publication status](specs/README.md)
+- [Development journey and video log](devlog.md) — history, not product approvals.
 
 ## Start a session
 
-> Follow AGENTS.md. Review the Stage 1 brief, recover any missing product intent from the archive first, and show me only what is still unclear. Ask one question at a time.
+Follow AGENTS.md. Read the brief and plan before resuming. Keep settled decisions intact.
 
 Constella is an independent Git repository. The sibling `../PM-agent/` folder is a read-only historical reference, not a dependency or source of current instructions.
-=======
-# Constella
->>>>>>> 7e6c50cff22e04f6ddc194cb489560be1784591b
