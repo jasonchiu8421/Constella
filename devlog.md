@@ -1,6 +1,12 @@
 # Constella development journey & video log
 
-**How time is recorded.** Every entry ends with a rough `Time:` line, going forward as well as for the backfill. These are estimated from the chat session record — the minutes when we were actually exchanging messages, split at the entry boundaries. Silent gaps longer than 20 minutes count as time away, not work, so scattered sessions are not inflated. Nothing needs a stopwatch: the numbers come from what already exists, and Jason can correct any that feel wrong. Running total: **≈7 h 56 min** (session time, including parallel reviews).
+**How time is recorded.** Every entry ends with a rough `Time:` line, going forward as well as for the backfill. These are estimated from the chat session record — the minutes when we were actually exchanging messages, split at the entry boundaries. Silent gaps longer than 20 minutes count as time away, not work, so scattered sessions are not inflated. Nothing needs a stopwatch: the numbers come from what already exists, and Jason can correct any that feel wrong. Running total: **≈8 h 08 min** (session time, including parallel reviews).
+
+## Stage 2 complete: Specification published · 2026-12-16 16:28–16:40 HKT
+
+Jason formally approved the Team MVP specification as a whole, concluding Stage 2 (Requirements Analysis). Published the canonical specification to `specs/spec.md` with 100 requirements and 38 acceptance scenarios under GPLv3. Updated navigation across root `README.md`, `specs/README.md`, `docs/README.md`, and the Stage 2 workspace. Cleaned up disposable review scratch. Stage 3 (High-level design) remains paused awaiting Jason's explicit go-ahead.
+
+**Time:** ~12 min.
 
 ## Licensing decision: GPLv3 · 2026-12-16 15:49–16:28 HKT
 

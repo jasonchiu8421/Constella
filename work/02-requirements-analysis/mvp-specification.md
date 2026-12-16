@@ -1,6 +1,6 @@
 # Constella team MVP — Software Requirements Specification
 
-Final draft for approval · 16 December 2026. Sections 3 and 4 contain the agreed requirements. Section 5 illustrates how to verify those requirements. The scenarios have been checked for consistency, not executed. Section 6 lists open decisions. Source notes marked C refer to confirmed requirements, not whole-document approval.
+Approved by Jason on 16 December 2026. Published as the current canonical specification in [specs/spec.md](../../specs/spec.md). Sections 3 and 4 contain the agreed requirements. Section 5 illustrates how to verify those requirements through acceptance scenarios. Section 6 lists open decisions and boundaries for later stages.
 
 ## 1. Scope
 

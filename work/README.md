@@ -6,7 +6,9 @@
 
 ## Current status
 
-**Stage 2 — Requirements analysis started 2026-12-13 at Jason’s request.** Open the [Stage 2 workspace](02-requirements-analysis/README.md). Use the [agreed grouping](02-requirements-analysis/requirement-areas.md) to review gaps and draft examples one area at a time. Start with [relationships](02-requirements-analysis/relationships.drawio): who can act for whom, what can they share, and what stays private? Use examples to test these boundaries. Teams choose their own procedures. Compare prior answers without repeating the product interview. The archive is read-only. Stage 3 requires separate approval.
+**2026-12-16 · Stage 2 complete.** Jason approved the [Team MVP specification](../specs/spec.md) as a whole. It establishes 100 functional and non-functional requirements and 38 acceptance scenarios under GPLv3.
+
+**Next: Stage 3 — High-level design.** Paused awaiting Jason's explicit go-ahead. Will define system responsibilities and boundaries in [docs/architecture.md](../docs/architecture.md).
 
 ## What to bring forward and when
 
@@ -15,7 +17,7 @@ At the start of each authorized stage, use Constella’s accepted outcomes to fr
 | Stage | Output | Reuse from PM-agent only at this stage |
 |---|---|---|
 | [1. Product definition](01-product-definition/) | [Product brief](../docs/product.md) and [principles](../.specify/memory/constitution.md) | Audience, pain points, purpose, values, boundaries and success signals. |
-| [2. Requirements analysis](02-requirements-analysis/) | [Requirements and examples](../specs/README.md) | Start from the approved brief, then compare with [parked prior answers](02-requirements-analysis/prior-needs.md). Recover observable behavior, refusals, privacy constraints and unresolved needs. Propose gaps and structure before writing. |
+| [2. Requirements analysis](02-requirements-analysis/) | [Requirements and examples](../specs/spec.md) | Start from the approved brief, then compare with [parked prior answers](02-requirements-analysis/prior-needs.md). Recover observable behavior, refusals, privacy constraints and unresolved needs. Propose gaps and structure before writing. |
 | [3. High-level design](03-high-level-design/) | [System responsibilities and boundaries](../docs/architecture.md) | Compare earlier architectures with approved requirements; retain only justified choices. |
 | [4. Detailed design](04-detailed-design/) | Interfaces, data and interactions in `specs/` | Evaluate previous designs and research against the new boundaries. |
 | [5. Implementation planning](05-implementation-planning/) | Small executable tasks and checks in `specs/<feature>/tasks.md` | Reuse useful estimates and dependencies, not old task status or execution approvals. |

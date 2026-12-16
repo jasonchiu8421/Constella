@@ -1,3 +1,3 @@
 # Constella specifications
 
-No specification has been approved as a whole yet. [Review the working draft](../work/02-requirements-analysis/mvp-specification.md).
+- [Team MVP Software Requirements Specification](spec.md) — approved by Jason on 16 December 2026. Single current canonical specification for the MVP release.
