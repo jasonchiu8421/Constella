@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net"><diagram name="1 · Connect my existing agent" id="connect">
+    <mxGraphModel pageWidth="1320" pageHeight="995">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="&lt;b&gt;3.10   /   Connect my existing agent&lt;/b&gt;     ·     Draft for review" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=none;strokeColor=none;fontSize=22;">
+          <mxGeometry x="25" y="14" width="1270" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="intro" vertex="1" parent="1" value="Already a member? Start here. Joining by invitation is separate. Neither moving the agent nor choosing a model is required." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=none;strokeColor=none;fontSize=15;">
+          <mxGeometry x="20" y="54" width="1280" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="choose" vertex="1" parent="1" value="&lt;b&gt;Where should my Hermes agent run?&lt;/b&gt;&lt;br&gt;Keep the current host or choose a new one. For a local agent, we recommend the always-on team server." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#eee8ff;strokeColor=#9b84c7;fontSize=15;">
+          <mxGeometry x="30" y="108" width="900" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="notice" vertex="1" parent="1" value="&lt;b&gt;Before choosing team hosting&lt;/b&gt;&lt;br&gt;The agreement must forbid inspection of private memory or logs. Breach may have legal consequences. Admin access remains possible; providers may log prompts. Staying local is an option." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#eee8ff;strokeColor=#9b84c7;fontSize=13;">
+          <mxGeometry x="1020" y="91" width="280" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="A" vertex="1" parent="1" value="&lt;b&gt;A   Personal device&lt;/b&gt;&lt;br&gt;Keep Hermes on this laptop.&lt;br&gt;Desktop connects locally." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#e0efff;strokeColor=#6a9bc9;fontSize=15;">
+          <mxGeometry x="30" y="225" width="270" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="choose-A" edge="1" parent="1" source="choose" target="A" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.15;exitY=1;entryX=0.5;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A-check" edge="1" parent="1" source="A" target="check" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.15;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="B" vertex="1" parent="1" value="&lt;b&gt;B   Independent server&lt;/b&gt;&lt;br&gt;Keep Hermes on my own server.&lt;br&gt;Desktop connects remotely." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#e0efff;strokeColor=#6a9bc9;fontSize=15;">
+          <mxGeometry x="345" y="225" width="270" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="choose-B" edge="1" parent="1" source="choose" target="B" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="B-check" edge="1" parent="1" source="B" target="check" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="C" vertex="1" parent="1" value="&lt;b&gt;C   Organization server&lt;/b&gt;&lt;br&gt;Use an isolated personal space.&lt;br&gt;Desktop connects remotely." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#e0efff;strokeColor=#6a9bc9;fontSize=15;">
+          <mxGeometry x="660" y="225" width="270" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="choose-C" edge="1" parent="1" source="choose" target="C" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.85;exitY=1;entryX=0.5;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="C-check" edge="1" parent="1" source="C" target="check" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.85;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="check" vertex="1" parent="1" value="&lt;b&gt;Check the selected host&lt;/b&gt;&lt;br&gt;A or B: reach the existing Hermes runtime.   ·   C: verify isolation and encrypted storage before copying anything.&lt;br&gt;If moving to any new host, keep the original usable and the destination’s scheduled jobs off." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#e0efff;strokeColor=#6a9bc9;fontSize=15;">
+          <mxGeometry x="30" y="365" width="900" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="stop" vertex="1" parent="1" value="&lt;b&gt;Stay on the original host&lt;/b&gt;&lt;br&gt;Fix the issue and retry, or choose another host. No automatic move." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#fff0ea;strokeColor=#d48367;fontSize=14;">
+          <mxGeometry x="1020" y="365" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="check-stop" edge="1" parent="1" source="check" target="stop" value="Not ready" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#bd5c3a;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="move" vertex="1" parent="1" value="&lt;b&gt;Move the same agent&lt;/b&gt;&lt;br&gt;Transfer private state and schedules. Check memory, chats, skills and file paths.&lt;br&gt;Leave existing projects in place unless selected." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#e0efff;strokeColor=#6a9bc9;fontSize=15;">
+          <mxGeometry x="530" y="500" width="400" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="stay" vertex="1" parent="1" value="&lt;b&gt;Connect in place&lt;/b&gt;&lt;br&gt;Use the existing installation and private workspace.&lt;br&gt;No agent rebuild or private data transfer." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#e0efff;strokeColor=#6a9bc9;fontSize=15;">
+          <mxGeometry x="30" y="500" width="400" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="check-stay" edge="1" parent="1" source="check" target="stay" value="Same host" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.2222222222222222;exitY=1;entryX=0.5;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="stay-pair" edge="1" parent="1" source="stay" target="pair" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.2222222222222222;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="check-move" edge="1" parent="1" source="check" target="move" value="New host" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.7777777777777778;exitY=1;entryX=0.5;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="move-pair" edge="1" parent="1" source="move" target="pair" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.7777777777777778;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="undo" vertex="1" parent="1" value="&lt;b&gt;Transfer interrupted&lt;/b&gt;&lt;br&gt;Keep the destination inactive. Continue on the original. Report missing files and pause dependent jobs." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#fff0ea;strokeColor=#d48367;fontSize=14;">
+          <mxGeometry x="1020" y="500" width="280" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="move-undo" edge="1" parent="1" source="move" target="undo" value="Failed" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#bd5c3a;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pair" vertex="1" parent="1" value="&lt;b&gt;Management API verifies the member and the intended installation&lt;/b&gt;&lt;br&gt;Only then register the link in Directory, issue credentials and register the organization relay as a Hermes peer." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#eee8ff;strokeColor=#9b84c7;fontSize=15;">
+          <mxGeometry x="30" y="646" width="900" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="deny" vertex="1" parent="1" value="&lt;b&gt;No verified installation&lt;/b&gt;&lt;br&gt;No new link or credentials. Keep membership and retry from the original." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#fff0ea;strokeColor=#d48367;fontSize=14;">
+          <mxGeometry x="1020" y="646" width="280" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="pair-deny" edge="1" parent="1" source="pair" target="deny" value="Unverified" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#bd5c3a;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="test" vertex="1" parent="1" value="&lt;b&gt;Test the connection before switching&lt;/b&gt;&lt;br&gt;Check the Desktop connection and organization link. For a move, verify renewed service credentials and job readiness." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#e0efff;strokeColor=#6a9bc9;fontSize=15;">
+          <mxGeometry x="30" y="770" width="900" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="pair-test" edge="1" parent="1" source="pair" target="test" value="Paired" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rollback" vertex="1" parent="1" value="&lt;b&gt;Undo partial setup&lt;/b&gt;&lt;br&gt;Disable the new link and retry revocation until confirmed. For a move, restore the original connection. Keep jobs paused if the active host is uncertain." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#fff0ea;strokeColor=#d48367;fontSize=14;">
+          <mxGeometry x="1020" y="770" width="280" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="test-rollback" edge="1" parent="1" source="test" target="rollback" value="Failed" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#bd5c3a;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="done" vertex="1" parent="1" value="&lt;b&gt;Connected on the chosen host&lt;/b&gt;&lt;br&gt;On a move, stop source jobs before enabling destination jobs. Verify a single run before retiring the original." style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#ddf5eb;strokeColor=#5da98b;fontSize=15;">
+          <mxGeometry x="30" y="900" width="900" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="test-done" edge="1" parent="1" source="test" target="done" value="Passed" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#416786;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  </mxfile>

@@ -1,0 +1,151 @@
+<mxfile host="65bd71144e">
+  <diagram id="communication" name="05 · A2A · v2">
+    <mxGraphModel dx="526" dy="305" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1690" pageHeight="1350" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#ffffff;strokeColor=none;fontSize=20;fontStyle=1;" value="3.5   Agent-to-agent communication   /   v2 confirmed       Solid: requests   ·   Blue: replies   ·   Purple: policy inputs" vertex="1">
+          <mxGeometry x="440" y="6" width="1220" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="z_a" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#e9faf0;verticalAlign=top;spacingTop=8;fontStyle=1;" value="Sender   /   Leo’s Hermes backend" vertex="1">
+          <mxGeometry x="450" y="55" width="620" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="sender" parent="z_a" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#ffffff;" value="&lt;b&gt;1   Agent loop → Organization tools&lt;/b&gt;&lt;br&gt;Check Leo’s delegation, organization, acting team and recipient.&lt;br&gt;Send the question and permitted shared reference, not private chat.&lt;br&gt;Respect restrictions on summaries and further sharing." vertex="1">
+          <mxGeometry x="20" y="40" width="580" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="leo" parent="1" vertex="1" value="&lt;b&gt;Leo   /   Hermes Desktop&lt;/b&gt;&lt;br&gt;Delegates the review. Only Leo can approve changes requiring his authority." style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#e9faf0;">
+          <mxGeometry x="1260" y="95" width="370" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ask" parent="1" edge="1" source="leo" target="sender" value="delegate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=0;exitY=0.27;entryX=1;entryY=0.27;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="show" parent="1" edge="1" source="sender" target="leo" value="show outcome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=1;exitY=0.73;entryX=0;entryY=0.73;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="z_org" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#eaf3ff;verticalAlign=top;spacingTop=8;fontStyle=1;" value="" vertex="1">
+          <mxGeometry x="450" y="275" width="1200" height="265" as="geometry" />
+        </mxCell>
+        <mxCell id="d1_box" parent="z_org" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#ffffff;" value="&lt;b&gt;2   Relay admission and live delivery&lt;/b&gt;&lt;br&gt;Authenticate both connections. Check both memberships and&lt;br&gt;verify the acting team. Reject duplicate messages and revoked connections.&lt;br&gt;Set sender metadata from verified identity, not message claims.&lt;br&gt;Default: all members. Alternative: shared team. Apply personal&lt;br&gt;rules across teams and team rules only for that team’s work.&lt;br&gt;Ignore expired exceptions. A personal block always wins.&lt;br&gt;&lt;br&gt;Refuse if denied or offline. No waiting queue or saved message body." vertex="1">
+          <mxGeometry x="20" y="45" width="580" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="directory" parent="z_org" vertex="1" value="&lt;b&gt;Directory   /   separate service&lt;/b&gt;&lt;br&gt;Roster and connection revocations.&lt;br&gt;Retry until the relay confirms removal." style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#f3efff;">
+          <mxGeometry x="810" y="45" width="370" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" parent="z_org" vertex="1" value="&lt;b&gt;Relay policy store&lt;/b&gt;&lt;br&gt;Baseline, person or team allows, personal&lt;br&gt;blocks, reasons and expiry." style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#f3efff;">
+          <mxGeometry x="810" y="165" width="370" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="z_b" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#fff6e4;verticalAlign=top;spacingTop=8;fontStyle=1;" value="" vertex="1">
+          <mxGeometry x="450" y="610" width="1200" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="native" parent="z_b" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#ffffff;" value="&lt;b&gt;3   Native Hermes A2A listener and gateway&lt;/b&gt;&lt;br&gt;Pairing registers Org X’s relay as a named peer on Mina’s agent.&lt;br&gt;Its token identifies the relay, not Leo. Personal peers stay native.&lt;br&gt;Risk: a hook error can let dispatch continue. Isolation is unverified." vertex="1">
+          <mxGeometry x="20" y="45" width="580" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatch" parent="z_b" vertex="1" value="&lt;b&gt;Constella dispatch hook · relay only&lt;/b&gt;&lt;br&gt;Trust sender metadata only from the&lt;br&gt;paired relay. Check Mina’s private switch.&lt;br&gt;Off or invalid: decline without details." style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#fffdf8;">
+          <mxGeometry x="810" y="45" width="370" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="loop" parent="z_b" vertex="1" value="&lt;b&gt;4   Agent loop + Constella collaboration skills&lt;/b&gt;&lt;br&gt;Act on a delegated, reversible typo fix that preserves meaning.&lt;br&gt;Ask Mina if unsure. Wait for her approval to change commitments,&lt;br&gt;costs, access or responsibilities, or for hard-to-reverse actions.&lt;br&gt;Refuse prohibited work even with approval. Before replying, check&lt;br&gt;Leo’s rights and Mina’s rules. Keep secret labels. No indirect clues." style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#ffffff;">
+          <mxGeometry x="20" y="205" width="580" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="mina" parent="z_b" vertex="1" value="&lt;b&gt;Mina   /   Hermes Desktop&lt;/b&gt;&lt;br&gt;Only Mina decides for her agent.&lt;br&gt;No admin or sender override.&lt;br&gt;Without approval, the action waits.&lt;br&gt;Approval cannot grant resource access." style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#ffebbd;">
+          <mxGeometry x="810" y="205" width="370" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="door3" parent="z_b" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#ffffff;" value="&lt;b&gt;5   Tool dispatcher → Organization tools&lt;/b&gt;&lt;br&gt;Check each call before execution. Recheck authority after waiting.&lt;br&gt;Only use allowed tools. Contact alone grants no access." vertex="1">
+          <mxGeometry x="20" y="390" width="580" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="hook" parent="z_b" vertex="1" value="&lt;b&gt;Constella tool hook · organization&lt;/b&gt;&lt;br&gt;Block private tools, personal files and&lt;br&gt;actions lacking required approval." style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#ffffff;">
+          <mxGeometry x="810" y="390" width="370" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="service" parent="1" vertex="1" value="&lt;b&gt;6   Organization   /   File access or Task coordination&lt;/b&gt;&lt;br&gt;Verify Mina’s delegation and current rights for each operation.&lt;br&gt;Deny unauthorized access. Save permitted changes to the shared&lt;br&gt;original or record the decision on the task." style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#eaf3ff;">
+          <mxGeometry x="470" y="1170" width="580" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="records" parent="1" vertex="1" value="&lt;b&gt;Organization records&lt;/b&gt;&lt;br&gt;Shared estimate and task decisions.&lt;br&gt;No private conversation or personal&lt;br&gt;memory transfer." style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#eaf3ff;">
+          <mxGeometry x="1260" y="1170" width="370" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="req1" edge="1" parent="1" source="sender" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=0.27;exitY=1;entryX=0.27;entryY=0;" target="d1_box" value="request + team">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep1" edge="1" parent="1" source="d1_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#2563af;fontColor=#2563af;dashed=1;exitX=0.73;exitY=0;entryX=0.73;entryY=1;" target="sender" value="reply / denied / offline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="req2" edge="1" parent="1" source="d1_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=0.27;exitY=1;entryX=0.27;entryY=0;" target="native" value="relay token + verified sender metadata">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep2" edge="1" parent="1" source="native" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#2563af;fontColor=#2563af;dashed=1;exitX=0.73;exitY=0;entryX=0.73;entryY=1;" target="d1_box" value="answer / refusal / pending">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="req3" edge="1" parent="1" source="native" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=0.27;exitY=1;entryX=0.27;entryY=0;" target="loop" value="Constella request · Org X / Leo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep3" edge="1" parent="1" source="loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#2563af;fontColor=#2563af;dashed=1;exitX=0.73;exitY=0;entryX=0.73;entryY=1;" target="native" value="permitted reply / status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="req4" parent="1" edge="1" source="loop" target="door3" value="propose tool call" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=0.27;exitY=1;entryX=0.27;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep4" parent="1" edge="1" source="door3" target="loop" value="result / blocked" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#2563af;fontColor=#2563af;dashed=1;exitX=0.73;exitY=0;entryX=0.73;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="req5" parent="1" edge="1" source="door3" target="service" value="delegated operation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=0.27;exitY=1;entryX=0.27;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep5" parent="1" edge="1" source="service" target="door3" value="result / denied" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#2563af;fontColor=#2563af;dashed=1;exitX=0.73;exitY=0;entryX=0.73;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="req6" parent="1" edge="1" source="service" target="records" value="authorized update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=1;exitY=0.27;entryX=0;entryY=0.27;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep6" parent="1" edge="1" source="records" target="service" value="shared context" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#2563af;fontColor=#2563af;dashed=1;exitX=0;exitY=0.73;entryX=1;entryY=0.73;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="req7" parent="1" edge="1" source="native" target="dispatch" value="check relay request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=1;exitY=0.27;entryX=0;entryY=0.27;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep7" parent="1" edge="1" source="dispatch" target="native" value="decline / proceed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#2563af;fontColor=#2563af;dashed=1;exitX=0;exitY=0.73;entryX=1;entryY=0.73;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="req8" parent="1" edge="1" source="loop" target="mina" value="ask privately" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=1;exitY=0.27;entryX=0;entryY=0.27;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep8" parent="1" edge="1" source="mina" target="loop" value="approve / decline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#2563af;fontColor=#2563af;dashed=1;exitX=0;exitY=0.73;entryX=1;entryY=0.73;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="req9" parent="1" edge="1" source="door3" target="hook" value="check tool call" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=1;exitY=0.27;entryX=0;entryY=0.27;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep9" parent="1" edge="1" source="hook" target="door3" value="allow / block" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#2563af;fontColor=#2563af;dashed=1;exitX=0;exitY=0.73;entryX=1;entryY=0.73;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sync" parent="1" edge="1" source="directory" target="d1_box" value="roster / revocation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#7951a5;fontColor=#7951a5;dashed=1;exitX=0;exitY=0.25;entryX=1;entryY=0.1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ack" parent="1" edge="1" source="d1_box" target="directory" value="confirm disabled" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=1;exitY=0.3;entryX=0;entryY=0.75;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" parent="1" edge="1" source="policy" target="d1_box" value="stored rules" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#7951a5;fontColor=#7951a5;dashed=1;exitX=0;exitY=0.5;entryX=1;entryY=0.8;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="z_orghead" parent="z_org" vertex="1" value="&lt;b&gt;Organization   /   A2A relay and Directory&lt;/b&gt;" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#eaf3ff;strokeColor=none;">
+          <mxGeometry x="595" y="5" width="585" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="z_bhead" parent="z_b" vertex="1" value="&lt;b&gt;Mina’s Hermes runtime   /   Same agent, even with Desktop closed&lt;/b&gt;" style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#fff6e4;strokeColor=none;">
+          <mxGeometry x="595" y="5" width="585" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="peer" parent="1" vertex="1" value="&lt;b&gt;Personal Hermes peer&lt;/b&gt;&lt;br&gt;Direct native A2A, even with&lt;br&gt;Constella reception off.&lt;br&gt;No organization authority." style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#e9faf0;">
+          <mxGeometry x="25" y="655" width="284" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="direct" parent="1" edge="1" source="peer" target="native" value="personal request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#324962;fontColor=#324962;dashed=0;exitX=1;exitY=0.27;entryX=0;entryY=0.27;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="returnPeer" parent="1" edge="1" source="native" target="peer" value="native reply" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#2563af;fontColor=#2563af;dashed=1;exitX=0;exitY=0.73;entryX=1;entryY=0.73;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="privacy" parent="1" vertex="1" value="&lt;b&gt;Constella requests only&lt;/b&gt;&lt;br&gt;Exclude private chats and memory&lt;br&gt;before the first model call.&lt;br&gt;Never load or look up a secret&lt;br&gt;unless Leo and Mina both have&lt;br&gt;access. Enforcement unverified." style="rounded=1;arcSize=7;whiteSpace=wrap;html=1;align=left;spacingLeft=13;spacingRight=8;fontSize=15;fontColor=#142f48;strokeColor=#8197ad;fillColor=#f3efff;">
+          <mxGeometry x="25" y="815" width="284" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="constraint" parent="1" edge="1" source="privacy" target="loop" value="context + lookups" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=13;strokeColor=#7951a5;fontColor=#7951a5;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

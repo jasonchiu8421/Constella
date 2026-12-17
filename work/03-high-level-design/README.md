@@ -1,29 +1,46 @@
-# High-level design · Stage 3
+# Stage 3 · Architecture review
 
-Durable review record · Opened 2026-12-16. No architecture approved yet.
+**Section 2 · Personal agents:** [Inside one personal agent · v3](02-personal-agents-v3.drawio) · [Decisions](02-personal-agents.md). Section 2 confirmed and closed on 17 December 2026, including workspaces. Section 1 confirmed on 17 December 2026; reconcile as later sections are confirmed: [Two-tab overview: everyday work and permissions](01-overall-architecture.drawio) · [Notes](01-overall-architecture.md).
 
-[Plan](../README.md) · [Product brief](../../docs/product.md) · [Approved MVP requirements](../../specs/spec.md)
+**Section 3 · Organization management (draft):** [Drawing](03-organization-management.drawio) · [Changes and trade-offs](03-organization-management.md).
 
-## Agreed review plan · 2026-12-16
+**Section 6 · Shared file access (draft):** [Drawing](06-shared-file-access.drawio) · [Changes and trade-offs](06-shared-file-access.md).
 
-**Next session: Step 1.** Create the working Software Architecture Document (SAD) as `work/03-high-level-design/architecture.md` with all ten sections below. Draft the goals and constraints from the approved brief and specification before continuing the comparison. The membership notes below are preliminary, not a completed review.
+**Section 7 · Task and project coordination (confirmed 17 December 2026):** [Drawing v3](07-task-coordination-v3.drawio) · [Changes and trade-offs](07-task-coordination.md).
 
-| Step | Work and expected result | SAD sections |
+## Review sequence
+
+Aim for roughly an hour of Jason’s review time across the remaining sections and final review. This is a guide, not a deadline. Save time by avoiding repeated work, not by skipping checks.
+
+Reuse the actual PM-agent `.drawio` files and companion notes after checking them against the specification and corrections. Copy correct files into Constella unchanged; patch only affected parts of partial matches, preserving layout. A section can point to an existing view. Draw from scratch only for missing views. Show the full drawing but focus review on changes and genuine blockers.
+
+| # | Section | What to show |
 |---|---|---|
-| 1. Compare prior work | Identify what to retain, change, remove or add from PM-agent, citing sources and requirements. Flag constraints on hosting, ownership, privacy and permissions from the start. | §1 Introduction |
-| 2. Design the overall system | Agree on the solution strategy before reviewing individual components. Draw the system context and overall architecture. Show where software runs, who controls data and where permissions are enforced. | §2 System Context · §3 Solution Strategy · §4 System Architecture · §6 Deployment View · §7 Cross-cutting Concepts |
-| 3. Review components | Review one component at a time with Jason. Pair editable Draw.io diagrams with Markdown notes on responsibilities, dependencies and shared safeguards. Update the overall design as needed. | §4 System Architecture · §6 Deployment View · §7 Cross-cutting Concepts |
-| 4. Review the integrated design | Walk through ordinary and failure scenarios. Review runtime and deployment diagrams, privacy and access across components. Check every approved requirement against the design and flag gaps. | §5 Runtime View · §6 Deployment View · §7 Cross-cutting Concepts · §9 Requirements Coverage |
-| 5. Consolidate and approve | Reconcile the working SAD, diagrams, decisions and remaining risks. Publish to `docs/architecture.md` with supporting diagrams only after Jason approves the whole document. | All sections |
+| 1 | Overall architecture | Whole system, external systems, ownership and connections |
+| 2 | Personal agents | Hermes Desktop, runtime, Constella integration, private stores and organization connections |
+| 3 | Organization management | Member and admin applications, Directory, identity, membership and management relationships |
+| 4 | [Permissions and privacy](04-permissions-and-privacy.md) | Confirmed 17 December 2026 · Reuses Sections 1 and 2 |
+| 5 | [Agent-to-agent communication](05-agent-communication-v2.drawio) (v2 confirmed 17 December 2026) | Sender, relay, native receiver, approvals and reply · [Notes](05-agent-communication.md) |
+| 6 | Shared file access | Storage, direct and delegated routes, services and enforcement |
+| 7 | Task and project coordination | Tracker, projects, assignments and historical records |
+| 8 | [Skill registries](08-skill-registry-v3.drawio) · Confirmed 17 December 2026 | Publication, installation, on-demand retrieval, storage and contribution history · [Notes](08-skill-registry.md) |
+| 9 | [Team-owned organization agents · v2](09-organization-agents-v2.drawio) | Confirmed and closed 17 December 2026 · Team chat, automation and A2A on one runtime with team access · [Notes](09-organization-agents.md) |
+| 10 | [Deployment and recovery](10-deployment-and-recovery.drawio) | Tab 1 approved 17 December 2026 · Tabs 2–3 pending (recovery table, backup policy) · [Notes](10-deployment-and-recovery.md) |
+| 11 | [Modularity and independence](11-modularity-and-independence.md) | Draft dependency table for review instead of a diagram |
 
-**Throughout:** Update §8 Architecture Decisions (alternatives and rationale), §9 Requirements Coverage (stable requirement IDs) and §10 Risks and Open Questions as the design develops. Keep proposals distinct from decisions. Leave detailed APIs, schemas and algorithms for Stage 4. At each handoff, update the next session’s starting point above.
+## How each section works
 
-## Step 1 · Membership and access
+Jason reviews the diagrams only. The agent maintains the SAD and companion notes. After each revision, check the actual drawing tabs, nested components, stores, arrow directions and permission boundaries against the prose in both directions. Fix prose drift without asking for another review. Do not introduce design choices only in text; show material changes in the diagram for review. Keep requirements, explicit decisions, unresolved risks and implementation evidence distinct.
 
-**Comparison question:** Who records membership changes, and who refuses access when a membership ends?
+- **Recover and resolve.** Compare relevant PM-agent drawings, companions, decisions and later corrections with the [brief](../../docs/product.md) and [approved specification](../../specs/spec.md). Retain compatible architecture and layouts. Apply settled changes. Search for prior solutions before proposing the simplest fix for a gap.
+- **Draw before asking.** Complete the `.drawio` proposal independently. Interrupt only if an unresolved fundamental decision materially changes the structure and no reasonable provisional choice exists. Do not ask about routine engineering, settled requirements or Stage 4 details.
+- **Prepare the review.** Show ownership boundaries, nested components, explicit stores and labeled directional connections. Distinguish requests from permission distribution and inherited design from changes. Add views only for distinct perspectives. Check connectors and inspect the rendering for collisions. Lead with the drawing, a short explanation and numbered modified or new decisions tied to visible boxes and arrows, with reasons and trade-offs.
+- **Revise and stop.** Apply feedback directly to the drawing and companion together. On section confirmation record the decisions in the [working SAD](architecture.md), update affected sections and reconcile the provisional overview. Start the next section only when Jason authorizes it.
 
-Test the boundary with Mina’s shared estimate. Replacing her agent must disable the old connection without removing Mina. Leaving the team must end access based on that team, even if a service missed the change. Her past decisions still carry her name, and rejoining does not restore old permissions (SR-306, SR-308–310; §3.5).
+## Integrated approval
 
-**Historical candidate, not adopted:** PM-agent’s Directory recorded membership and agent connections. Each service applied its own resource rules using membership updates. This separates who belongs from what they may do, but delivering an update alone does not establish that a service stopped accepting old permissions. The former single dashboard conflicts with SR-801: Constella requires separate member and admin applications. Neither app can bypass permission checks (SR-802).
+After all 11 reviews, reconcile diagrams and relationships, walk successful, denied and failed operations and verify coverage of all 100 requirements and 38 scenarios against responsible components and enforcement points. Consolidate the ten-section SAD for integrated approval. Publish to `docs/architecture.md` only after whole-document approval. Stage closure and advancement are separate. No technology selection, detailed design or implementation.
 
-Source: `../PM-agent/docs/diagrams/03-directory-architecture.md:5–19` from the repository root. The notes describe a draft, not running software.
+## Internal references
+
+[Research and mappings](comparison.md) · [Earlier design text](design.md) · [Retired HTML review](comparison.html) · [Development plan and archive rules](../README.md). Preserve this evidence and prior feedback. The section reviews replace the five-step plan and HTML voting; do not extend or rebuild that review or transfer votes.

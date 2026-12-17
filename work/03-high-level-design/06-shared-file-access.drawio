@@ -1,0 +1,120 @@
+<mxfile host="65bd71144e">
+    <diagram id="pm-files" name="Shared file access">
+        <mxGraphModel dx="1217" dy="659" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1040" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=none;strokeColor=none;align=left;" value="&lt;b&gt;Constella   /   3.6    Shared file access     ·     Target design for review     ·     Boundaries show control, not separate servers&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="34" width="1150" x="25" y="5" as="geometry"/>
+                </mxCell>
+                <mxCell id="z_hum" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fillColor=#eff6ff;strokeColor=#93c5fd;fontColor=#1e3a8a;" value="&lt;b&gt;Member’s device&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="125" width="1140" x="30" y="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="h_desk" parent="z_hum" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#ffffff;strokeColor=#64748b;" value="&lt;b&gt;Hermes Desktop&lt;/b&gt;&lt;br&gt;Ask the personal agent" vertex="1">
+                    <mxGeometry height="65" width="270" x="30" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="h_personal_files" parent="z_hum" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#dbeafe;strokeColor=#2563eb;" value="&lt;b&gt;Personal files on this device&lt;/b&gt;&lt;br&gt;Existing projects stay here unless moved" vertex="1">
+                    <mxGeometry height="65" width="320" x="360" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="h_vsc" parent="z_hum" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#ffffff;strokeColor=#64748b;" value="&lt;b&gt;M1   Member’s file tool&lt;/b&gt;&lt;br&gt;Open shared files without the agent" vertex="1">
+                    <mxGeometry height="65" width="300" x="810" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="z_mem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fillColor=#f0fdf4;strokeColor=#86efac;fontColor=#14532d;" value="&lt;b&gt;Member’s personal agent&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="145" width="785" x="30" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="m_hermes" parent="z_mem" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#ffffff;strokeColor=#64748b;" value="&lt;b&gt;Hermes runtime&lt;/b&gt;&lt;br&gt;Personal tools use only the selected private workspace.&lt;br&gt;Refuse to save restricted work to personal storage." vertex="1">
+                    <mxGeometry height="85" width="450" x="30" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="m_ws" parent="z_mem" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#dbeafe;strokeColor=#2563eb;" value="&lt;b&gt;Private files&lt;/b&gt;&lt;br&gt;Local to the runtime,&lt;br&gt;including new hosted&lt;br&gt;personal projects" vertex="1">
+                    <mxGeometry height="85" width="170" x="590" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="z_org" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#0f172a;" value="&lt;b&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Organization&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="545" width="1140" x="30" y="425" as="geometry"/>
+                </mxCell>
+                <mxCell id="service" parent="z_org" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fillColor=#f0fdf4;strokeColor=#86efac;fontColor=#14532d;" value="&lt;b&gt;File access&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="340" width="1100" x="20" y="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="o_mcp" parent="service" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#ffffff;strokeColor=#64748b;" value="&lt;b&gt;M2   Personal workspace access&lt;/b&gt;&lt;br&gt;Search, read or edit shared originals.&lt;br&gt;CLI restriction: search and read only." vertex="1">
+                    <mxGeometry height="85" width="280" x="20" y="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="o_sftp" parent="service" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#ffffff;strokeColor=#64748b;" value="&lt;b&gt;Organization project execution&lt;/b&gt;&lt;br&gt;File and terminal tools run in the authorized&lt;br&gt;team folder, not the private workspace." vertex="1">
+                    <mxGeometry height="85" width="340" x="360" y="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="direct" parent="service" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#ffffff;strokeColor=#64748b;" value="&lt;b&gt;M1   Direct access&lt;/b&gt;&lt;br&gt;Verify the signed-in member.&lt;br&gt;No agent or delegation required." vertex="1">
+                    <mxGeometry height="85" width="290" x="790" y="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="check" parent="service" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#fff1d6;strokeColor=#d97706;" value="&lt;b&gt;M3   Local access check   ·   every operation, including open sessions&lt;/b&gt;&lt;br&gt;Verify the member or the agent’s delegation and current connection. Check current membership,&lt;br&gt;team baseline and unexpired grants on this folder and its parents. Highest valid level wins.&lt;br&gt;Apply workspace restrictions and filter searches. Deny if authority cannot be established.&lt;br&gt;Pull the roster on notice. Check its version every 60 seconds and pull changes.&lt;br&gt;If a check or update fails, suspend membership-based access until the roster is current." vertex="1">
+                    <mxGeometry height="125" width="710" x="20" y="185" as="geometry"/>
+                </mxCell>
+                <mxCell id="rules" parent="service" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#dbeafe;strokeColor=#2563eb;" value="&lt;b&gt;Stored rules&lt;/b&gt;&lt;br&gt;Team and individual folder grants&lt;br&gt;Access levels and expiry dates&lt;br&gt;Personal workspace restrictions" vertex="1">
+                    <mxGeometry height="125" width="275" x="805" y="185" as="geometry"/>
+                </mxCell>
+                <mxCell id="o_dir" parent="z_org" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#ffffff;strokeColor=#64748b;" value="&lt;b&gt;Directory&lt;/b&gt;&lt;br&gt;Current members, teams and agent connections. No folder grants." vertex="1">
+                    <mxGeometry height="95" width="270" x="25" y="425" as="geometry"/>
+                </mxCell>
+                <mxCell id="o_store" parent="z_org" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#dbeafe;strokeColor=#2563eb;" value="&lt;b&gt;Organization files&lt;/b&gt;&lt;br&gt;Team folders and project originals&lt;br&gt;General: files shared with all active members" vertex="1">
+                    <mxGeometry height="95" width="355" x="355" y="425" as="geometry"/>
+                </mxCell>
+                <mxCell id="manage" parent="z_org" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=#ffffff;strokeColor=#64748b;" value="&lt;b&gt;File access management interface&lt;/b&gt;&lt;br&gt;Authorized grant changes&lt;br&gt;CLI only for read-only restrictions" vertex="1">
+                    <mxGeometry height="95" width="275" x="825" y="425" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;spacing=6;fontSize=13;fontColor=#172b42;fillColor=none;strokeColor=none;align=left;" value="&lt;b&gt;Legend:   Solid → requests and storage operations      ·      Dashed purple → membership and revocation updates      ·      M = change from earlier design&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="40" width="1140" x="30" y="980" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_h1" edge="1" parent="1" source="h_desk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.7;exitY=1;entryX=0.42;entryY=0;strokeColor=#334155;fontColor=#1e293b;" target="m_hermes" value="Remote Gateway if separate">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_personal_device" edge="1" parent="1" source="m_hermes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.947;exitY=-0.017;entryX=0.3;entryY=1;strokeColor=#334155;fontColor=#1e293b;exitDx=0;exitDy=0;exitPerimeter=0;" target="h_personal_files" value="Remote folder if supported">
+                    <mxGeometry relative="1" x="0.1458" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ln65cQj2_JOkteE6rIDP-1" edge="1" parent="1" source="m_hermes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#334155;fontColor=#1e293b;" target="m_ws" value="native / local">
+                    <mxGeometry relative="1" x="-0.0909" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_pb" edge="1" parent="1" source="m_hermes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.26;exitY=1;entryX=0.38;entryY=0;strokeColor=#334155;fontColor=#1e293b;" target="o_mcp" value="delegated file request">
+                    <mxGeometry relative="1" x="-0.4024" y="-1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_pa" edge="1" parent="1" source="m_hermes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.86;exitY=1;entryX=0.11;entryY=0;strokeColor=#334155;fontColor=#1e293b;" target="o_sftp" value="delegated project session">
+                    <mxGeometry relative="1" x="-0.4016" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="member" edge="1" parent="1" source="h_vsc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.48;exitY=1;entryX=0.5;entryY=0;strokeColor=#334155;fontColor=#1e293b;" target="direct" value="direct request">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_s1" edge="1" parent="1" source="o_mcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.197;entryY=0;strokeColor=#334155;fontColor=#1e293b;" target="check" value="search / read / edit">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_s2" edge="1" parent="1" source="o_sftp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.718;entryY=0;strokeColor=#334155;fontColor=#1e293b;" target="check" value="project operations">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="verify" edge="1" parent="1" source="direct" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.18;exitY=1;entryX=0.922;entryY=0.023;strokeColor=#334155;fontColor=#1e293b;entryDx=0;entryDy=0;entryPerimeter=0;" target="check" value="member request">
+                    <mxGeometry relative="1" x="-0.0269" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="read" edge="1" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#334155;fontColor=#1e293b;" target="rules" value="read">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="write" edge="1" parent="1" source="manage" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#334155;fontColor=#1e293b;" target="rules" value="write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_dir" edge="1" parent="1" source="o_dir" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.17;entryY=1;dashed=1;strokeColor=#7c3aed;fontColor=#6d28d9;" target="check" value="roster / revocations">
+                    <mxGeometry relative="1" x="-0.2565" y="-1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="io" edge="1" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.6;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.694;exitY=1;entryX=0.5;entryY=0;strokeColor=#334155;fontColor=#1e293b;" target="o_store" value="authorized reads / writes">
+                    <mxGeometry relative="1" x="0.2519" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

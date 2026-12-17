@@ -1,10 +1,14 @@
 # Constella: Stage 3 — High-level design
 
+**Keep review efficient.** Respect Jason’s time without skipping checks or imposing a deadline. Copy correct PM-agent Draw.io files and notes into Constella, patch only necessary differences, and draw from scratch only when no usable view exists. Highlight only changes and genuine blockers.
+
 Check every proposal against the ranked Stage 1 principles. Enable collaboration without dictating how people collaborate. Map relationships and permissions first. Use scenarios to test capabilities, not to prescribe team procedures.
 
 Read [the plan](work/README.md), the [approved brief](docs/product.md) and the [approved specification](specs/spec.md). Resume the [Stage 3 review](work/03-high-level-design/README.md). Compare earlier architecture proposals with approved requirements. Draft system responsibilities and boundaries in `work/03-high-level-design/`. Publish to `docs/architecture.md` only after Jason approves the whole document. No detailed design, technology selection or implementation.
 
-Use the plan’s [archive rules](work/README.md#archive-boundary) to check missing answers and corrections before asking Jason. Group candidates for review, not automatic approval. Ask only about genuine gaps or conflicts, one at a time. Keep replies short.
+Review the 11 sections one at a time, starting with Overall architecture. Follow the plan’s [archive rules](work/README.md#archive-boundary). Inspect PM-agent drawings, companions, decisions and corrections against the specification. Reuse compatible designs and layouts, apply settled changes, search for prior solutions, then propose the simplest missing pieces. Ask before drawing only if a fundamental unresolved choice materially changes the structure and no reasonable provisional design is possible. Never reopen requirements or ask about routine or Stage 4 details.
+
+**The editable Draw.io diagram is the proposal.** Finish and visually check the authorized section before requesting review. Distinguish inherited design from changes. Pair it with a short explanation and numbered changes tied to visible boxes and arrows, reasons and trade-offs. Keep comparisons, mappings and old HTML internal; do not extend the voting review. Jason reviews diagrams only. Maintain the SAD and companion notes in the same turn. Check both directions against the actual diagram tabs, component names, ownership, storage, calls and permission flows. Do not introduce architectural choices in prose alone. Separate open risks from confirmed design. On confirmation record decisions, update the working SAD and reconcile the provisional overview. Wait for explicit authorization before starting another section. Follow the Stage 3 plan for integrated review after all sections. Keep replies short.
 
 **Project rules take precedence over reusable skills.** Use skills for general techniques only. If a skill conflicts with this file, follow this file. Never rewrite project rules to fit a skill.
 

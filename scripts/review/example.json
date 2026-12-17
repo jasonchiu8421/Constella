@@ -1,0 +1,56 @@
+{
+  "title": "Constella · review example",
+  "key": "constella-review-example-v1",
+  "intro_title": "Membership and access",
+  "intro": [
+    "A small example for the reusable review toolkit. It is not a project decision.",
+    "Use 1/2/3 or the buttons to mark each row. Select text and press Quote selection to anchor a comment. Send for revision submits only yellow and red rows; Send final decisions is enabled once every row is green or red."
+  ],
+  "sources": "This page is generated from scripts/review/example.json. The live Stage 3 review remains at work/03-high-level-design/comparison.html.",
+  "target": "scripts/review/example.html",
+  "revision_instruction": "Demo only. Revise only the submitted rows in scripts/review/example.html. Preserve comments and unaffected votes.",
+  "final_instruction": "Demo only. Record these final example decisions. Do not revise.",
+  "sections": [
+    {
+      "title": "Membership and access",
+      "items": [
+        {
+          "id": "C01",
+          "tag": "RETAIN",
+          "title": "One membership record",
+          "body": "Keep membership records in the Directory. Let the file service decide whether a member can edit a particular file.",
+          "body_label": "Proposed",
+          "why": "Replacing Mina's agent should not change her membership or give her extra file access.",
+          "refs": "SR-306 · SR-312"
+        },
+        {
+          "id": "C02",
+          "tag": "CHANGE",
+          "title": "Checks after someone leaves",
+          "body": "Check current membership before granting access instead of relying on periodic updates alone.",
+          "body_label": "Proposed",
+          "why": "If the file service misses a removal, its last list could still show Mina as a team member.",
+          "refs": "SR-414 · AS-13"
+        },
+        {
+          "id": "C03",
+          "tag": "ADD",
+          "title": "A check for returning members",
+          "body": "Include a review scenario where Mina leaves and rejoins between two updates.",
+          "body_label": "Proposed",
+          "why": "Her name appears on both lists, but her old permissions must not return automatically.",
+          "refs": "SR-310 · AS-26"
+        },
+        {
+          "id": "C04",
+          "tag": "REMOVE",
+          "title": "One dashboard",
+          "body": "Use distinct member and admin applications; neither can bypass permission checks.",
+          "body_label": "MVP constraint",
+          "refs": "SR-801 · SR-802",
+          "fixed": true
+        }
+      ]
+    }
+  ]
+}

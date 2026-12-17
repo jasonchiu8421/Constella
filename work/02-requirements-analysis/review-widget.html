@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" data-review-key="constella-mvp-384ff6608454">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constella · MVP review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#243434;background:#fffefa;font:15px/1.55 'Segoe UI',Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#f1f5ef;border-bottom:1px solid #cbd6cc}
+nav,main{max-width:1040px;margin:auto;padding:0 4%}
+nav{display:flex;align-items:center;gap:10px;padding-block:9px;flex-wrap:wrap}
+nav h1{font:600 15px/1.2 'Segoe UI',Arial,sans-serif;margin:0 8px 0 0;white-space:nowrap}
+select,button,textarea{font:inherit;border:1px solid #b1bdb7;border-radius:6px;padding:7px 9px;background:#fff;color:inherit;min-width:0}
+select{max-width:34%}
+button{cursor:pointer}
+#copy{background:#145849;color:#fff;border:0;padding:8px 12px;margin-left:auto}
+output{font:600 13px/1.2 ui-monospace,Consolas,monospace;color:#246154;white-space:nowrap}
+#rv-msg{font-size:12px;color:#8a4a00}
+main{padding-bottom:90px}
+.intro{padding:18px 0 6px}
+.intro p{margin:4px 0;color:#4b5c55}
+h2{font:normal 24px/1.2 Georgia,serif;color:#155549;margin:30px 0 4px;scroll-margin-top:76px}
+article.item{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.9fr);gap:26px;border-top:1px solid #d5dad4;padding:17px 0;scroll-margin-top:70px}
+h3{margin:3px 0 5px;font-size:16px;line-height:1.35}
+h3 small{color:#246154;font:600 13px/1 ui-monospace,Consolas,monospace;margin-right:7px}
+article p{margin:4px 0}
+.src{font-size:12px;color:#6b7b73}
+dialog{border:0;border-radius:10px;width:min(92%,620px);padding:16px}
+dialog::backdrop{background:#112e2c77}
+dialog h3{margin:0 0 8px;font-size:16px}
+dialog textarea{width:100%;height:260px;font:13px/1.45 ui-monospace,Consolas,monospace}
+.dialog-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.dialog-actions button{background:#145849;color:#fff;border:0}
+.dialog-actions button.ghost{background:#e7ede8;color:#243434}
+@media(max-width:720px){
+  article.item{grid-template-columns:1fr;gap:2px}
+  select{max-width:100%}
+  #copy{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<h1>Constella · MVP review</h1>
+<select id="jump" aria-label="Jump to section"><option value="">Sections…</option><option value="sec-1">3.1 Agent handoffs and approvals</option><option value="sec-2">3.2 Messaging and disclosure rules</option><option value="sec-3">3.3 Personal privacy and ownership</option><option value="sec-4">3.4 Membership and agent connections</option><option value="sec-5">3.5 Shared file permissions</option><option value="sec-6">3.6 Shared skills and team procedures</option><option value="sec-7">3.7 Organization agents</option><option value="sec-8">3.8 Task assignments and history</option><option value="sec-9">3.9 Member and admin applications</option><option value="sec-10">4.1 Availability and recovery</option><option value="sec-11">4.2 Portability and licensing</option><option value="sec-12">4.3 Extensibility and maintenance</option><option value="sec-13">4.4 Usability and compatibility</option></select>
+<output id="rv-progress">0/100 decided</output>
+<span id="rv-msg"></span>
+<button id="copy">Copy feedback</button>
+</nav>
+</header>
+<main>
+<div class="intro">
+<p>Each requirement has three buttons: <b>Approve</b>, <b>Amend</b> (needs a change) or <b>Reject</b> (should not be included). Write a comment whenever it helps. Leave anything you have not decided blank.</p>
+<p>Click a button to record the decision; click it again to clear it. Select a phrase in a requirement and press <b>Quote selection</b> to put it in the comment box.</p>
+</div>
+<h2 id="sec-1">3.1 Agent handoffs and approvals</h2><article class="item" id="SR-101" data-review-id="SR-101"><div class="item-body"><h3><small>SR-101</small> Own agent and tools.</h3><p>People work through their own personal agents and preferred tools. Daily work does not require a separate chat client or a visit to either management application.</p><p class="src">C · collaboration 1</p></div><div class="rv-slot"></div></article><article class="item" id="SR-102" data-review-id="SR-102"><div class="item-body"><h3><small>SR-102</small> Ask a colleague&#x27;s agent.</h3><p>A member&#x27;s agent can ask another member&#x27;s agent for help, information or cooperation, within the sender&#x27;s delegated authority and the organization&#x27;s contact policy.</p><p class="src">C · collaboration 2</p></div><div class="rv-slot"></div></article><article class="item" id="SR-103" data-review-id="SR-103"><div class="item-body"><h3><small>SR-103</small> Contact is not access.</h3><p>Permission to contact a colleague grants no access to records. Every request remains subject to resource permissions and the receiving owner&#x27;s disclosure and action rules.</p><p class="src">C · collaboration 2</p></div><div class="rv-slot"></div></article><article class="item" id="SR-104" data-review-id="SR-104"><div class="item-body"><h3><small>SR-104</small> Tasks.</h3><p>People and agents can create, assign, update and follow up on tasks. Participants can tell what is done, what remains, and which person is responsible for each decision.</p><p class="src">C · collaboration 3</p></div><div class="rv-slot"></div></article><article class="item" id="SR-105" data-review-id="SR-105"><div class="item-body"><h3><small>SR-105</small> Continue from shared work.</h3><p>Authorized colleagues can continue from shared deliverables, decisions and context without access to anyone&#x27;s private conversations.</p><p class="src">C · collaboration 4</p></div><div class="rv-slot"></div></article><article class="item" id="SR-106" data-review-id="SR-106"><div class="item-body"><h3><small>SR-106</small> Background response.</h3><p>While a member&#x27;s agent is online, it can receive and respond to collaboration requests without its owner being present, within delegated authority.</p><p class="src">C · collaboration 5</p></div><div class="rv-slot"></div></article><article class="item" id="SR-107" data-review-id="SR-107"><div class="item-body"><h3><small>SR-107</small> Change tools.</h3><p>Teams can use different workflows and replace tools without losing essential shared records.</p><p class="src">C · collaboration 6</p></div><div class="rv-slot"></div></article><article class="item" id="SR-108" data-review-id="SR-108"><div class="item-body"><h3><small>SR-108</small> Delegated judgment.</h3><p>Within delegated authority, an agent may make routine, reversible changes that preserve meaning and commitments. It must obtain its owner’s approval before changing commitments, costs, access or responsibilities, or making a hard-to-reverse change. Ask when unsure; refuse prohibited actions even with approval.</p><p class="src">C · collaboration 1.2; O-1</p></div><div class="rv-slot"></div></article><article class="item" id="SR-109" data-review-id="SR-109"><div class="item-body"><h3><small>SR-109</small> Refusal.</h3><p>An agent refuses a request that exceeds its owner&#x27;s authority or the applicable access rules, and explains the boundary without revealing restricted content.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-110" data-review-id="SR-110"><div class="item-body"><h3><small>SR-110</small> Ask when unsure.</h3><p>When an agent cannot tell whether a change is minor or is otherwise uncertain, it asks its owner rather than acting.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><h2 id="sec-2">3.2 Messaging and disclosure rules</h2><article class="item" id="SR-121" data-review-id="SR-121"><div class="item-body"><h3><small>SR-121</small> Contact policy.</h3><p>By default, every member may message every other member. This is the recommended setting. The other built-in option limits messaging to members who share a team.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-122" data-review-id="SR-122"><div class="item-body"><h3><small>SR-122</small> General shared files.</h3><p>General holds files shared with all active organization members. It is not a catch-all for unassigned files. Constella may represent General internally as a team but must not present it to members as one.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-123" data-review-id="SR-123"><div class="item-body"><h3><small>SR-123</small> Exceptions.</h3><p>An administrator can let a person or team reach beyond the baseline (allow) or block a person from contacting someone (deny). Each exception records a reason and an expiry, and deny wins.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-124" data-review-id="SR-124"><div class="item-body"><h3><small>SR-124</small> Whose contact rule applies.</h3><p>A rule naming the sender applies regardless of which team they are working in. A rule naming a team applies only when the sender is working on behalf of that team. Membership alone is not enough.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-125" data-review-id="SR-125"><div class="item-body"><h3><small>SR-125</small> Receiver switch.</h3><p>A member can switch off incoming agent requests privately. The switch belongs to the receiver, is not an organization policy, and is not managed by an administrator.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-127" data-review-id="SR-127"><div class="item-body"><h3><small>SR-127</small> Custom contact policies.</h3><p>Organizations can adopt communication policies beyond Constella’s built-in choices through a reviewed AI code change, without removing existing choices or weakening restrictions.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-128" data-review-id="SR-128"><div class="item-body"><h3><small>SR-128</small> Rank is not authority.</h3><p>Neither organization admins nor team admins can override another person’s privacy, disclosure rules or approval requirements.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-129" data-review-id="SR-129"><div class="item-body"><h3><small>SR-129</small> Restrictions travel.</h3><p>A restriction on information continues to apply through summaries, onward sharing and work with another organization. An agent must not reveal a restricted fact indirectly.</p><p class="src">C · 4.5–4.7</p></div><div class="rv-slot"></div></article><article class="item" id="SR-130" data-review-id="SR-130"><div class="item-body"><h3><small>SR-130</small> Secret labels.</h3><p>A person or agent can label a fact secret for everyone else, for other teams, or for a particular person. A permitted disclosure still carries the restriction.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><h2 id="sec-3">3.3 Personal privacy and ownership</h2><article class="item" id="SR-201" data-review-id="SR-201"><div class="item-body"><h3><small>SR-201</small> One agent across organizations.</h3><p>Joining or leaving an organization does not reset or split a person&#x27;s agent identity or memory.</p><p class="src">C · area 2</p></div><div class="rv-slot"></div></article><article class="item" id="SR-202" data-review-id="SR-202"><div class="item-body"><h3><small>SR-202</small> Private personal state.</h3><p>Personal documents, memory and conversations, including work chats, stay private.</p><p class="src">C · area 2</p></div><div class="rv-slot"></div></article><article class="item" id="SR-203" data-review-id="SR-203"><div class="item-body"><h3><small>SR-203</small> Personal skills.</h3><p>People keep the skills they develop personally and choose what expertise to share.</p><p class="src">C · area 2</p></div><div class="rv-slot"></div></article><article class="item" id="SR-204" data-review-id="SR-204"><div class="item-body"><h3><small>SR-204</small> Ownership of personal expertise.</h3><p>An organization must not take a person’s expertise or claim it as its own. Sharing that expertise for team use does not transfer ownership.</p><p class="src">C · principle 2; Jason’s clarification, 2026-12-16</p></div><div class="rv-slot"></div></article><article class="item" id="SR-205" data-review-id="SR-205"><div class="item-body"><h3><small>SR-205</small> Personal memory only.</h3><p>The agent’s native memory remains the authoritative personal memory. It may retain personal information such as preferences, but must not save company information in persistent personal memory. Constella neither replaces native memory nor requires approval for each personal save.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-206" data-review-id="SR-206"><div class="item-body"><h3><small>SR-206</small> Join without import.</h3><p>Joining preserves the agent&#x27;s existing understanding of its owner without importing the personal profile into the organization.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-207" data-review-id="SR-207"><div class="item-body"><h3><small>SR-207</small> Remembering is not publishing.</h3><p>Remembering a preference neither publishes it nor authorizes a company copy of it.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-208" data-review-id="SR-208"><div class="item-body"><h3><small>SR-208</small> Company facts in company records.</h3><p>Identifiable project, client and company facts are kept in organization files, not in a member&#x27;s persistent personal memory.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><h2 id="sec-4">3.4 Membership and agent connections</h2><article class="item" id="SR-301" data-review-id="SR-301"><div class="item-body"><h3><small>SR-301</small> Invitation.</h3><p>A person joins through an authorized organization invitation.</p><p class="src">C · 3.1</p></div><div class="rv-slot"></div></article><article class="item" id="SR-302" data-review-id="SR-302"><div class="item-body"><h3><small>SR-302</small> Connect in place.</h3><p>A member connects their existing agent where it runs, without exposing private information.</p><p class="src">C · 3.2</p></div><div class="rv-slot"></div></article><article class="item" id="SR-303" data-review-id="SR-303"><div class="item-body"><h3><small>SR-303</small> Recommended hosting.</h3><p>For the MVP, if a member’s Hermes backend is not already running on a server, Constella strongly recommends moving it to the team’s always-on server. This lets the agent respond to authorized requests around the clock, even when the member’s computer is off. The member decides where the backend runs. Neither moving nor continuous availability is a condition of membership.</p><p class="src">C · 3.2; Jason, 2026-12-16</p></div><div class="rv-slot"></div></article><article class="item" id="SR-304" data-review-id="SR-304"><div class="item-body"><h3><small>SR-304</small> Several memberships.</h3><p>A person can belong to several organizations and teams at once.</p><p class="src">C · 3.3</p></div><div class="rv-slot"></div></article><article class="item" id="SR-305" data-review-id="SR-305"><div class="item-body"><h3><small>SR-305</small> Services independent of joining.</h3><p>A member can easily connect authorized organization services and AI models independently of joining or moving the agent.</p><p class="src">C · 3.4</p></div><div class="rv-slot"></div></article><article class="item" id="SR-306" data-review-id="SR-306"><div class="item-body"><h3><small>SR-306</small> Disconnect or replace.</h3><p>A member can disconnect or replace an agent without changing membership. Revoking the old connection preserves the member’s messaging rights and does not disable a replacement. Replacement is an exception, not the recommended path, because memory and personal skills may not transfer.</p><p class="src">C · 3.5; MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-307" data-review-id="SR-307"><div class="item-body"><h3><small>SR-307</small> Administration.</h3><p>Team admins manage only their own teams. Organization admins manage the entire organization, including teams, members, permissions, removals and organization-wide policies.</p><p class="src">C · 3.6; O-4</p></div><div class="rv-slot"></div></article><article class="item" id="SR-308" data-review-id="SR-308"><div class="item-body"><h3><small>SR-308</small> Leaving.</h3><p>Leaving a team or organization ends the access granted by that membership.</p><p class="src">C · 3.7</p></div><div class="rv-slot"></div></article><article class="item" id="SR-309" data-review-id="SR-309"><div class="item-body"><h3><small>SR-309</small> Attribution.</h3><p>Past decisions, contributions and task ownership remain attributed to the person, by name, after they leave.</p><p class="src">C · 3.8</p></div><div class="rv-slot"></div></article><article class="item" id="SR-310" data-review-id="SR-310"><div class="item-body"><h3><small>SR-310</small> Rejoining.</h3><p>A returning member keeps the same identity but does not automatically regain previous permissions.</p><p class="src">C · 3.9</p></div><div class="rv-slot"></div></article><article class="item" id="SR-312" data-review-id="SR-312"><div class="item-body"><h3><small>SR-312</small> Confirm revocation.</h3><p>When a member revokes an agent’s access, each affected service must confirm that it has disabled the agent’s connection. Constella keeps notifying any service that has not yet confirmed.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-313" data-review-id="SR-313"><div class="item-body"><h3><small>SR-313</small> Changing an agent’s hosting location.</h3><p>Moving the same agent to another device or server preserves its memory, conversations and skills, renews its organization service credentials and transfers scheduled work without duplicate runs.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-314" data-review-id="SR-314"><div class="item-body"><h3><small>SR-314</small> Reversible move.</h3><p>A failed move can be rolled back. The original installation remains available until the move is verified.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-315" data-review-id="SR-315"><div class="item-body"><h3><small>SR-315</small> Hosted agent isolation.</h3><p>The team must isolate each hosted agent’s running processes and private data from the rest of the server. Other members, agents and unrelated services must not be able to read or change its private state or control it. The agent may access only the server resources and services it is authorized to use.</p><p class="src">C · Jason, 2026-12-16</p></div><div class="rv-slot"></div></article><article class="item" id="SR-316" data-review-id="SR-316"><div class="item-body"><h3><small>SR-316</small> Hosting privacy notice.</h3><p>The service agreement must prohibit server administrators from inspecting private agent memory or logs. Before members decide whether to move, explain the contractual protection first, then the technical limits, model provider policies and local option.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-317" data-review-id="SR-317"><div class="item-body"><h3><small>SR-317</small> Personal files after a move.</h3><p>Personal projects already on the member&#x27;s device stay there unless deliberately moved. New personal work on a hosted agent gets a private space; organization projects stay in organization storage.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-318" data-review-id="SR-318"><div class="item-body"><h3><small>SR-318</small> Hosted data encryption.</h3><p>Stored agent data and backups are encrypted. Hosted agents must also meet SR-315.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><h2 id="sec-5">3.5 Shared file permissions</h2><article class="item" id="SR-401" data-review-id="SR-401"><div class="item-body"><h3><small>SR-401</small> Custody.</h3><p>Work products and confidential records are kept in organization-controlled storage.</p><p class="src">C · 4.1</p></div><div class="rv-slot"></div></article><article class="item" id="SR-402" data-review-id="SR-402"><div class="item-body"><h3><small>SR-402</small> Grants.</h3><p>Access can be granted to a team or a person, including temporarily. An expired grant no longer authorizes access.</p><p class="src">C · 4.2–4.3</p></div><div class="rv-slot"></div></article><article class="item" id="SR-403" data-review-id="SR-403"><div class="item-body"><h3><small>SR-403</small> Owners&#x27; limits.</h3><p>An agent cannot exceed its owner&#x27;s permissions.</p><p class="src">C · 4.4</p></div><div class="rv-slot"></div></article><article class="item" id="SR-404" data-review-id="SR-404"><div class="item-body"><h3><small>SR-404</small> Departure ends access.</h3><p>Leaving ends access granted by membership, including existing sessions.</p><p class="src">C · 4.8</p></div><div class="rv-slot"></div></article><article class="item" id="SR-405" data-review-id="SR-405"><div class="item-body"><h3><small>SR-405</small> No personal copies.</h3><p>Permission to use sensitive information does not authorize a personal copy. An agent must refuse to save restricted material to a member&#x27;s personal computer. A skill can guide this behaviour but cannot prevent manual copying; stronger controls are deferred.</p><p class="src">C · area 4, MVP note</p></div><div class="rv-slot"></div></article><article class="item" id="SR-407" data-review-id="SR-407"><div class="item-body"><h3><small>SR-407</small> Direct access.</h3><p>Members can directly access server-hosted files they are authorized to use.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-408" data-review-id="SR-408"><div class="item-body"><h3><small>SR-408</small> Verified delegation.</h3><p>An agent acts on files under verified delegation from its owner, not on a claimed identity alone.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-409" data-review-id="SR-409"><div class="item-body"><h3><small>SR-409</small> Workspace administration.</h3><p>A team can have multiple team admins who manage its project workspace, membership and temporary grants.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-410" data-review-id="SR-410"><div class="item-body"><h3><small>SR-410</small> Team files in personal workspaces.</h3><p>By default, members can ask their agent to search, read and edit team files from a personal workspace without switching projects, subject to existing permissions. Changes are saved in organization storage. Individual members and organization admins can enable read-only access from personal workspaces only through the command-line interface (CLI), either directly or by asking an agent to use it. Neither application displays this setting.</p><p class="src">C · MVP review; O-6</p></div><div class="rv-slot"></div></article><article class="item" id="SR-411" data-review-id="SR-411"><div class="item-body"><h3><small>SR-411</small> Asymmetric access.</h3><p>Organization work cannot reach a member&#x27;s private files or another team&#x27;s resources by default.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-412" data-review-id="SR-412"><div class="item-body"><h3><small>SR-412</small> Grant survival.</h3><p>Ending team membership ends team-held access but does not cancel an independent personal grant. Leaving the organization removes personal grants as well; rejoining restores neither.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-413" data-review-id="SR-413"><div class="item-body"><h3><small>SR-413</small> Grant scope.</h3><p>A grant applies to the folder where it was made and to that folder&#x27;s descendants; overlapping grants resolve to the highest level.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-414" data-review-id="SR-414"><div class="item-body"><h3><small>SR-414</small> Access after membership changes.</h3><p>File, task and skill services must use current team and organization membership to decide access. When someone leaves a team or organization, no service may continue granting access based on that membership, even if it missed the update.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-415" data-review-id="SR-415"><div class="item-body"><h3><small>SR-415</small> Team baseline.</h3><p>Ordinary members share the same baseline access to their team&#x27;s files, projects and tasks. Additional access comes from grants, not rank.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><h2 id="sec-6">3.6 Shared skills and team procedures</h2><article class="item" id="SR-406" data-review-id="SR-406"><div class="item-body"><h3><small>SR-406</small> Continuity.</h3><p>When someone leaves, authorized colleagues can still run the organization&#x27;s workflows with the essential skills and templates developed for them, including templates embedded in skills. This does not require access to the former member&#x27;s private agent or personal library.</p><p class="src">C · 4.9</p></div><div class="rv-slot"></div></article><article class="item" id="SR-501" data-review-id="SR-501"><div class="item-body"><h3><small>SR-501</small> Voluntary sharing.</h3><p>An individual chooses whether to publish a personal skill for others or install a copy in their own agent.</p><p class="src">C · 5.1</p></div><div class="rv-slot"></div></article><article class="item" id="SR-502" data-review-id="SR-502"><div class="item-body"><h3><small>SR-502</small> Operational skills on demand.</h3><p>The organization maintains operational skills centrally. An authorized personal agent can retrieve the current procedure on demand and perform the work without installing a personal copy.</p><p class="src">C · 5.2</p></div><div class="rv-slot"></div></article><article class="item" id="SR-503" data-review-id="SR-503"><div class="item-body"><h3><small>SR-503</small> Collective improvement.</h3><p>Multiple people can improve shared and operational skills together.</p><p class="src">C · 5.4</p></div><div class="rv-slot"></div></article><article class="item" id="SR-504" data-review-id="SR-504"><div class="item-body"><h3><small>SR-504</small> Contribution history.</h3><p>The record preserves who contributed what as a skill evolves, including contributions that did not edit it, such as identifying a flaw.</p><p class="src">C · 5.5</p></div><div class="rv-slot"></div></article><article class="item" id="SR-505" data-review-id="SR-505"><div class="item-body"><h3><small>SR-505</small> Operational continuity.</h3><p>Operational skills remain available to authorized colleagues after their creators leave.</p><p class="src">C · 5.6</p></div><div class="rv-slot"></div></article><article class="item" id="SR-506" data-review-id="SR-506"><div class="item-body"><h3><small>SR-506</small> Starter skills.</h3><p>A team can start with a common set of skills without anyone publishing a personal skill. The set is not mandatory for members.</p><p class="src">C · 5.8</p></div><div class="rv-slot"></div></article><article class="item" id="SR-507" data-review-id="SR-507"><div class="item-body"><h3><small>SR-507</small> Publish, update, discover, install.</h3><p>People can publish, update, discover and install selected skills. The publishing flow lets the publisher generalize a skill to remove private details before release.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-508" data-review-id="SR-508"><div class="item-body"><h3><small>SR-508</small> Audience.</h3><p>A publisher chooses all active members, named teams or named people. A later joiner to a named team gains access to that team&#x27;s releases. A release keeps its chosen audience independently of the publisher&#x27;s later work context or later policy changes.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-509" data-review-id="SR-509"><div class="item-body"><h3><small>SR-509</small> Default and ceiling.</h3><p>Administrators set the default audience used when none is chosen (initially Everyone) and the widest audience allowed without approval. Omitting the audience uses the default without an extra prompt but does not skip the publishing checks. The ceiling applies to the chosen scope, not to the number of named recipients.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-510" data-review-id="SR-510"><div class="item-body"><h3><small>SR-510</small> Two checks.</h3><p>Publishing checks permission to publish and permission for the chosen audience separately. Team or person exceptions can narrow or extend the allowed audience; a team exception applies only in that work context. Only a person can be blocked.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-511" data-review-id="SR-511"><div class="item-body"><h3><small>SR-511</small> Failure and approval.</h3><p>If either check fails, nothing is saved. If only the audience is too broad, the publisher may request separate approval and retry the same publish after approval. Approval for a wider audience does not remove a personal block, and a publishing block does not bar discovery or installation.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-512" data-review-id="SR-512"><div class="item-body"><h3><small>SR-512</small> Confidentiality.</h3><p>Publishing or installing a skill grants no access to confidential records.</p><p class="src">C · 4.2, 4.5</p></div><div class="rv-slot"></div></article><h2 id="sec-7">3.7 Organization agents</h2><article class="item" id="SR-601" data-review-id="SR-601"><div class="item-body"><h3><small>SR-601</small> Responsibilities.</h3><p>An organization can assign an agent ongoing responsibilities and limit its permissions to the shared resources needed for those duties. The role does not depend on an employee&#x27;s personal agent staying online.</p><p class="src">C · 6.1</p></div><div class="rv-slot"></div></article><article class="item" id="SR-602" data-review-id="SR-602"><div class="item-body"><h3><small>SR-602</small> Requests.</h3><p>Personal agents can request work from an organization agent and receive authorized results. Requests do not bypass permissions or required human approvals.</p><p class="src">C · 6.2</p></div><div class="rv-slot"></div></article><article class="item" id="SR-603" data-review-id="SR-603"><div class="item-body"><h3><small>SR-603</small> Replaceable modules.</h3><p>An organization can connect, customize and replace its own agent modules without changing how colleagues and their personal agents collaborate. Constella does not prescribe the roles.</p><p class="src">C · 6.5</p></div><div class="rv-slot"></div></article><article class="item" id="SR-604" data-review-id="SR-604"><div class="item-body"><h3><small>SR-604</small> MVP demonstration.</h3><p>For the meeting-helper example, an authorized transcript yields a summary separating decisions, proposals and follow-up items. An unauthorized colleague receives no restricted details. This example tests integration, not delivery of a bundled agent.</p><p class="src">C · 6.3 example</p></div><div class="rv-slot"></div></article><article class="item" id="SR-605" data-review-id="SR-605"><div class="item-body"><h3><small>SR-605</small> Replacement is transparent.</h3><p>Replacing the meeting helper does not require employees to change their personal agents.</p><p class="src">C · 6 example</p></div><div class="rv-slot"></div></article><h2 id="sec-8">3.8 Task assignments and history</h2><article class="item" id="SR-701" data-review-id="SR-701"><div class="item-body"><h3><small>SR-701</small> Tracker read and write.</h3><p>For the team pilot, agents can read and write the team&#x27;s Vikunja projects under each person&#x27;s own identity and authority.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-702" data-review-id="SR-702"><div class="item-body"><h3><small>SR-702</small> One structure.</h3><p>Organization teams and projects match between the tracker, the files and the organization record. The tracker does not maintain an independent team or project structure.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-703" data-review-id="SR-703"><div class="item-body"><h3><small>SR-703</small> Coordination facts.</h3><p>Constella preserves essential coordination facts that the tracker cannot show, independently of the tracker.</p><p class="src">C · collaboration 6; R-04</p></div><div class="rv-slot"></div></article><article class="item" id="SR-704" data-review-id="SR-704"><div class="item-body"><h3><small>SR-704</small> No universal tracker.</h3><p>Other teams are not required to use Vikunja, a common field set or a prescribed workflow.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-705" data-review-id="SR-705"><div class="item-body"><h3><small>SR-705</small> Tracker project access.</h3><p>Tracker project access can be granted directly to individuals or teams, including temporarily.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-706" data-review-id="SR-706"><div class="item-body"><h3><small>SR-706</small> Project continuity.</h3><p>Organization projects remain accessible and manageable by authorized members even after their creator leaves the organization.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-707" data-review-id="SR-707"><div class="item-body"><h3><small>SR-707</small> Departure from the tracker.</h3><p>Before memberships are removed, the departing person&#x27;s tracker sign-in is disabled and existing sessions stop. The account is disabled, not deleted; comments and creator names keep their attribution.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-708" data-review-id="SR-708"><div class="item-body"><h3><small>SR-708</small> Assignment history.</h3><p>If the tracker deletes task assignments when project access ends, Constella still lets a colleague recover who was responsible for past work.</p><p class="src">C · 3.8; 0008</p></div><div class="rv-slot"></div></article><h2 id="sec-9">3.9 Member and admin applications</h2><article class="item" id="SR-801" data-review-id="SR-801"><div class="item-body"><h3><small>SR-801</small> Separate member and admin applications.</h3><p>Constella provides two distinct applications, not a single dashboard. Both respect the user’s assigned permissions.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="SR-802" data-review-id="SR-802"><div class="item-body"><h3><small>SR-802</small> Administrative permission enforcement.</h3><p>Constella must enforce administrative permissions regardless of how an action is requested, whether through the member application, admin application, an AI agent or a direct API request. Unauthorized actions must be rejected.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><h2 id="sec-10">4.1 Availability and recovery</h2><article class="item" id="NFR-01" data-review-id="NFR-01"><div class="item-body"><h3><small>NFR-01</small> Offline is normal.</h3><p>An agent may be offline. Membership, identity, attribution and access remain. No continuous availability, mirroring, replication or failover is required.</p><p class="src">C · 3.2; deferred note</p></div><div class="rv-slot"></div></article><article class="item" id="NFR-02" data-review-id="NFR-02"><div class="item-body"><h3><small>NFR-02</small> Restart consistency.</h3><p>A service that restarts applies pending membership and revocation changes before accepting requests.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="NFR-03" data-review-id="NFR-03"><div class="item-body"><h3><small>NFR-03</small> Recoverable move.</h3><p>A failed agent move leaves the original installation usable and can be rolled back.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><h2 id="sec-11">4.2 Portability and licensing</h2><article class="item" id="NFR-04" data-review-id="NFR-04"><div class="item-body"><h3><small>NFR-04</small> Self-hosting.</h3><p>An organization can run all Constella services and keep its data on infrastructure it controls.</p><p class="src">C · 7.2</p></div><div class="rv-slot"></div></article><article class="item" id="NFR-05" data-review-id="NFR-05"><div class="item-body"><h3><small>NFR-05</small> No mandatory hosted service.</h3><p>Neither our hosting, Nous-hosted team services nor proprietary SaaS is required.</p><p class="src">C · 7.3</p></div><div class="rv-slot"></div></article><article class="item" id="NFR-06" data-review-id="NFR-06"><div class="item-body"><h3><small>NFR-06</small> Licensing.</h3><p>Constella&#x27;s own code is GPLv3. GPL, LGPL and permissive licences are acceptable dependencies; AGPL and restrictive service licences are excluded from mandatory dependencies.</p><p class="src">C · 7.1, 7.3; Jason&#x27;s decision, 2026-12-16</p></div><div class="rv-slot"></div></article><article class="item" id="NFR-07" data-review-id="NFR-07"><div class="item-body"><h3><small>NFR-07</small> Installable by another organization.</h3><p>Another organization can follow the supplied instructions to install, configure and run Constella without undocumented setup steps.</p><p class="src">C · 7.5</p></div><div class="rv-slot"></div></article><h2 id="sec-12">4.3 Extensibility and maintenance</h2><article class="item" id="NFR-08" data-review-id="NFR-08"><div class="item-body"><h3><small>NFR-08</small> Add and replace.</h3><p>Teams can add or replace tools, skills and integrations without rebuilding core coordination. After a change, members can still hand off tasks and use existing grants without recreating their memberships.</p><p class="src">C · 7.4</p></div><div class="rv-slot"></div></article><article class="item" id="NFR-09" data-review-id="NFR-09"><div class="item-body"><h3><small>NFR-09</small> Safe customization.</h3><p>Teams can customize Constella with AI coding assistants while preserving privacy, access controls and data integrity.</p><p class="src">C · 7.6</p></div><div class="rv-slot"></div></article><article class="item" id="NFR-10" data-review-id="NFR-10"><div class="item-body"><h3><small>NFR-10</small> Separable modules.</h3><p>Organization-agent modules and Hermes-specific additions are separable from coordination. Adding a tool does not require changing every agent integration.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="NFR-11" data-review-id="NFR-11"><div class="item-body"><h3><small>NFR-11</small> Checked compatibility.</h3><p>Compatibility with upstream Hermes upgrades is checked rather than assumed.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><h2 id="sec-13">4.4 Usability and compatibility</h2><article class="item" id="NFR-12" data-review-id="NFR-12"><div class="item-body"><h3><small>NFR-12</small> Existing work surface.</h3><p>For the team pilot, members continue using Hermes Desktop without installing a replacement chat client.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="NFR-13" data-review-id="NFR-13"><div class="item-body"><h3><small>NFR-13</small> Easy joining and leaving.</h3><p>Aim for one click to accept an invitation and join, or to leave through the member application. Joining requires minimal setup and no rebuilding of the personal agent. Connecting organization services and models is separate from joining.</p><p class="src">C · 3.1–3.4; MVP review</p></div><div class="rv-slot"></div></article><article class="item" id="NFR-14" data-review-id="NFR-14"><div class="item-body"><h3><small>NFR-14</small> Hermes first.</h3><p>The team pilot supports existing Hermes agents. Support for additional runtimes is a longer-term aim.</p><p class="src">C · MVP review</p></div><div class="rv-slot"></div></article>
+</main>
+<dialog id="feedback-dialog">
+<h3>Review feedback</h3>
+<textarea id="feedback-text" readonly aria-label="Review feedback"></textarea>
+<div class="dialog-actions">
+<button type="button" class="ghost" id="download-json">Download JSON</button>
+<button type="button" class="ghost" id="close-dialog">Close</button>
+<button type="button" id="copy-again">Copy</button>
+</div>
+</dialog>
+<script>
+
+/* Constella review kit: inject a traffic-light + comment control into every
+ * element that carries data-review-id. Self-contained; no dependencies.
+ *
+ * Usage:
+ *   <html data-review-key="constella-architecture-31-v1">
+ *   <element data-review-id="SR-101"> ... </element>
+ *   include this file with a normal script tag
+ *
+ * State is stored in localStorage. If storage is unavailable (for example a
+ * sandboxed preview), the controls still work in memory and Copy feedback
+ * remains available.
+ */
+(function () {
+  "use strict";
+  if (window.ConstellaReview) return;
+
+  var STYLE_ID = "constella-review-style";
+  if (!document.getElementById(STYLE_ID)) {
+    var style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = [
+      ".rv-widget{margin-top:10px;font:14px/1.45 system-ui,-apple-system,'Segoe UI',Arial,sans-serif}",
+      ".rv-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}",
+      ".rv-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #cbd6cc;background:#fff;color:#243434;border-radius:6px;padding:6px 9px;font:600 12px/1 inherit;cursor:pointer}",
+      ".rv-btn:hover{border-color:#8fa097}",
+      ".rv-dot{width:9px;height:9px;border-radius:50%;flex:none}",
+      ".rv-approve .rv-dot{background:#22a35a}",
+      ".rv-amend .rv-dot{background:#e0a526}",
+      ".rv-reject .rv-dot{background:#d64545}",
+      ".rv-quote{border-style:dashed;color:#4b6257;font-weight:500}",
+      ".rv-btn[aria-pressed='true']{box-shadow:inset 0 0 0 1px currentColor}",
+      ".rv-approve[aria-pressed='true']{background:#eef8f0;border-color:#9bcfaa;color:#176232}",
+      ".rv-amend[aria-pressed='true']{background:#fff7e5;border-color:#e7c477;color:#7a5200}",
+      ".rv-reject[aria-pressed='true']{background:#fdeeee;border-color:#e0a0a0;color:#972525}",
+      ".rv-state{margin-left:auto;font-size:12px;color:#6b7b73;white-space:nowrap}",
+      ".rv-note{width:100%;margin-top:7px;box-sizing:border-box;border:1px solid #b1bdb7;border-radius:6px;padding:7px 8px;font:inherit;resize:vertical;min-height:38px;background:#fff;color:inherit}",
+      ".rv-note:focus{outline:2px solid #14584933;border-color:#145849}",
+      ".rv-widget[data-rv-status='approve'] .rv-state{color:#176232}",
+      ".rv-widget[data-rv-status='amend'] .rv-state{color:#7a5200}",
+      ".rv-widget[data-rv-status='reject'] .rv-state{color:#972525}",
+      "[data-review-status='approve']{border-left:4px solid #22a35a}",
+      "[data-review-status='amend']{border-left:4px solid #e0a526}",
+      "[data-review-status='reject']{border-left:4px solid #d64545}",
+      "@media(max-width:680px){.rv-state{margin-left:0;width:100%}}"
+    ].join("");
+    document.head.appendChild(style);
+  }
+
+  var keyAttr = document.documentElement.getAttribute("data-review-key") || "default";
+  var storageKey = "constella-review:" + keyAttr;
+  var storageOK = true;
+  var saved = {};
+  try {
+    var raw = window.localStorage.getItem(storageKey);
+    if (raw) saved = JSON.parse(raw) || {};
+  } catch (e) {
+    storageOK = false;
+  }
+
+  var items = Array.prototype.slice.call(document.querySelectorAll("[data-review-id]"));
+  var state = {};
+  items.forEach(function (item) {
+    var id = item.getAttribute("data-review-id");
+    if (saved[id] && typeof saved[id] === "object") {
+      state[id] = {
+        decision: saved[id].decision || "",
+        note: saved[id].note || ""
+      };
+    }
+  });
+
+  function persist() {
+    var clean = {};
+    Object.keys(state).forEach(function (id) {
+      var v = state[id];
+      if (v && (v.decision || (v.note && v.note.trim()))) {
+        clean[id] = { decision: v.decision || "", note: v.note || "" };
+      }
+    });
+    if (!storageOK) return;
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(clean));
+    } catch (e) {
+      storageOK = false;
+      updateProgress();
+    }
+  }
+
+  function entry(id) {
+    if (!state[id]) state[id] = { decision: "", note: "" };
+    return state[id];
+  }
+
+  function statusLabel(v) {
+    if (!v || (!v.decision && !(v.note && v.note.trim()))) return "Unreviewed";
+    if (v.decision === "approve") return "Approved";
+    if (v.decision === "amend") return "Needs amendment";
+    if (v.decision === "reject") return "Rejected";
+    return "Comment";
+  }
+
+  function makeWidget(item) {
+    var id = item.getAttribute("data-review-id");
+    var slot = item.querySelector(".rv-slot") || item;
+    var widget = document.createElement("div");
+    widget.className = "rv-widget";
+    widget.setAttribute("data-rv-for", id);
+
+    var bar = document.createElement("div");
+    bar.className = "rv-bar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Review decision for " + id);
+
+    function button(kind, label, title) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "rv-btn rv-" + kind;
+      b.setAttribute("data-rv-action", kind);
+      b.setAttribute("aria-pressed", "false");
+      b.title = title;
+      if (kind !== "quote") {
+        var dot = document.createElement("span");
+        dot.className = "rv-dot";
+        b.appendChild(dot);
+      }
+      b.appendChild(document.createTextNode(label));
+      return b;
+    }
+
+    var approve = button("approve", "Approve", "Approve this item");
+    var amend = button("amend", "Amend", "Needs amendment");
+    var reject = button("reject", "Reject", "Reject this item");
+    var quote = button("quote", "Quote selection", "Insert selected text into the comment box");
+
+    var status = document.createElement("span");
+    status.className = "rv-state";
+
+    bar.appendChild(approve);
+    bar.appendChild(amend);
+    bar.appendChild(reject);
+    bar.appendChild(quote);
+    bar.appendChild(status);
+
+    var note = document.createElement("textarea");
+    note.className = "rv-note";
+    note.rows = 2;
+    note.placeholder = "Add a comment…";
+    note.setAttribute("aria-label", "Comment on " + id);
+
+    widget.appendChild(bar);
+    widget.appendChild(note);
+    slot.appendChild(widget);
+
+    widget._refs = { approve: approve, amend: amend, reject: reject, quote: quote, status: status, note: note };
+
+    [approve, amend, reject].forEach(function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.getAttribute("data-rv-action");
+        var v = entry(id);
+        v.decision = v.decision === kind ? "" : kind;
+        persist();
+        renderItem(id);updateProgress();
+        if (v.decision === "amend") note.focus();
+      });
+    });
+
+    note.addEventListener("input", function () {
+      var v = entry(id);
+      v.note = note.value;
+      persist();
+      renderItem(id);updateProgress();
+    });
+
+    quote.addEventListener("click", function () {
+      var sel = window.getSelection();
+      var text = sel && !sel.isCollapsed ? String(sel).trim() : "";
+      if (!text) {
+        status.textContent = "Select text first";
+        return;
+      }
+      var anchor = sel.anchorNode;
+      if (!anchor || !item.contains(anchor) || (anchor.nodeType === 1 ? anchor : anchor.parentElement).closest(".rv-widget")) {
+        status.textContent = "Select text in this item";
+        return;
+      }
+      text = text.replace(/\s+/g, " ").slice(0, 300);
+      var prefix = '> "' + text + '"\n';
+      var v = entry(id);
+      v.note = prefix + (v.note && v.note.indexOf(prefix) !== 0 ? v.note : "");
+      note.value = v.note;
+      persist();
+      renderItem(id);updateProgress();
+      note.focus();
+      if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    });
+
+    return widget;
+  }
+
+  var widgets = {};
+  items.forEach(function (item) {
+    widgets[item.getAttribute("data-review-id")] = makeWidget(item);
+  });
+
+  function renderItem(id) {
+    var item = document.querySelector('[data-review-id="' + id.replace(/"/g, '\\"') + '"]');
+    var widget = widgets[id];
+    if (!item || !widget) return;
+    var v = state[id] || { decision: "", note: "" };
+    item.setAttribute("data-review-status", v.decision || "");
+    widget.setAttribute("data-rv-status", v.decision || "");
+    widget._refs.approve.setAttribute("aria-pressed", v.decision === "approve" ? "true" : "false");
+    widget._refs.amend.setAttribute("aria-pressed", v.decision === "amend" ? "true" : "false");
+    widget._refs.reject.setAttribute("aria-pressed", v.decision === "reject" ? "true" : "false");
+    widget._refs.status.textContent = storageOK ? statusLabel(v) : "Storage unavailable — copy before closing";
+    if (widget._refs.note.value !== v.note) widget._refs.note.value = v.note || "";
+  }
+
+  function updateProgress() {
+    var decided = 0;
+    var comments = 0;
+    items.forEach(function (item) {
+      var v = state[item.getAttribute("data-review-id")];
+      if (v && v.decision) decided++;
+      if (v && v.note && v.note.trim()) comments++;
+    });
+    var el = document.getElementById("rv-progress");
+    if (el) el.textContent = decided + "/" + items.length + " decided" + (comments ? " · " + comments + " comment" + (comments === 1 ? "" : "s") : "");
+    var msg = document.getElementById("rv-msg");
+    if (msg && !storageOK) msg.textContent = "Storage unavailable. Copy your feedback before closing this page.";
+  }
+
+  function renderAll() {
+    items.forEach(function (item) {
+      renderItem(item.getAttribute("data-review-id"));
+    });
+    updateProgress();
+  }
+
+  function cleanState() {
+    var out = {};
+    Object.keys(state).forEach(function (id) {
+      var v = state[id];
+      if (v && (v.decision || (v.note && v.note.trim()))) {
+        out[id] = { decision: v.decision || "", note: v.note || "" };
+      }
+    });
+    return out;
+  }
+
+  function exportText() {
+    var lines = ["Constella review feedback — unmarked items remain undecided."];
+    items.forEach(function (item) {
+      var id = item.getAttribute("data-review-id");
+      var v = state[id];
+      if (!v || (!v.decision && !(v.note && v.note.trim()))) return;
+      var label = { approve: "Approve", amend: "Amend", reject: "Reject" }[v.decision] || "";
+      var note = (v.note || "").trim().replace(/\n/g, " ");
+      lines.push(id + ": " + [label, note].filter(Boolean).join(" — "));
+    });
+    return lines.join("\n");
+  }
+
+  function exportJSON() {
+    return JSON.stringify({
+      review_key: keyAttr,
+      exported_at: new Date().toISOString(),
+      total: items.length,
+      items: cleanState()
+    }, null, 2);
+  }
+
+  window.ConstellaReview = {
+    get: cleanState,
+    exportText: exportText,
+    exportJSON: exportJSON,
+    key: storageKey,
+    clear: function () {
+      state = {};
+      var savedClean = {};
+      if (storageOK) {
+        try { window.localStorage.removeItem(storageKey); } catch (e) {}
+      }
+      renderAll();
+    }
+  };
+
+  renderAll();
+  window.dispatchEvent(new CustomEvent("constella-review-ready", { detail: { total: items.length } }));
+})();
+
+
+</script>
+<script>
+(function(){
+  var jump = document.getElementById('jump');
+  jump.addEventListener('change', function(){
+    var el = document.getElementById(jump.value);
+    if (el) el.scrollIntoView();
+    jump.selectedIndex = 0;
+  });
+  var dialog = document.getElementById('feedback-dialog');
+  var out = document.getElementById('feedback-text');
+  function openFeedback(){
+    out.value = window.ConstellaReview.exportText();
+    dialog.showModal();
+    out.focus();
+    out.select();
+    try {
+      var p = navigator.clipboard.writeText(out.value);
+      if (p && p.catch) p.catch(function () { out.select(); });
+    } catch (e) {}
+  }
+  document.getElementById('copy').addEventListener('click', openFeedback);
+  document.getElementById('close-dialog').addEventListener('click', function(){ dialog.close(); });
+  document.getElementById('copy-again').addEventListener('click', function(){
+    out.select();
+    try { navigator.clipboard.writeText(out.value); } catch (e) {}
+    try { document.execCommand('copy'); } catch (e) {}
+  });
+  document.getElementById('download-json').addEventListener('click', function(){
+    var blob = new Blob([window.ConstellaReview.exportJSON()], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'review-feedback.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+})();
+</script>
+</body>
+</html>

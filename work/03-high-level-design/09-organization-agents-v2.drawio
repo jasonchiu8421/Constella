@@ -1,0 +1,82 @@
+<mxfile host="65bd71144e">
+    <diagram id="team9" name="Team ownership and access">
+        <mxGraphModel dx="1322" dy="851" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="695" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;fontSize=15;fontStyle=1;fontColor=#0f172a;" value="&lt;b&gt;Constella    /    3.9     Team ownership and agent access      ·      v2    /    For review&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="38" width="1250" x="28" y="15" as="geometry"/>
+                </mxCell>
+                <mxCell id="api" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#F8FAFC;strokeColor=#94a3b8;" value="&lt;b&gt;Management API&lt;/b&gt;&lt;br&gt;Check the owning team admin’s authority.&lt;br&gt;Route access changes to the service." vertex="1">
+                    <mxGeometry height="90" width="350" x="410" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="agent" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#f8fafc;strokeColor=#94a3b8;" value="&lt;b&gt;Team control   /   One organization agent&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="390" width="450" x="360" y="224" as="geometry"/>
+                </mxCell>
+                <mxCell id="native" parent="agent" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#FFFFCC;strokeColor=#8eb0da;" value="&lt;b&gt;Hermes runtime   ·   see 3.2&lt;/b&gt;&lt;br&gt;One agent for chat, A2A, schedules and events.&lt;br&gt;&lt;br&gt;Verify the sender and requested action.&lt;br&gt;Separate each DM and group context.&lt;br&gt;Reply in the same chat only if the audience&lt;br&gt;may see the result. Respect required approvals." vertex="1">
+                    <mxGeometry height="174" width="390" x="30" y="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="ops" parent="agent" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#def6ec;strokeColor=#409879;" value="&lt;b&gt;Constella plugin   /   Organization tools&lt;/b&gt;&lt;br&gt;Send requests and call services as the&lt;br&gt;team-owned agent." vertex="1">
+                    <mxGeometry height="85" width="390" x="30" y="276" as="geometry"/>
+                </mxCell>
+                <mxCell id="desktop" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#f8fafc;strokeColor=#94a3b8;" value="&lt;b&gt;Schedules and events&lt;/b&gt;&lt;br&gt;Scheduled job or a new&lt;br&gt;registration, for example" vertex="1">
+                    <mxGeometry height="100" width="230" x="25" y="284" as="geometry"/>
+                </mxCell>
+                <mxCell id="relay" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#f8fafc;strokeColor=#94a3b8;" value="&lt;b&gt;A2A relay   ·   see 3.5&lt;/b&gt;&lt;br&gt;Standard contact rules&lt;br&gt;in both directions.&lt;br&gt;&lt;br&gt;Contact grants no access&lt;br&gt;to team records." vertex="1">
+                    <mxGeometry height="170" width="230" x="25" y="415" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#effbf5;strokeColor=#7ab79d;" value="&lt;b&gt;Each resource service&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="556" width="365" x="930" y="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="mg" parent="svc" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#DAE8FC;strokeColor=#409879;" value="&lt;b&gt;Management interface&lt;/b&gt;&lt;br&gt;Restrict or revoke this agent’s access&lt;br&gt;without changing the rest of the team." vertex="1">
+                    <mxGeometry height="95" width="315" x="25" y="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="rules" parent="svc" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#E1D5E7;strokeColor=#9877be;" value="&lt;b&gt;Stored rules&lt;/b&gt;&lt;br&gt;Team baseline and adjustments&lt;br&gt;for this agent" vertex="1">
+                    <mxGeometry height="85" width="315" x="25" y="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="access" parent="svc" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#FFE6CC;strokeColor=#409879;" value="&lt;b&gt;Local access check&lt;/b&gt;&lt;br&gt;Verify the agent and owning team.&lt;br&gt;Apply current rules to every call." vertex="1">
+                    <mxGeometry height="95" width="315" x="25" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="data" parent="svc" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#FFCCCC;strokeColor=#9877be;" value="&lt;b&gt;Team records&lt;/b&gt;&lt;br&gt;Files, tasks and skills stay with the&lt;br&gt;team when it replaces the agent." vertex="1">
+                    <mxGeometry height="85" width="315" x="25" y="442" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="text;html=1;fontSize=15;fontStyle=1;fontColor=#0f172a;" value="&lt;b&gt;Legend:   Arrows show calls, reads and writes. Replies are implicit.     ·     Directory and permission updates: 3.1&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="40" width="1260" x="25" y="630" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-mg" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;strokeColor=#385471;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.232;" target="mg" value="change access">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mg-rules" edge="1" parent="1" source="mg" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;strokeColor=#385471;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="rules" value="write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="access-rules" edge="1" parent="1" source="access" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;strokeColor=#385471;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="rules" value="read">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="access-data" edge="1" parent="1" source="access" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;strokeColor=#385471;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="data" value="if allowed">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="desktop-loop" edge="1" parent="1" source="desktop" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;strokeColor=#385471;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.299;" target="native" value="trigger">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="relay-gate" edge="1" parent="1" source="relay" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;strokeColor=#385471;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.1;entryX=0;entryY=0.862;" target="native" value="deliver A2A">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="tools-ops" edge="1" parent="1" source="native" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;strokeColor=#385471;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ops" value="invoke tool">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ops-relay" edge="1" parent="1" source="ops" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;strokeColor=#385471;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.75;" target="relay" value="send A2A">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ops-access" edge="1" parent="1" source="ops" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;strokeColor=#385471;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.78;" target="access" value="team access">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="chat" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=14;fontColor=#18324a;fillColor=#f8fafc;strokeColor=#94a3b8;" value="&lt;b&gt;Team chat&lt;/b&gt;&lt;br&gt;All team members by default&lt;br&gt;&lt;br&gt;Private message&lt;br&gt;Group @mention" vertex="1">
+                    <mxGeometry height="137" width="230" x="25" y="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="receive" edge="1" parent="1" source="chat" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=1;strokeColor=#385471;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.075;" target="native" value="DM or&amp;nbsp;&lt;div&gt;@mentions&lt;/div&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

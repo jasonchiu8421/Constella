@@ -1,0 +1,73 @@
+<mxfile host="65bd71144e">
+    <diagram id="pm-directory" name="Organization management">
+        <mxGraphModel dx="1143" dy="560" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1130" pageHeight="795" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;fontSize=15;fontStyle=1;align=left;arcSize=9;" value="&lt;b&gt;Constella   /   03     •     Invitations, agent pairing and the Directory                         Draft for review&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="35" width="1080" x="25" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="management" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=10;spacingTop=8;fontSize=12;fontColor=#0f172a;fillColor=#eff6ff;strokeColor=#93c5fd;fontStyle=1;fontSize=13;arcSize=9;" value="&lt;b&gt;Management API&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="290" width="740" x="25" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth" parent="management" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=10;spacingTop=8;fontSize=12;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#64748b;arcSize=9;" value="&lt;b&gt;Request checks&lt;/b&gt;&lt;br&gt;Verify the caller and their authority for the selected organization and team." vertex="1">
+                    <mxGeometry height="70" width="700" x="20" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="dashboard" parent="management" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=10;spacingTop=8;fontSize=12;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#64748b;arcSize=9;" value="&lt;b&gt;Invitations&lt;/b&gt;&lt;br&gt;Check who may invite and for which scope.&lt;br&gt;Validate acceptance by the intended person.&lt;br&gt;Joining does not require an agent connection." vertex="1">
+                    <mxGeometry height="105" width="325" x="20" y="165" as="geometry"/>
+                </mxCell>
+                <mxCell id="connection" parent="management" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=10;spacingTop=8;fontSize=12;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#64748b;arcSize=9;" value="&lt;b&gt;Agent pairing&lt;/b&gt;&lt;br&gt;Check active membership and verify the&lt;br&gt;installation the member selected. Deliver&lt;br&gt;credentials only to that installation." vertex="1">
+                    <mxGeometry height="105" width="325" x="395" y="165" as="geometry"/>
+                </mxCell>
+                <mxCell id="people" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=10;spacingTop=8;fontSize=12;fontColor=#0f172a;fillColor=#eff6ff;strokeColor=#93c5fd;fontStyle=1;fontSize=13;arcSize=9;" value="&lt;b&gt;Member’s environment&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="145" width="235" x="870" y="198" as="geometry"/>
+                </mxCell>
+                <mxCell id="member" parent="people" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=10;spacingTop=8;fontSize=12;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#64748b;arcSize=9;" value="&lt;b&gt;Existing personal agent&lt;/b&gt;&lt;br&gt;Prove which installation is connecting without sharing private chats or memory." vertex="1">
+                    <mxGeometry height="95" width="211" x="12" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="directory_zone" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=10;spacingTop=8;fontSize=12;fontColor=#0f172a;fillColor=#f0fdf4;strokeColor=#86efac;fontStyle=1;fontSize=13;arcSize=9;" value="&lt;b&gt;Directory&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="340" width="740" x="25" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="api" parent="directory_zone" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=10;spacingTop=8;fontSize=12;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#64748b;arcSize=9;" value="&lt;b&gt;Directory API&lt;/b&gt;&lt;br&gt;Validate membership and connection changes separately. Keep the person’s identity on return.&lt;br&gt;Replacing an agent changes the connection, not the person’s membership or roles." vertex="1">
+                    <mxGeometry height="97" width="700" x="20" y="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="store" parent="directory_zone" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=10;spacingTop=8;fontSize=12;fontColor=#0f172a;fillColor=#fffbeb;strokeColor=#fcd34d;fontStyle=1;fontSize=13;arcSize=9;" value="&lt;b&gt;Private Directory records&lt;/b&gt;&lt;br&gt;Memberships, teams, roles and agent links.&lt;br&gt;Invitations and their current status." vertex="1">
+                    <mxGeometry height="112" width="325" x="20" y="203" as="geometry"/>
+                </mxCell>
+                <mxCell id="publisher" parent="directory_zone" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=10;spacingTop=8;fontSize=12;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#64748b;arcSize=9;" value="&lt;b&gt;Roster and revocation publisher&lt;/b&gt;&lt;br&gt;Announce membership changes separately&lt;br&gt;from connection revocations. Retry until each&lt;br&gt;affected service confirms disconnection." vertex="1">
+                    <mxGeometry height="112" width="325" x="395" y="203" as="geometry"/>
+                </mxCell>
+                <mxCell id="services" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=10;spacingTop=8;fontSize=12;fontColor=#0f172a;fillColor=#f8fafc;strokeColor=#94a3b8;fontStyle=1;fontSize=13;arcSize=9;" value="&lt;b&gt;Affected services&lt;/b&gt;&lt;br&gt;Apply membership changes.&lt;br&gt;Disable only the revoked link&lt;br&gt;and confirm enforcement." vertex="1">
+                    <mxGeometry height="118" width="235" x="870" y="620" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="text;html=1;whiteSpace=wrap;align=left;fontSize=11;fontColor=#475569;arcSize=9;" value="&lt;b&gt;Legend:&lt;/b&gt;&lt;br&gt;Solid: requests or record access.&lt;br&gt;Dashed: change notices.&lt;br&gt;Replies and confirmations are implicit." vertex="1">
+                    <mxGeometry height="115" width="295" x="810" y="425" as="geometry"/>
+                </mxCell>
+                <mxCell id="e14" edge="1" parent="1" source="auth" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.23214;exitY=1;entryX=0.5;entryY=0;strokeColor=#334155;fontColor=#334155;fontSize=12;strokeWidth=1.6;endArrow=block;dashed=0;labelBackgroundColor=#ffffff;" target="dashboard" value="Issue or accept">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e15" edge="1" parent="1" source="auth" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.76786;exitY=1;entryX=0.5;entryY=0;strokeColor=#334155;fontColor=#334155;fontSize=12;strokeWidth=1.6;endArrow=block;dashed=0;labelBackgroundColor=#ffffff;" target="connection" value="Connect or replace">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e16" edge="1" parent="1" source="connection" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#334155;fontColor=#334155;fontSize=12;strokeWidth=1.6;endArrow=block;dashed=0;labelBackgroundColor=#ffffff;" target="member" value="Verify &amp;amp; pair">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e19" edge="1" parent="1" source="dashboard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0.23214;entryY=0;strokeColor=#334155;fontColor=#334155;fontSize=12;strokeWidth=1.6;endArrow=block;dashed=0;labelBackgroundColor=#ffffff;" target="api" value="Issue invitation or activate membership">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e20" edge="1" parent="1" source="connection" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0.76786;entryY=0;strokeColor=#334155;fontColor=#334155;fontSize=12;strokeWidth=1.6;endArrow=block;dashed=0;labelBackgroundColor=#ffffff;" target="api" value="Check membership / register verified link">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e27" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.23214;exitY=1;entryX=0.5;entryY=0;strokeColor=#B45309;fontColor=#B45309;fontSize=12;strokeWidth=1.6;endArrow=block;dashed=0;labelBackgroundColor=#ffffff;" target="store" value="Read / write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e29" edge="1" parent="1" source="publisher" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#168052;fontColor=#168052;fontSize=12;strokeWidth=1.6;endArrow=block;dashed=0;labelBackgroundColor=#ffffff;" target="store" value="R/W">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e32" edge="1" parent="1" source="publisher" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#16705B;fontColor=#16705B;fontSize=12;strokeWidth=1.6;endArrow=block;dashed=1;labelBackgroundColor=#ffffff;" target="services" value="Notices">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

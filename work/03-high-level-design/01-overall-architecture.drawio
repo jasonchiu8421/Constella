@@ -1,0 +1,388 @@
+<mxfile host="65bd71144e">
+    <diagram id="view1" name="Everyday work and shared records">
+        <mxGraphModel dx="2119" dy="1364" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1330" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=23;fontColor=#18334B;" value="&lt;b&gt;Constella    /    01    •    Everyday work and shared records     —     Provisional architecture&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="42" width="1680" x="20" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=16;fontColor=#18334B;" value="&lt;b&gt;Legend:   Solid → requests and reads / writes      ·      Dashed purple → membership, policy or revocation      ·      Unmarked = inherited      ·      M = modified      ·      P = proposed&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="50" width="1680" x="20" y="1265" as="geometry"/>
+                </mxCell>
+                <mxCell id="person" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#6C8EBF;strokeWidth=1.5;fontSize=17;fontColor=#18334B;verticalAlign=top;spacingTop=8;align=left;spacingLeft=12;container=1;collapsible=0;" value="&lt;b&gt;Member control   /   one personal agent per person • local or hosted&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="405" width="1120" x="30" y="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="desk" parent="person" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Hermes Desktop&lt;/b&gt;&lt;br&gt;Member chat and approvals" vertex="1">
+                    <mxGeometry height="80" width="445" x="25" y="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="runtime" parent="person" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontSize=15;fontColor=#18334B;container=1;collapsible=0;verticalAlign=top;spacingTop=12;" value="&lt;b&gt;Hermes runtime   ·   M7 native A2A   ·   tools and sessions&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="145" width="1065" x="25" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="conn" parent="runtime" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;M1   Constella plugin&lt;/b&gt;&lt;br&gt;Tools, hooks, skills and separate organization connections" vertex="1">
+                    <mxGeometry height="72" width="665" x="200" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="private" parent="person" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Private storage&lt;/b&gt;&lt;br&gt;Memory, chats, personal files&lt;br&gt;and installed skills" vertex="1">
+                    <mxGeometry height="80" width="390" x="700" y="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="model" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#777777;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Model provider&lt;/b&gt;&lt;br&gt;Selected independently of membership" vertex="1">
+                    <mxGeometry height="80" width="350" x="1310" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="other" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#777777;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;M1   Another organization&lt;/b&gt;&lt;br&gt;Separate services and permissions" vertex="1">
+                    <mxGeometry height="90" width="350" x="1310" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="org" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#ECF8F0;strokeColor=#57966A;strokeWidth=1.5;fontSize=17;fontColor=#18334B;verticalAlign=top;spacingTop=8;align=left;spacingLeft=12;container=1;collapsible=0;" value="&lt;b&gt;Organization&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="505" width="1630" x="30" y="585" as="geometry"/>
+                </mxCell>
+                <mxCell id="relay" parent="org" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;A2A relay&lt;/b&gt;&lt;br&gt;Sender and contact checks" vertex="1">
+                    <mxGeometry height="90" width="300" x="25" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="relaydb" parent="org" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Contact rules&lt;/b&gt;&lt;br&gt;Baseline and exceptions" vertex="1">
+                    <mxGeometry height="90" width="300" x="25" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="files" parent="org" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;M2   File access&lt;/b&gt;&lt;br&gt;Member or verified delegation" vertex="1">
+                    <mxGeometry height="90" width="300" x="405" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="filesdb" parent="org" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Organization files&lt;/b&gt;&lt;br&gt;General, projects and grants" vertex="1">
+                    <mxGeometry height="90" width="300" x="405" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="tasks" parent="org" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Task coordination&lt;/b&gt;&lt;br&gt;Tracker adapter and access checks" vertex="1">
+                    <mxGeometry height="90" width="300" x="785" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="tasksdb" parent="org" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Coordination facts&lt;/b&gt;&lt;br&gt;Constella’s independent record&lt;br&gt;of responsibilities, decisions,&lt;br&gt;completed and remaining work" vertex="1">
+                    <mxGeometry height="90" width="300" x="785" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="skills" parent="org" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Skill registries   ·   P4&lt;/b&gt;&lt;br&gt;Collective Wisdom: publish or install releases&lt;br&gt;Organization skills: fetch current procedures" vertex="1">
+                    <mxGeometry height="90" width="430" x="1165" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="skillsdb" parent="org" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Registry storage&lt;/b&gt;&lt;br&gt;Published releases and contribution history&lt;br&gt;Organization procedures and templates" vertex="1">
+                    <mxGeometry height="90" width="430" x="1165" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="peer" parent="org" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Organization agent&lt;/b&gt;&lt;br&gt;Replaceable • own limited rights" vertex="1">
+                    <mxGeometry height="80" width="300" x="25" y="395" as="geometry"/>
+                </mxCell>
+                <mxCell id="tracker" parent="org" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#777777;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Task tracker backend&lt;/b&gt;&lt;br&gt;Task board, projects and accounts" vertex="1">
+                    <mxGeometry height="80" width="300" x="785" y="395" as="geometry"/>
+                </mxCell>
+                <mxCell id="line21" edge="1" parent="1" source="relay" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="relaydb" value="read / write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line24" edge="1" parent="1" source="files" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="filesdb" value="read / write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line27" edge="1" parent="1" source="tasks" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="tasksdb" value="read / write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line30" edge="1" parent="1" source="skills" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="skillsdb" value="read / write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="tool" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Member’s file tool&lt;/b&gt;&lt;br&gt;Direct member access" vertex="1">
+                    <mxGeometry height="80" width="300" x="435" y="1150" as="geometry"/>
+                </mxCell>
+                <mxCell id="board" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Task tracker UI&lt;/b&gt;&lt;br&gt;Organization sign-in" vertex="1">
+                    <mxGeometry height="80" width="300" x="1195" y="1150" as="geometry"/>
+                </mxCell>
+                <mxCell id="line40" edge="1" parent="1" source="board" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="tracker" value="sign in">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="965" y="1190"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="line41" edge="1" parent="1" source="relay" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.05;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" target="peer" value="ask">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="70" y="775"/>
+                            <mxPoint x="42" y="775"/>
+                            <mxPoint x="42" y="1020"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="line43" edge="1" parent="1" source="tool" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.75;exitPerimeter=0;entryPerimeter=0;" target="files" value="direct">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="770" y="1190"/>
+                            <mxPoint x="770" y="712.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="line44" edge="1" parent="1" source="tasks" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" target="tracker" value="read /&lt;br&gt;write">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1155" y="712.5"/>
+                            <mxPoint x="1155" y="1020"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="line10" edge="1" parent="1" source="desk" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1;entryX=0.208;entryY=-0.002;entryDx=0;entryDy=0;" target="runtime" value="chat / approve">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line11" edge="1" parent="1" source="runtime" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;entryPerimeter=0;entryX=0.5;entryY=1;exitX=0.817;exitY=0.006;exitDx=0;exitDy=0;exitPerimeter=0;" target="private" value="native read / write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line15" edge="1" parent="1" source="runtime" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.12;entryX=0.5;entryY=1;" target="model" value="inference">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1485" y="312.4"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="line17" edge="1" parent="1" source="runtime" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.6206896551724138;entryX=0;entryY=0.5;" target="other" value="other connection">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line31" edge="1" parent="1" source="runtime" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=0.22535211267605634;exitY=1;entryX=0.8;entryY=0;" target="relay" value="send">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line32" edge="1" parent="1" source="relay" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=0.25;exitY=0;entryX=0.07042253521126761;entryY=1;" target="runtime" value="deliver">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line33" edge="1" parent="1" source="runtime" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=0.49765258215962443;exitY=1;entryX=0.5;entryY=0;" target="files" value="search / read / edit">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line34" edge="1" parent="1" source="runtime" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=0.784037558685446;exitY=1;entryX=0.25;entryY=0;" target="tasks" value="read / create / assign / update">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line35" edge="1" parent="1" source="runtime" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=0.8826291079812206;exitY=1;entryX=0.18;entryY=0;" target="skills" value="publish / install">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="995" y="550"/>
+                            <mxPoint x="1272.4" y="550"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="operational" edge="1" parent="1" source="runtime" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=0.9577464788732394;exitY=1;entryX=0.76;entryY=0;" target="skills" value="fetch current procedure">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1075" y="490"/>
+                            <mxPoint x="1521.8" y="490"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="peerTask" edge="1" parent="1" source="peer" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=0.72;exitY=0;entryX=0.12;entryY=1;" target="tasks" value="read / update tasks">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="271" y="940"/>
+                            <mxPoint x="799" y="940"/>
+                            <mxPoint x="799" y="782"/>
+                            <mxPoint x="851" y="782"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="peerSkill" edge="1" parent="1" source="peer" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=0.95;exitY=0;entryX=0;entryY=0.5;" target="skills" value="install / fetch">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="340" y="964"/>
+                            <mxPoint x="1175" y="964"/>
+                            <mxPoint x="1175" y="690"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="line42" edge="1" parent="1" source="peer" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.25;entryX=0;entryY=0.75;" target="files" value="read">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="393" y="1000"/>
+                            <mxPoint x="393" y="712.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="view2" name="Management and permission distribution">
+        <mxGraphModel dx="2048" dy="1318" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1300" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=23;fontColor=#18334B;" value="&lt;b&gt;Constella    /    01    •    Management and permission distribution     —     Provisional architecture&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="42" width="1680" x="20" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=16;fontColor=#18334B;" value="&lt;b&gt;Legend:   Solid → requests and reads / writes     ·     Dashed purple → roster changes and revocations     ·     M = modified&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="50" width="1680" x="20" y="1230" as="geometry"/>
+                </mxCell>
+                <mxCell id="member" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Member&lt;/b&gt;&lt;br&gt;Including members with admin roles" vertex="1">
+                    <mxGeometry height="72" width="300" x="50" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="admin" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Team or organization admin&lt;/b&gt;&lt;br&gt;Within assigned scope" vertex="1">
+                    <mxGeometry height="72" width="300" x="490" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="api" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Agent or direct caller&lt;/b&gt;&lt;br&gt;Including authorized CLI requests" vertex="1">
+                    <mxGeometry height="72" width="300" x="930" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="op" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Operator&lt;/b&gt;&lt;br&gt;Infrastructure role only" vertex="1">
+                    <mxGeometry height="72" width="300" x="1370" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="boundary" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#ECF8F0;strokeColor=#57966A;strokeWidth=1.5;fontSize=17;fontColor=#18334B;verticalAlign=top;spacingTop=8;align=left;spacingLeft=12;container=1;collapsible=0;" value="&lt;b&gt;Organization&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="970" width="1670" x="25" y="235" as="geometry"/>
+                </mxCell>
+                <mxCell id="memberapp" parent="boundary" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;M5   Member application&lt;/b&gt;&lt;br&gt;Memberships, agents and devices" vertex="1">
+                    <mxGeometry height="80" width="300" x="25" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="adminapp" parent="boundary" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;M5   Admin application&lt;/b&gt;&lt;br&gt;Teams, members and policy" vertex="1">
+                    <mxGeometry height="80" width="300" x="465" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="opapp" parent="boundary" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#777777;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Hosting environment&lt;/b&gt;&lt;br&gt;Services and isolated workloads" vertex="1">
+                    <mxGeometry height="80" width="300" x="1345" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth" parent="boundary" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Management API&lt;/b&gt;&lt;br&gt;Verify caller, administrative scope and intended agent connection • route to Directory or the responsible service" vertex="1">
+                    <mxGeometry height="70" width="1620" x="25" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="dir" parent="boundary" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Directory&lt;/b&gt;&lt;br&gt;Identity, teams and connections&lt;br&gt;Roster and revocation publisher" vertex="1">
+                    <mxGeometry height="90" width="300" x="25" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="db" parent="boundary" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Directory records&lt;/b&gt;&lt;br&gt;People, roles, membership, agent&lt;br&gt;links and pending revocations" vertex="1">
+                    <mxGeometry height="95" width="300" x="25" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="relay" parent="boundary" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;verticalAlign=top;spacingTop=10;container=1;collapsible=0;fontSize=17;" value="&lt;b&gt;A2A relay&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="440" width="255" x="535" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="relaymanage" parent="relay" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Management interface&lt;/b&gt;&lt;br&gt;Edit contact rules" vertex="1">
+                    <mxGeometry height="75" width="231" x="12" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="relayaccess" parent="relay" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D77918;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Local access check&lt;/b&gt;&lt;br&gt;May this sender contact&lt;br&gt;the recipient?" vertex="1">
+                    <mxGeometry height="94" width="231" x="12" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="relaystore" parent="relay" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Stored rules&lt;/b&gt;&lt;br&gt;Contact policy" vertex="1">
+                    <mxGeometry height="89" width="231" x="12" y="173" as="geometry"/>
+                </mxCell>
+                <mxCell id="files" parent="boundary" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;verticalAlign=top;spacingTop=10;container=1;collapsible=0;fontSize=17;" value="&lt;b&gt;File access&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="440" width="255" x="820" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="filesmanage" parent="files" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Management interface&lt;/b&gt;&lt;br&gt;Change folder grants" vertex="1">
+                    <mxGeometry height="75" width="231" x="12" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="filesaccess" parent="files" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D77918;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Local access check&lt;/b&gt;&lt;br&gt;May this caller read&lt;br&gt;or edit the file?" vertex="1">
+                    <mxGeometry height="94" width="231" x="12" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="filesstore" parent="files" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Stored rules&lt;/b&gt;&lt;br&gt;Folder grants" vertex="1">
+                    <mxGeometry height="89" width="231" x="12" y="173" as="geometry"/>
+                </mxCell>
+                <mxCell id="tasks" parent="boundary" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;verticalAlign=top;spacingTop=10;container=1;collapsible=0;fontSize=17;" value="&lt;b&gt;Task coordination&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="440" width="255" x="1105" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="tasksmanage" parent="tasks" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Management interface&lt;/b&gt;&lt;br&gt;Manage tracker access" vertex="1">
+                    <mxGeometry height="75" width="231" x="12" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="tasksaccess" parent="tasks" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D77918;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Local access check&lt;/b&gt;&lt;br&gt;May this caller view&lt;br&gt;or update the task?" vertex="1">
+                    <mxGeometry height="94" width="231" x="12" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="K99E5W7jaPnJfy8lYC4q-1" edge="1" parent="tasks" source="tasksstore" style="edgeStyle=none;html=1;" target="tasksaccess" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="tasksstore" parent="tasks" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Stored rules&lt;/b&gt;&lt;br&gt;Project access records" vertex="1">
+                    <mxGeometry height="89" width="231" x="12" y="173" as="geometry"/>
+                </mxCell>
+                <mxCell id="skills" parent="boundary" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;verticalAlign=top;spacingTop=10;container=1;collapsible=0;fontSize=17;" value="&lt;b&gt;Each skill registry&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="440" width="255" x="1390" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="skillsmanage" parent="skills" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Management interface&lt;/b&gt;&lt;br&gt;Change sharing rules" vertex="1">
+                    <mxGeometry height="75" width="231" x="12" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="skillsaccess" parent="skills" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D77918;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Local access check&lt;/b&gt;&lt;br&gt;May this caller publish&lt;br&gt;or fetch the skill?" vertex="1">
+                    <mxGeometry height="94" width="231" x="12" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="skillsstore" parent="skills" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" value="&lt;b&gt;Stored rules&lt;/b&gt;&lt;br&gt;Publication or procedure rules" vertex="1">
+                    <mxGeometry height="89" width="231" x="12" y="173" as="geometry"/>
+                </mxCell>
+                <mxCell id="pollnote" parent="boundary" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=16;fontColor=#18334B;fontSize=14;" value="&lt;b&gt;Each service fetches the roster snapshot immediately on notice.&lt;br&gt;Every 60 seconds, check the version and fetch if changed.&lt;br&gt;Connection revocations require confirmation.&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="145" width="300" x="25" y="640" as="geometry"/>
+                </mxCell>
+                <mxCell id="line10" edge="1" parent="1" source="member" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="memberapp" value="manage self">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line12" edge="1" parent="1" source="admin" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="adminapp" value="administer">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line16" edge="1" parent="1" source="op" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="opapp" value="operate">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line23" edge="1" parent="1" source="dir" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="db" value="read / write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="line24" edge="1" parent="1" source="auth" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.09259259259259259;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="dir" value="membership / pairing">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="memberapp-auth" edge="1" parent="1" source="memberapp" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.09259259259259259;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="auth" value="manage self">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="adminapp-auth" edge="1" parent="1" source="adminapp" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.36419753086419754;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="auth" value="administer">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-auth" edge="1" parent="1" source="api" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.6358024691358025;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="auth" value="management request">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth-relaymanage" edge="1" parent="1" source="auth" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.39351851851851855;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="relaymanage" value="change rules">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dir-relayaccess" edge="1" parent="1" source="dir" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#814B99;fontColor=#814B99;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.85;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;startArrow=block;startFill=1;" target="relayaccess" value="notify / fetch">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="505" y="651.5"/>
+                            <mxPoint x="505" y="1050"/>
+                            <mxPoint x="687.5" y="1050"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="auth-filesmanage" edge="1" parent="1" source="auth" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5694444444444444;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="filesmanage" value="change rules">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dir-filesaccess" edge="1" parent="1" source="dir" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#814B99;fontColor=#814B99;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.6499999999999999;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;startArrow=block;startFill=1;" target="filesaccess" value="notify / fetch">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="471" y="633.5"/>
+                            <mxPoint x="471" y="1086"/>
+                            <mxPoint x="972.5" y="1086"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="auth-tasksmanage" edge="1" parent="1" source="auth" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.7453703703703703;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="tasksmanage" value="change rules">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dir-tasksaccess" edge="1" parent="1" source="dir" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#814B99;fontColor=#814B99;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.44999999999999996;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;startArrow=block;startFill=1;" target="tasksaccess" value="notify / fetch">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="437" y="615.5"/>
+                            <mxPoint x="437" y="1122"/>
+                            <mxPoint x="1257.5" y="1122"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="auth-skillsmanage" edge="1" parent="1" source="auth" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.9212962962962963;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="skillsmanage" value="change rules">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dir-skillsaccess" edge="1" parent="1" source="dir" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#814B99;fontColor=#814B99;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.2499999999999999;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;startArrow=block;startFill=1;" target="skillsaccess" value="notify / fetch">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="403" y="597.5"/>
+                            <mxPoint x="403" y="1158"/>
+                            <mxPoint x="1542.5" y="1158"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="relaymanage-relaystore" edge="1" parent="1" source="relaymanage" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="relaystore" value="write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="relayaccess-relaystore" edge="1" parent="1" source="relayaccess" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="relaystore" value="read">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="filesmanage-filesstore" edge="1" parent="1" source="filesmanage" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="filesstore" value="write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="filesaccess-filesstore" edge="1" parent="1" source="filesaccess" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="filesstore" value="read">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="tasksmanage-tasksstore" edge="1" parent="1" source="tasksmanage" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="tasksstore" value="write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="tasksaccess-tasksstore" edge="1" parent="1" source="tasksaccess" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="tasksstore" value="read">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="skillsmanage-skillsstore" edge="1" parent="1" source="skillsmanage" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="skillsstore" value="write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="skillsaccess-skillsstore" edge="1" parent="1" source="skillsaccess" style="edgeStyle=none;noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#2F526D;fontColor=#2F526D;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="skillsstore" value="read">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

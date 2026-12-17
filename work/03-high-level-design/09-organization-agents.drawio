@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="org9" name="Team-owned workflows">
+    <mxGraphModel pageWidth="1360" pageHeight="760" grid="1" page="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="&lt;b&gt;Constella   /   3.9     Team-owned organization agents     ·     Proposed design&lt;/b&gt;" style="text;html=1;align=left;fontSize=19;fontColor=#18334B;" parent="1" vertex="1">
+          <mxGeometry x="24" y="12" width="1250" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="agent" value="&lt;b&gt;Organization agent   /   one team, including the General Team&lt;/b&gt;" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#ECF8F0;strokeColor=#57966A;strokeWidth=1.5;fontSize=17;fontColor=#18334B;verticalAlign=top;spacingTop=8;align=left;spacingLeft=12;container=1;collapsible=0;" parent="1" vertex="1">
+          <mxGeometry x="390" y="75" width="450" height="570" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" value="&lt;b&gt;Each resource service&lt;/b&gt;" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#ECF8F0;strokeColor=#57966A;strokeWidth=1.5;fontSize=17;fontColor=#18334B;verticalAlign=top;spacingTop=8;align=left;spacingLeft=12;container=1;collapsible=0;" parent="1" vertex="1">
+          <mxGeometry x="970" y="75" width="365" height="570" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="&lt;b&gt;Management API&lt;/b&gt;&lt;br&gt;Check owning team admin scope&lt;br&gt;Install, pause or replace" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;verticalAlign=top;spacingTop=10;container=1;collapsible=0;fontSize=17;" parent="1" vertex="1">
+          <mxGeometry x="24" y="126" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cfg" value="&lt;b&gt;Workflow settings&lt;/b&gt;&lt;br&gt;Enabled triggers, allowed actions and destinations" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" parent="agent" vertex="1">
+          <mxGeometry x="30" y="51" width="390" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="event" value="&lt;b&gt;Verified trigger&lt;/b&gt;&lt;br&gt;Approved schedule or event&lt;br&gt;e.g. new registration" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;verticalAlign=top;spacingTop=10;container=1;collapsible=0;fontSize=17;" parent="1" vertex="1">
+          <mxGeometry x="24" y="316" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="auto" value="&lt;b&gt;Autonomous run&lt;/b&gt;&lt;br&gt;Only the configured workflow&lt;br&gt;Form text cannot change its authority" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" parent="agent" vertex="1">
+          <mxGeometry x="30" y="241" width="390" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a2a" value="&lt;b&gt;A2A relay&lt;/b&gt;&lt;br&gt;Standard A2A in both directions&lt;br&gt;Verify sender and contact rules" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;verticalAlign=top;spacingTop=10;container=1;collapsible=0;fontSize=17;" parent="1" vertex="1">
+          <mxGeometry x="24" y="506" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ask" value="&lt;b&gt;Member request&lt;/b&gt;&lt;br&gt;Check invocation and required approvals&lt;br&gt;Disclose only permitted results" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" parent="agent" vertex="1">
+          <mxGeometry x="30" y="431" width="390" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="records" value="&lt;b&gt;Team records&lt;/b&gt;&lt;br&gt;Files, tasks or skills" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" parent="svc" vertex="1">
+          <mxGeometry x="25" y="51" width="315" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="&lt;b&gt;Local access check&lt;/b&gt;&lt;br&gt;Verify run type and current authority&lt;br&gt;Check action, target and approvals&lt;br&gt;Reject revoked or missing authority" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#52985B;strokeWidth=1.5;fontSize=15;fontColor=#18334B;verticalAlign=top;spacingTop=10;container=1;collapsible=0;fontSize=17;" parent="svc" vertex="1">
+          <mxGeometry x="25" y="231" width="315" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="&lt;b&gt;Stored rules&lt;/b&gt;&lt;br&gt;Team baseline and admin changes&lt;br&gt;Restrictions and revocations" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontSize=15;fontColor=#18334B;" parent="svc" vertex="1">
+          <mxGeometry x="25" y="431" width="315" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="api-cfg" source="api" target="cfg" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.7;strokeColor=#365874;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=.5;entryX=0;entryY=.5;" value="configure">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="event-auto" source="event" target="auto" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.7;strokeColor=#365874;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=.5;entryX=0;entryY=.5;" value="start">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="auto-cfg" source="auto" target="cfg" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.7;strokeColor=#365874;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=.5;exitY=0;entryX=.5;entryY=1;" value="read settings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2a-ask" source="a2a" target="ask" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.7;strokeColor=#365874;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=.5;entryX=0;entryY=.5;" value="request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="auto-check" source="auto" target="check" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.7;strokeColor=#365874;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=.5;entryX=0;entryY=.5;" value="team access">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="check-records" source="check" target="records" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.7;strokeColor=#365874;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=.5;exitY=0;entryX=.5;entryY=1;" value="permitted action">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="check-rules" source="check" target="rules" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.7;strokeColor=#365874;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=.5;exitY=1;entryX=.5;entryY=0;" value="read rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-check" source="ask" target="check" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.7;strokeColor=#365874;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=.5;entryX=0;entryY=0.85;" value="team access">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" value="&lt;b&gt;Legend:   Solid arrows show calls. Replies are implicit. Service administration and roster updates follow 3.1.&lt;/b&gt;" style="text;html=1;align=left;fontSize=19;fontColor=#18334B;" parent="1" vertex="1">
+          <mxGeometry x="24" y="676" width="1300" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

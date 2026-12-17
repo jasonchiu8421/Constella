@@ -2,6 +2,8 @@
 
 Approved by Jason on 16 December 2026. Published as the current canonical specification in [specs/spec.md](../../specs/spec.md). Sections 3 and 4 contain the agreed requirements. Section 5 illustrates how to verify those requirements through acceptance scenarios. Section 6 lists open decisions and boundaries for later stages.
 
+**17 December 2026 · Revision approved by Jason:** SR-209, SR-210 and AS-40 (session separation and workspace context). Pending publication with the revised specification.
+
 ## 1. Scope
 
 The MVP is deployed for Jason's organization and its teams in ordinary project work, though a member's agent may also belong to other organizations (SR-304). Constella is not a new agent, a chat client or an all-in-one workspace. People keep their existing agent, memory and tools; Constella adds organization relationships and shared resources around them.
@@ -89,7 +91,8 @@ The organization controls who can message whom. Leo may be allowed to ask Mina�
 - **SR-128 Rank is not authority.** Neither organization admins nor team admins can override another person’s privacy, disclosure rules or approval requirements. *(C · MVP review)*
 
 - **SR-129 Restrictions travel.** A restriction on information continues to apply through summaries, onward sharing and work with another organization. An agent must not reveal a restricted fact indirectly. *(C · 4.5–4.7)*
-- **SR-130 Secret labels.** A person or agent can label a fact secret for everyone else, for other teams, or for a particular person. A permitted disclosure still carries the restriction. *(C · MVP review)*
+- **SR-130 Secret labels.** A person or agent can label a fact secret for everyone else, for other teams, or for a particular person. For a Constella agent request, the receiving agent must not retrieve or consult a secret unless both sender and receiver have access to it. A permitted disclosure still carries the restriction. *(C · MVP review; revision approved by Jason, 2026-12-17)*
+- **SR-131 Native Hermes A2A compatibility.** Members can use Constella A2A alongside their existing agent’s native Hermes A2A. Constella must not block, reroute or otherwise change native personal requests or replies in either direction. Personal contact grants no organization authority. *(Approved by Jason, 2026-12-17)*
 
 ### 3.3 Personal privacy and ownership
 
@@ -103,6 +106,15 @@ Mina keeps her personal agent, its memory and the skills she develops. Joining a
 - **SR-206 Join without import.** Joining preserves the agent's existing understanding of its owner without importing the personal profile into the organization. *(C · MVP review)*
 - **SR-207 Remembering is not publishing.** Remembering a preference neither publishes it nor authorizes a company copy of it. *(C · MVP review)*
 - **SR-208 Company facts in company records.** Identifiable project, client and company facts are kept in organization files, not in a member's persistent personal memory. *(C · MVP review)*
+- **SR-209 Separate sessions by organization.** Work for different organizations uses separate sessions. One organization’s conversation history and working context must not carry over into another’s sessions. The person keeps one agent and one native personal memory. *(Jason · 17 December 2026)*
+- **SR-210 Session workspace and team.** Each session retains its workspace and, where applicable, its organization and team, including when resumed. Services that depend on this context must use the requesting session’s context, not another session’s or the member’s other affiliations. Context alone grants no access. *(Jason · 17 December 2026)*
+
+- **SR-211 Personal workspace.** Every person has a private workspace for personal use, independent of organization or team membership. *(Jason · 17 December 2026)*
+- **SR-212 Sessions without projects.** People can start and resume sessions directly in any of their workspaces without creating or selecting a project. *(Jason · 17 December 2026)*
+
+- **SR-213 Automatic workspaces.** When a person joins an organization, Constella automatically creates an organization-wide workspace and a separate workspace for each team they belong to. Joining another team automatically adds its workspace. Rejoining an organization or team automatically reactivates its existing workspace rather than creating a duplicate. Only current permissions apply. *(Jason · 17 December 2026)*
+
+- **SR-214 Archive workspaces on departure.** When team membership ends, archive that team’s workspace for the departing person. When organization membership ends, archive all their workspaces for that organization. The person can still read their private conversations but cannot start or continue work in an archived workspace. Services must reject access based on the ended membership. *(Jason · 17 December 2026)*
 
 ### 3.4 Membership and agent connections
 
@@ -158,7 +170,7 @@ The organization stores shared work. Temporary permission to read an estimate do
 - **SR-411 Asymmetric access.** Organization work cannot reach a member's private files or another team's resources by default. *(C · MVP review)*
 - **SR-412 Grant survival.** Ending team membership ends team-held access but does not cancel an independent personal grant. Leaving the organization removes personal grants as well; rejoining restores neither. *(C · MVP review)*
 - **SR-413 Grant scope.** A grant applies to the folder where it was made and to that folder's descendants; overlapping grants resolve to the highest level. *(C · MVP review)*
-- **SR-414 Access after membership changes.** File, task and skill services must use current team and organization membership to decide access. When someone leaves a team or organization, no service may continue granting access based on that membership, even if it missed the update. *(C · MVP review)*
+- **SR-414 Access after membership changes.** File, task and skill services must enforce team and organization removals when notified. If a service misses the notice, access based on that membership must end by the next roster check and no later than 60 seconds after removal, including in existing sessions. If a check or required update fails, suspend membership-dependent access until the roster is confirmed current. *(C · MVP review; Stage 3.4 revision)*
 - **SR-415 Team baseline.** Ordinary members share the same baseline access to their team's files, projects and tasks. Additional access comes from grants, not rank. *(C · MVP review)*
 
 ### 3.6 Shared skills and team procedures
@@ -186,8 +198,8 @@ Preserve revision history and allow additional types of contribution. Attributio
 
 A personal agent can ask an organization’s agent for help. For example, a meeting helper can return decisions from an authorized transcript. It cannot bypass a required human approval.
 
-- **SR-601 Responsibilities.** An organization can assign an agent ongoing responsibilities and limit its permissions to the shared resources needed for those duties. The role does not depend on an employee's personal agent staying online. *(C · 6.1)*
-- **SR-602 Requests.** Personal agents can request work from an organization agent and receive authorized results. Requests do not bypass permissions or required human approvals. *(C · 6.2)*
+- **SR-601 Ownership and access.** An organization agent belongs to a team and inherits its baseline access. The owning team’s admins can configure, restrict or revoke its access within their administrative authority. It can run autonomously without an employee’s personal agent staying online. *(C · 6.1 · approved 17 December 2026)*
+- **SR-602 Requests.** Personal and organization agents follow the same A2A rules in both directions (§§3.1–3.2). Personal agents can request work from an organization agent and receive authorized results. A request grants no access to the agent’s resources. The agent must respect invocation permissions, disclosure restrictions and required human approvals. *(C · 6.2 · approved 17 December 2026)*
 - **SR-603 Replaceable modules.** An organization can connect, customize and replace its own agent modules without changing how colleagues and their personal agents collaborate. Constella does not prescribe the roles. *(C · 6.5)*
 - **SR-604 MVP demonstration.** For the meeting-helper example, an authorized transcript yields a summary separating decisions, proposals and follow-up items. An unauthorized colleague receives no restricted details. This example tests integration, not delivery of a bundled agent. *(C · 6.3 example)*
 - **SR-605 Replacement is transparent.** Replacing the meeting helper does not require employees to change their personal agents. *(C · 6 example)*
@@ -252,9 +264,10 @@ Task creation, assignment, updates and follow-up are required regardless of tool
 ### Collaboration and communication
 
 - **AS-1 Handoff.** Mina delegates a review request to her agent. It contacts Leo’s agent within that authority, but cannot send a request outside it. Leo continues from the shared estimate and records his decision without seeing Mina’s private chat. *(SR-102, SR-104, SR-105)*
-- **AS-2 Contact without access.** Leo may message Mina but has no grant on the estimate. Asking Mina's agent for restricted figures returns no figures and no indirect clue. *(SR-103, SR-129)*
+- **AS-2 Contact without access.** Leo may message Mina but has no grant on the estimate. Asking Mina's agent for restricted figures returns no figures and no indirect clue. For a figure marked secret, verify that Mina’s agent never loads or looks up the figure when only Mina has access. Repeat with only Leo authorized. With both authorized, the agent may consult it subject to other applicable rules. *(SR-103, SR-129, SR-130)*
 - **AS-3 Delegated judgment.** With Mina away, check that the A2A plugin helps her online agent distinguish an authorized typo fix from a new delivery commitment. It can fix the typo but waits for approval on the commitment. Repeat with a cost change, an access grant, reassignment and a hard-to-reverse edit. It asks before acting on an ambiguous change. Neither a team nor an organization admin can bypass approval or demand private details. Even with Mina’s approval, the agent refuses an edit beyond her rights and explains why without disclosing protected content. *(SR-108, SR-109, SR-110, SR-128)*
-- **AS-16 Contact rules.** Mia belongs to Marketing and Sales; Leo shares neither team. The recommended default permits contact. The shared-team policy blocks it but allows contact with a teammate. An admin’s Marketing exception works only for Marketing work, not Sales. A personal exception works in both. Verify each reason and expiry, loss of the exception on expiry and precedence of personal denies. With contact otherwise permitted, Leo privately switches off incoming requests. Requests stop; an admin cannot change his switch. Leo switches reception back on and requests resume. *(SR-121, SR-123, SR-124, SR-125)*
+- **AS-16 Contact rules.** Mia belongs to Marketing and Sales; Leo shares neither team. The recommended default permits contact. The shared-team policy blocks it but allows contact with a teammate. An admin’s Marketing exception works only for Marketing work, not Sales. A personal exception works in both. Verify each reason and expiry, loss of the exception on expiry and precedence of personal denies. With contact otherwise permitted, Leo privately switches off incoming Constella requests. They stop; an admin cannot change his switch. Leo switches reception back on and Constella requests resume. *(SR-121, SR-123, SR-124, SR-125)*
+- **AS-39 Native A2A alongside Constella.** Before joining, Leo’s agent sends and receives direct personal Hermes A2A requests and replies. Repeat while the same agent handles Constella requests, then with Constella reception off. Personal exchanges continue unchanged in both cases, without going through Constella or granting access to organization records. *(SR-131)*
 - **AS-35 Custom policy and secrets.** After a reviewed AI code change, try a third contact policy. Both built-in choices still work and blocks remain effective. Mina labels a fact off-limits to other teams. Leo may receive it within her team, but his agent cannot reveal it in a summary to another team or organization. Repeat with an agent applying a restriction for a named person. For an owner-only fact, nobody else receives it in the first place. *(SR-127, SR-129, SR-130)*
 
 ### Membership, hosting and privacy
@@ -267,7 +280,12 @@ Task creation, assignment, updates and follow-up are required regardless of tool
 - **AS-8 Change hosting location.** Mina moves the same agent to another server. Its memory, conversations and skills remain usable, renewed credentials work and a scheduled job runs once. The original installation stays available until verification. Repeat with a failed move and roll back to the original. *(SR-313, SR-314, NFR-03)*
 - **AS-12 Hosted isolation.** Leo, his agent and an unrelated service on the same server cannot read or change Mina’s private files, conversations, memory or credentials, or control her agent. Mina’s agent can read an authorized team file but cannot access Leo’s workspace or control unrelated server processes. *(SR-315)*
 - **AS-14 Second organization.** Mina joins a second organization. Her agent keeps its memory and private chats; the new organization sees neither, and her attribution in the first organization remains. *(SR-201, SR-202, SR-304, SR-309)*
+- **AS-40 Separate work sessions.** Mina opens a Sales workspace in each of two organizations using the same agent. She alternates between sessions and resumes the first. Each session keeps its own conversation and workspace. Task updates reach only the intended organization and team. A team-only messaging exception applies only in the matching session, not in the other organization or in a session with no team. *(SR-209, SR-210, SR-124)*
 - **AS-30 Personal memory.** Mina joins two teams using her existing agent in Hermes Desktop, without installing another client. Native memory retains her writing preference without separate approval or a replacement store. Neither joining nor saving the preference shares her profile or authorizes a company copy. After preparing a quote, check that client, project and company facts are in organization records, not persistent personal memory. Her work chat stays private. *(SR-205, SR-206, SR-207, SR-208, NFR-12, NFR-14)*
+
+- **AS-41 Sessions without projects.** Before joining an organization, Mina starts a private session in her personal workspace. She joins an organization as a Sales member. The organization-wide and Sales workspaces appear automatically. Joining Marketing later adds its workspace. She starts a Sales discussion without selecting a project and resumes both sessions in their original workspaces. Leaving the organization does not affect her personal workspace or conversation. *(SR-210, SR-211, SR-212, SR-213)*
+
+- **AS-42 Archived workspaces.** Mina leaves Sales. She can read her old Sales chats but cannot continue them or start a new one there. Marketing stays active. A Sales-only file is denied; an independently granted file remains readable from an active workspace. When she leaves the organization, its remaining workspaces are archived and the individual grant ends. Her private chats remain readable and her personal workspace stays active. Rejoining the organization alone reactivates only its organization-wide workspace. When Mina rejoins Sales, her original Sales workspace becomes active again without a duplicate. The former individual grant remains revoked. *(SR-214, SR-412, SR-211, SR-213, SR-310)*
 
 ### Files, administration and departure
 
@@ -278,7 +296,7 @@ Task creation, assignment, updates and follow-up are required regardless of tool
 - **AS-26 Overlapping grants.** Leo has a personal read grant on a folder and team write access on its parent. He can edit until he leaves the team, then only read. Leaving the organization and returning restores neither grant. *(SR-412, SR-413)*
 - **AS-15 Personal copy.** Mina's agent may show her a restricted estimate in authorized organization work, but refuses to save it to her personal computer and explains the boundary. Manual copying is not prevented. *(SR-405)*
 - **AS-20 Removal and return.** Remove Leo while a session is open. The same session cannot read membership-protected records. He rejoins with the same identity and earlier attribution but cannot read them without a new grant. *(SR-308, SR-309, SR-310, SR-404)*
-- **AS-13 Restart after removal.** A running file, task or skill service misses a team removal. Without restarting, it must deny the former member access based solely on that team. Repeat for organization removal. Separately, while services are offline, remove one member and revoke a different member’s old agent. On restart, each service applies both changes before serving requests. The removed member and old agent lose access; the second member’s replacement still works. *(SR-404, SR-414, NFR-02)*
+- **AS-13 Restart after removal.** Remove a team member just after a running file, task or skill service checks the roster. Drop the notice. Without restarting, verify that team-based access ends by the next check and within 60 seconds of removal, including in open sessions. Repeat for organization removal. Repeat with a failed refresh: membership-dependent access must stop on failure and remain suspended until the roster is current. Separately, while services are offline, remove one member and revoke a different member’s old agent. On restart, each service applies both changes before serving requests. The removed member and old agent lose access; the second member’s replacement still works. *(SR-404, SR-414, NFR-02)*
 - **AS-29 Administration.** Mina manages her memberships, agents and devices in the member app. In the separate admin app, a team admin manages their team but cannot change another team or organization-wide policies. An organization admin can manage both teams and the policies. Mina lacks permission to grant herself admin rights. Neither app, her agent nor a direct API request can do so. *(SR-801, SR-802)*
 
 ### Skills and organization agents
@@ -306,6 +324,14 @@ Task creation, assignment, updates and follow-up are required regardless of tool
 - **AS-37 Changing tools.** A second team uses a different tracker and workflow. Add an integration without changing every agent integration. Remove Hermes-specific additions and the optional organization module without rebuilding coordination. Check compatibility before claiming support for an upgraded Hermes version. *(SR-704, NFR-08, NFR-10, NFR-11)*
 
 ## 6. Open decisions
+
+### Proposed team-owned workflows
+
+17 December 2026 · [Stage 3.9 design](../03-high-level-design/09-organization-agents.md). SR-601 and SR-602 approved pending publication. Scenario changes below remain proposals.
+
+- **Extend AS-23.** Retain the offline-creator and approval checks. Allow a registration request and an internal duplicate check under team access, but deny disclosure of the applicant list. Revoke the agent’s access and repeat: the internal check must now fail.
+- **Proposed AS-43 — Registration.** After the builder leaves, a valid submission triggers registration and confirmation without a requester. Reject an embedded instruction to export the list. Another team’s admin cannot change this workflow. The owning team revokes it; a queued submission can no longer write. This tests the capability, not a bundled registration product.
+
 
 ### Product choices still open
 

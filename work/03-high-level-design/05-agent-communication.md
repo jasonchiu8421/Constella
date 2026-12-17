@@ -1,0 +1,16 @@
+# 5 · Agent-to-agent communication
+
+[Editable drawing v2](05-agent-communication-v2.drawio) · [Previous drawing](05-agent-communication.drawio) · v2 confirmed by Jason and last checked 17 December 2026. Revise or retire the drawing and notes together.
+
+Read down for Leo’s request and back up for the reply. The side branches show who makes each decision. A refusal can return at any check; a reply need not involve a tool.
+
+1. **Sender → relay (1–2).** Retain live delivery and duplicate rejection without storing bodies or queuing offline work. This avoids a shared inbox but leaves follow-up to the team. The relay checks active connections, membership and contact, not record access. Directory retries revocations until the relay confirms that connection is disabled. Person rules follow the sender; team exceptions require verified work for that team. A reviewed custom baseline must preserve both built-ins and personal blocks.
+2. **Relay → native receiver (3).** Apply [confirmed M7](architecture.md#8-architecture-decisions): one Hermes listener, no proxy. Confirmed 17 December: register the relay as a named Hermes peer during verified agent pairing, not on membership alone. New members do not change existing peers. The local dispatch hook checks relay origin, sender identity and the private switch. Dispatch may continue on hook error. Neither isolation before the first model call nor protection throughout the turn is proven.
+3. **Agent loop ↔ Mina (4).** Replace the blanket write ban with delegated judgment. A routine typo can proceed while Mina is away. Uncertainty requires asking; a new delivery commitment waits for Mina. Return a pending status rather than hold the live call open. No reply or refusal triggers automatic reassignment.
+4. **Tools → service → reply (5–6).** The hook can block a tool; the service independently verifies Mina’s current authority, including after a wait. Even if Mina can read the estimate, Leo gets no figures or indirect clues without access. Explain refusals without exposing restricted facts. Restrictions follow permitted summaries across teams and organizations. Reliable enforcement remains unverified.
+
+**Confirmed 17 December · Two identities.** Hermes authenticates the paired relay using its token for this receiver. The relay verifies Leo and sets sender metadata rather than forwarding untrusted claims. Identical metadata from a personal peer grants no authority. Verify that Hermes preserves both identities through dispatch and tools and keeps different senders’ conversations separate behind the same relay.
+
+**SR-130 and SR-131 · AS-2 and AS-39.** For an organization request, neither the initial context nor a later lookup may include a secret unless both parties have access. A reply check alone is too late. Constella leaves direct native Hermes personal A2A unchanged, even when organization reception is off. See the [working requirements](../02-requirements-analysis/mvp-specification.md) §3.2.
+
+Basis: [specification](../../specs/spec.md) §§3.1–3.3, SR-312, AS-1–3, 7, 16, 18, 35; [personal agent](02-personal-agents.md). Adapted `../PM-agent/docs/diagrams/01-a2a-architecture.drawio` and companion lines 12–28, 44–50 with corrections 0004, 0010, 0013, 0015, 0016 and 0020. Personal peer traffic is outside this organization path and conveys no organization authority.

@@ -1,0 +1,323 @@
+<mxfile host="65bd71144e">
+    <diagram name="1 · One organization, three members" id="placement">
+        <mxGraphModel dx="1414" dy="1130" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="990" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="A" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#90a8bf;fontColor=#18344f;fontSize=17;verticalAlign=top;spacingTop=13;strokeWidth=2;strokeColor=#405a73;arcSize=5;" value="&lt;b&gt;Member A’s laptop   ·   Local agent&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="254" width="730" x="20" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="Atop" parent="A" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#daeaff;strokeColor=#6090c0;fontColor=#18344f;fontSize=14;" value="&lt;b&gt;Hermes Desktop&lt;/b&gt;&lt;br&gt;Chat and approvals" vertex="1">
+                    <mxGeometry height="80" width="245" x="20" y="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="Arun" parent="A" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#daeaff;strokeColor=#6090c0;fontColor=#18344f;fontSize=14;" value="&lt;b&gt;A’s Hermes runtime&lt;/b&gt;&lt;br&gt;Gateway · Constella plugin&lt;br&gt;Scheduler" vertex="1">
+                    <mxGeometry height="80" width="255" x="455" y="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="Adata" parent="A" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1e9ff;strokeColor=#9777bc;fontColor=#18344f;fontSize=14;" value="&lt;b&gt;A’s private storage&lt;/b&gt;&lt;br&gt;Memory, chats, skills and files" vertex="1">
+                    <mxGeometry height="60" width="255" x="455" y="177" as="geometry"/>
+                </mxCell>
+                <mxCell id="Arun-Adata" edge="1" parent="A" source="Arun" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=13;strokeWidth=2;strokeColor=#475569;fontColor=#475569;labelBackgroundColor=#ffffff;" target="Adata" value="Read / write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Atop-Arun" edge="1" parent="A" source="Atop" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=13;strokeWidth=2;strokeColor=#475569;fontColor=#475569;labelBackgroundColor=#ffffff;" target="Arun" value="Local chat">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Anote" parent="A" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#18344f;fontSize=13;fontSize=15;" value="&lt;b&gt;Laptop off:&lt;/b&gt; A’s agent stops.&lt;br&gt;B, C and shared services stay online." vertex="1">
+                    <mxGeometry height="78" width="390" x="15" y="156" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#18344f;fontSize=21;align=left;" value="&lt;b&gt;3.10   /   One organization, three members&lt;/b&gt;     ·     Deployment view   /   Draft" vertex="1">
+                    <mxGeometry height="42" width="1360" x="20" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#18344f;fontSize=16;align=left;" value="&lt;b&gt;Legend:&lt;/b&gt;   Solid frame = physical machine     ·     Gold dashed frame = isolation boundary     ·     Grey arrow = local call     ·     Blue arrow = network call" vertex="1">
+                    <mxGeometry height="40" width="1360" x="20" y="51" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bl" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#90a8bf;fontColor=#18344f;fontSize=17;verticalAlign=top;spacingTop=13;strokeWidth=2;strokeColor=#405a73;arcSize=5;" value="&lt;b&gt;Member B’s laptop&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="254" width="285" x="20" y="375" as="geometry"/>
+                </mxCell>
+                <mxCell id="Btop" parent="Bl" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#daeaff;strokeColor=#6090c0;fontColor=#18344f;fontSize=14;" value="&lt;b&gt;Hermes Desktop&lt;/b&gt;&lt;br&gt;Chat and approvals" vertex="1">
+                    <mxGeometry height="80" width="245" x="20" y="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bnote" parent="Bl" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#18344f;fontSize=13;fontSize=15;" value="&lt;b&gt;Laptop off:&lt;/b&gt; B’s agent runs.&lt;br&gt;Owner approvals wait." vertex="1">
+                    <mxGeometry height="80" width="265" x="10" y="155" as="geometry"/>
+                </mxCell>
+                <mxCell id="B" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#90a8bf;fontColor=#18344f;fontSize=17;verticalAlign=top;spacingTop=13;strokeWidth=2;strokeColor=#405a73;arcSize=5;" value="&lt;b&gt;B’s independent server&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="254" width="295" x="455" y="375" as="geometry"/>
+                </mxCell>
+                <mxCell id="Brun" parent="B" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#daeaff;strokeColor=#6090c0;fontColor=#18344f;fontSize=14;" value="&lt;b&gt;B’s Hermes runtime&lt;/b&gt;&lt;br&gt;Gateway · Constella plugin&lt;br&gt;Scheduler" vertex="1">
+                    <mxGeometry height="80" width="255" x="20" y="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bdata" parent="B" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1e9ff;strokeColor=#9777bc;fontColor=#18344f;fontSize=14;" value="&lt;b&gt;B’s private storage&lt;/b&gt;&lt;br&gt;Memory, chats, skills and files" vertex="1">
+                    <mxGeometry height="60" width="255" x="20" y="177" as="geometry"/>
+                </mxCell>
+                <mxCell id="Brun-Bdata" edge="1" parent="B" source="Brun" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=13;strokeWidth=2;strokeColor=#475569;fontColor=#475569;labelBackgroundColor=#ffffff;" target="Bdata" value="Read / write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Cl" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#000000;fontColor=#18344f;fontSize=17;verticalAlign=top;spacingTop=13;strokeWidth=2;strokeColor=#405a73;arcSize=5;" value="&lt;b&gt;Member C’s laptop&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="250" width="730" x="20" y="650" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ctop" parent="Cl" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#daeaff;strokeColor=#6090c0;fontColor=#18344f;fontSize=14;" value="&lt;b&gt;Hermes Desktop&lt;/b&gt;&lt;br&gt;Chat and approvals" vertex="1">
+                    <mxGeometry height="80" width="245" x="465" y="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="Clnote" parent="Cl" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#18344f;fontSize=13;fontSize=15;" value="&lt;b&gt;Laptop off:&lt;/b&gt; C’s agent runs.&lt;br&gt;Owner approvals wait." vertex="1">
+                    <mxGeometry height="80" width="400" x="20" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="survive" parent="Cl" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#18344f;fontSize=13;fontSize=15;" value="Personal project files left on this laptop are unavailable while it is off.&lt;br&gt;C’s hosted workspace remains available to the agent." vertex="1">
+                    <mxGeometry height="78" width="690" x="20" y="144" as="geometry"/>
+                </mxCell>
+                <mxCell id="C" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#90a8bf;fontColor=#18344f;fontSize=17;verticalAlign=top;spacingTop=13;strokeWidth=2;strokeColor=#405a73;arcSize=5;" value="&lt;b&gt;Organization server&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="800" width="455" x="925" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="isolated" parent="C" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff5df;strokeColor=#cc9e44;fontColor=#18344f;fontSize=14;dashed=1;dashPattern=6 4;strokeWidth=2;verticalAlign=top;spacingTop=10;align=left;spacingLeft=12;" value="&lt;b&gt;C’s isolated personal space&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="246" width="415" x="20" y="536" as="geometry"/>
+                </mxCell>
+                <mxCell id="Crun" parent="isolated" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#daeaff;strokeColor=#6090c0;fontColor=#18344f;fontSize=14;" value="&lt;b&gt;C’s Hermes runtime&lt;/b&gt;&lt;br&gt;Gateway · Constella plugin&lt;br&gt;Scheduler" vertex="1">
+                    <mxGeometry height="80" width="375" x="20" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Cdata" parent="isolated" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1e9ff;strokeColor=#9777bc;fontColor=#18344f;fontSize=14;" value="&lt;b&gt;C’s private storage&lt;/b&gt;&lt;br&gt;Memory, chats, skills and files" vertex="1">
+                    <mxGeometry height="60" width="375" x="20" y="171" as="geometry"/>
+                </mxCell>
+                <mxCell id="Crun-Cdata" edge="1" parent="isolated" source="Crun" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=13;strokeWidth=2;strokeColor=#475569;fontColor=#475569;labelBackgroundColor=#ffffff;" target="Cdata" value="Read / write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="shared" parent="C" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dcf5e9;strokeColor=#53a386;fontColor=#18344f;fontSize=14;verticalAlign=top;spacingTop=13;fontSize=16;verticalAlign=top;spacingTop=11;" value="&lt;b&gt;Shared organization services&lt;/b&gt;&lt;br&gt;Each service checks access" vertex="1">
+                    <mxGeometry height="380" width="415" x="20" y="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc0" parent="shared" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dcf5e9;strokeColor=#53a386;fontColor=#18344f;fontSize=13;fontSize=14;" value="&lt;b&gt;Member and admin applications&lt;/b&gt;&lt;br&gt;Management API · Directory" vertex="1">
+                    <mxGeometry height="62" width="385" x="15" y="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc1" parent="shared" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dcf5e9;strokeColor=#53a386;fontColor=#18344f;fontSize=13;fontSize=14;" value="&lt;b&gt;A2A relay · File access · Task coordination&lt;/b&gt;&lt;br&gt;Tracker · Skill registries" vertex="1">
+                    <mxGeometry height="70" width="385" x="15" y="144" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc2" parent="shared" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dcf5e9;strokeColor=#53a386;fontColor=#18344f;fontSize=13;fontSize=14;" value="Optional organization agents · Own permissions" vertex="1">
+                    <mxGeometry height="50" width="385" x="15" y="228" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc3" parent="shared" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1e9ff;strokeColor=#9777bc;fontColor=#18344f;fontSize=13;fontSize=14;" value="&lt;b&gt;Organization records&lt;/b&gt;&lt;br&gt;Membership, rules, shared files, tasks and skills" vertex="1">
+                    <mxGeometry height="70" width="385" x="15" y="292" as="geometry"/>
+                </mxCell>
+                <mxCell id="Crun-shared" edge="1" parent="C" source="Crun" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.54;exitY=0;entryX=0.536144578313253;entryY=1;fontSize=13;strokeWidth=2;strokeColor=#475569;fontColor=#475569;labelBackgroundColor=#ffffff;" target="shared" value="Service requests">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="shared-Crun" edge="1" parent="C" source="shared" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.8433734939759037;exitY=1;entryX=0.88;entryY=0;fontSize=13;strokeWidth=2;strokeColor=#475569;fontColor=#475569;labelBackgroundColor=#ffffff;" target="Crun" value="Relay delivery">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Btop-Brun" edge="1" parent="1" source="Btop" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=13;strokeWidth=2;strokeColor=#1464bb;fontColor=#1464bb;labelBackgroundColor=#ffffff;" target="Brun" value="Remote chat">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ctop-Crun" edge="1" parent="1" source="Ctop" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=13;strokeWidth=2;strokeColor=#1464bb;fontColor=#1464bb;labelBackgroundColor=#ffffff;" target="Crun" value="Remote chat">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Arun-shared" edge="1" parent="1" source="Arun" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.11052631578947368;fontSize=13;strokeWidth=2;strokeColor=#1464bb;fontColor=#1464bb;labelBackgroundColor=#ffffff;" target="shared" value="Service requests">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="shared-Arun" edge="1" parent="1" source="shared" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0;exitY=0.17894736842105263;entryX=1;entryY=0.825;fontSize=13;strokeWidth=2;strokeColor=#1464bb;fontColor=#1464bb;labelBackgroundColor=#ffffff;" target="Arun" value="Relay delivery">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Brun-shared" edge="1" parent="1" source="Brun" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.8342105263157895;fontSize=13;strokeWidth=2;strokeColor=#1464bb;fontColor=#1464bb;labelBackgroundColor=#ffffff;" target="shared" value="Service requests">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="shared-Brun" edge="1" parent="1" source="shared" style="html=1;edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0;exitY=0.9026315789473685;entryX=1;entryY=0.825;fontSize=13;strokeWidth=2;strokeColor=#1464bb;fontColor=#1464bb;labelBackgroundColor=#ffffff;" target="Brun" value="Relay delivery">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="impact" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#18344f;fontSize=16;align=left;" value="&lt;b&gt;Independent server off:&lt;/b&gt; Only B’s agent stops.     •     &lt;b&gt;Organization server off:&lt;/b&gt; C’s agent and all shared services stop.&lt;br&gt;A and B can continue private work if their models, tools and files are available." vertex="1">
+                    <mxGeometry height="60" width="1360" x="20" y="915" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="2 · Recovery by machine" id="outages">
+        <mxGraphModel dx="1320" dy="1055" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="740" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=none;strokeColor=none;fontSize=22;" value="&lt;b&gt;3.10   /   Recovery by machine&lt;/b&gt;     ·     Draft" vertex="1">
+                    <mxGeometry height="38" width="1270" x="25" y="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="context" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=none;strokeColor=none;fontSize=16;" value="One machine is down at a time. Closing Desktop alone does not stop Hermes. A sleeping laptop cannot serve local files." vertex="1">
+                    <mxGeometry height="42" width="1280" x="20" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="row0col0" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#dbeaf8;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;Machine offline&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="49" width="280" x="25" y="112" as="geometry"/>
+                </mxCell>
+                <mxCell id="row0col1" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#dbeaf8;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;What continues&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="49" width="475" x="305" y="112" as="geometry"/>
+                </mxCell>
+                <mxCell id="row0col2" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#dbeaf8;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;When the machine returns&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="49" width="515" x="780" y="112" as="geometry"/>
+                </mxCell>
+                <mxCell id="row1col0" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;A’s laptop&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="87" width="280" x="25" y="162" as="geometry"/>
+                </mxCell>
+                <mxCell id="row1col1" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="B, C and shared services continue. A cannot reply." vertex="1">
+                    <mxGeometry height="87" width="475" x="305" y="162" as="geometry"/>
+                </mxCell>
+                <mxCell id="row1col2" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Resume local Hermes and check current access." vertex="1">
+                    <mxGeometry height="87" width="515" x="780" y="162" as="geometry"/>
+                </mxCell>
+                <mxCell id="row2col0" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;B’s laptop&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="87" width="280" x="25" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="row2col1" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="B’s server keeps working. Owner approvals wait." vertex="1">
+                    <mxGeometry height="87" width="475" x="305" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="row2col2" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Reconnect Desktop to the independent server." vertex="1">
+                    <mxGeometry height="87" width="515" x="780" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="row3col0" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;C’s laptop&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="87" width="280" x="25" y="338" as="geometry"/>
+                </mxCell>
+                <mxCell id="row3col1" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="C’s hosted agent keeps working. Owner approvals wait." vertex="1">
+                    <mxGeometry height="87" width="475" x="305" y="338" as="geometry"/>
+                </mxCell>
+                <mxCell id="row3col2" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Reconnect Desktop to the organization server." vertex="1">
+                    <mxGeometry height="87" width="515" x="780" y="338" as="geometry"/>
+                </mxCell>
+                <mxCell id="row4col0" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;B’s independent server&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="87" width="280" x="25" y="426" as="geometry"/>
+                </mxCell>
+                <mxCell id="row4col1" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="A, C and shared services continue. B’s agent is offline." vertex="1">
+                    <mxGeometry height="87" width="475" x="305" y="426" as="geometry"/>
+                </mxCell>
+                <mxCell id="row4col2" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Reconnect B’s runtime and check job status." vertex="1">
+                    <mxGeometry height="87" width="515" x="780" y="426" as="geometry"/>
+                </mxCell>
+                <mxCell id="row5col0" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;Organization server&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="87" width="280" x="25" y="514" as="geometry"/>
+                </mxCell>
+                <mxCell id="row5col1" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="A and B can work privately if dependencies are available.&lt;br&gt;C and all shared services are offline." vertex="1">
+                    <mxGeometry height="87" width="475" x="305" y="514" as="geometry"/>
+                </mxCell>
+                <mxCell id="row5col2" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Restore from backup if server data is lost.&lt;br&gt;Apply pending membership changes and revocations&lt;br&gt;before serving requests. Check C’s runtime and jobs separately." vertex="1">
+                    <mxGeometry height="87" width="515" x="780" y="514" as="geometry"/>
+                </mxCell>
+                <mxCell id="rule" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#eee8ff;strokeColor=#9b84c7;fontSize=15;" value="Offline does not cancel membership. The relay does not queue undelivered requests. No automatic failover is assumed." vertex="1">
+                    <mxGeometry height="50" width="1270" x="25" y="613" as="geometry"/>
+                </mxCell>
+                <mxCell id="backup0" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#18344f;fontSize=14;" value="&lt;b&gt;Backup:&lt;/b&gt; Encrypted backups of organization records and hosted personal agents sit on independent storage outside the organization server. Restore is manual; no standby server runs. Routine personal backups remain outside the MVP." vertex="1">
+                    <mxGeometry height="62" width="1270" x="25" y="665" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="3 · Backup policy" id="tab3">
+        <mxGraphModel dx="1320" dy="1055" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="800" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=none;strokeColor=none;fontSize=22;" value="&lt;b&gt;3.10   /   Backup policy&lt;/b&gt;     ·     Draft" vertex="1">
+                    <mxGeometry height="38" width="1270" x="25" y="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="context" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=none;strokeColor=none;fontSize=16;" value="Agreed 17 December 2026: automated encrypted backups with manual restore, including hosted personal agents. No standby server or automatic failover." vertex="1">
+                    <mxGeometry height="38" width="1280" x="20" y="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="h_l0" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#dbeaf8;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;What to back up&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="42" width="350" x="25" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="h_l1" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#dbeaf8;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;Back up&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="42" width="155" x="375" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="l0a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Directory, memberships and permissions" vertex="1">
+                    <mxGeometry height="44" width="350" x="25" y="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="l0b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Yes" vertex="1">
+                    <mxGeometry height="44" width="155" x="375" y="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="l1a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Organization files and projects" vertex="1">
+                    <mxGeometry height="44" width="350" x="25" y="196" as="geometry"/>
+                </mxCell>
+                <mxCell id="l1b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Yes" vertex="1">
+                    <mxGeometry height="44" width="155" x="375" y="196" as="geometry"/>
+                </mxCell>
+                <mxCell id="l2a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Tasks, assignments and coordination history" vertex="1">
+                    <mxGeometry height="44" width="350" x="25" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="l2b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Yes" vertex="1">
+                    <mxGeometry height="44" width="155" x="375" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="l3a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Skill registries and contribution history" vertex="1">
+                    <mxGeometry height="44" width="350" x="25" y="284" as="geometry"/>
+                </mxCell>
+                <mxCell id="l3b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Yes" vertex="1">
+                    <mxGeometry height="44" width="155" x="375" y="284" as="geometry"/>
+                </mxCell>
+                <mxCell id="l4a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Organization agents and their schedules" vertex="1">
+                    <mxGeometry height="44" width="350" x="25" y="328" as="geometry"/>
+                </mxCell>
+                <mxCell id="l4b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Yes" vertex="1">
+                    <mxGeometry height="44" width="155" x="375" y="328" as="geometry"/>
+                </mxCell>
+                <mxCell id="l5a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="System configuration and deployment settings" vertex="1">
+                    <mxGeometry height="44" width="350" x="25" y="372" as="geometry"/>
+                </mxCell>
+                <mxCell id="l5b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Yes" vertex="1">
+                    <mxGeometry height="44" width="155" x="375" y="372" as="geometry"/>
+                </mxCell>
+                <mxCell id="l6a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Personal agents hosted by the organization" vertex="1">
+                    <mxGeometry height="44" width="350" x="25" y="416" as="geometry"/>
+                </mxCell>
+                <mxCell id="l6b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Yes" vertex="1">
+                    <mxGeometry height="44" width="155" x="375" y="416" as="geometry"/>
+                </mxCell>
+                <mxCell id="l7a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Members’ independently hosted or local agents" vertex="1">
+                    <mxGeometry height="44" width="350" x="25" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="l7b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="No" vertex="1">
+                    <mxGeometry height="44" width="155" x="375" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="h_r0" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#dbeaf8;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;Setting&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="42" width="230" x="555" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="h_r1" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#dbeaf8;strokeColor=#ffffff;fontSize=14;" value="&lt;b&gt;Suggested starting point&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="42" width="510" x="785" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="r0a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Frequency" vertex="1">
+                    <mxGeometry height="44" width="230" x="555" y="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="r0b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Every 6 hours" vertex="1">
+                    <mxGeometry height="44" width="510" x="785" y="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="r1a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Retention" vertex="1">
+                    <mxGeometry height="44" width="230" x="555" y="196" as="geometry"/>
+                </mxCell>
+                <mxCell id="r1b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="7 days of six-hourly, 30 daily, 12 monthly" vertex="1">
+                    <mxGeometry height="44" width="510" x="785" y="196" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Location" vertex="1">
+                    <mxGeometry height="44" width="230" x="555" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Separate storage outside the organization server; off-site copy" vertex="1">
+                    <mxGeometry height="44" width="510" x="785" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="r3a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Protection" vertex="1">
+                    <mxGeometry height="44" width="230" x="555" y="284" as="geometry"/>
+                </mxCell>
+                <mxCell id="r3b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Encrypted; one copy protected from deletion by the production server" vertex="1">
+                    <mxGeometry height="44" width="510" x="785" y="284" as="geometry"/>
+                </mxCell>
+                <mxCell id="r4a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Verification" vertex="1">
+                    <mxGeometry height="44" width="230" x="555" y="328" as="geometry"/>
+                </mxCell>
+                <mxCell id="r4b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Automatic integrity checks; quarterly restore exercises" vertex="1">
+                    <mxGeometry height="44" width="510" x="785" y="328" as="geometry"/>
+                </mxCell>
+                <mxCell id="r5a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Maximum tolerable data loss" vertex="1">
+                    <mxGeometry height="44" width="230" x="555" y="372" as="geometry"/>
+                </mxCell>
+                <mxCell id="r5b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="6 hours" vertex="1">
+                    <mxGeometry height="44" width="510" x="785" y="372" as="geometry"/>
+                </mxCell>
+                <mxCell id="r6a" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="Target recovery time" vertex="1">
+                    <mxGeometry height="44" width="230" x="555" y="416" as="geometry"/>
+                </mxCell>
+                <mxCell id="r6b" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fontColor=#18344f;fillColor=#f1f6fa;strokeColor=#ffffff;fontSize=14;" value="24 hours" vertex="1">
+                    <mxGeometry height="44" width="510" x="785" y="416" as="geometry"/>
+                </mxCell>
+                <mxCell id="restore" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f4f8fb;strokeColor=#90a8bf;fontColor=#18344f;fontSize=15;align=left;spacingLeft=16;spacingTop=12;" value="&lt;b&gt;Restore after permanent server loss&lt;/b&gt;&lt;br&gt;1. Prepare a replacement server.&lt;br&gt;2. Install the matching Constella version and dependencies.&lt;br&gt;3. Restore the latest consistent, verified backup.&lt;br&gt;4. Verify memberships, permissions and revocations against changes made since the backup.&lt;br&gt;5. Verify files, tasks, skills and organization agents.&lt;br&gt;6. Reconnect services and agents without duplicate scheduled runs.&lt;br&gt;7. Resume normal operation.&lt;br&gt;&lt;br&gt;&lt;b&gt;Step 4 is critical:&lt;/b&gt; a restore must not reinstate a member removed after the backup was taken." vertex="1">
+                    <mxGeometry height="214" width="1270" x="25" y="524" as="geometry"/>
+                </mxCell>
+                <mxCell id="foot" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#18344f;fontSize=14;" value="Starting settings stay proposals until Stage 8 confirms schedules and commands; the backup mechanism is a Stage 4 design detail." vertex="1">
+                    <mxGeometry height="32" width="1270" x="25" y="752" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

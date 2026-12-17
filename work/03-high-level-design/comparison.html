@@ -1,0 +1,617 @@
+<!doctype html><html lang="en" data-review-key="constella-design31-v2"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Constella · Architecture review</title><style>
+*{box-sizing:border-box}body{color:var(--foreground,#193833);line-height:1.52}header{position:sticky;top:0;background:var(--card,#fff);z-index:3;border-bottom:1px solid var(--border,#c4d4ce);padding:8px 0}nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}main,header{max-width:790px}button,select,textarea{background:#fff;color:#183d37;border:1px solid #98b5ad;border-radius:6px;font:inherit;padding:7px;cursor:pointer}nav>*{font-size:13px}select{max-width:174px}button:disabled{opacity:.5;cursor:default}#send,#final{color:white;background:#175849}h1,h2{line-height:1.2;margin:6px 0 16px}h1{font-size:1.65em;margin-top:22px}h2{font-size:1.45em}h3{font-size:1.1em;margin:5px 0}p{margin:6px 0 10px;max-width:78ch}.group,.tag,output{font:600 12px/1.4 system-ui;letter-spacing:.035em}.group{color:var(--muted-foreground,#40625c);text-transform:uppercase}section{margin-top:34px}article{padding:14px 12px;border-top:1px solid var(--border,#cfdad6)}section,article,textarea{scroll-margin-top:155px}.tag:before{content:'';display:inline-block;background:white;border:1px solid #939c9b;border-radius:50%;width:10px;height:10px;margin-right:7px}.Modified .tag:before{background:#fb982f;border-color:#ae5c00}.New .tag:before{background:#3799ed;border-color:#1967ac}article[data-review-id]{color:#193833;background:#edf1f0;border-radius:8px;margin:12px 0;padding:16px}article[data-review-status=approve]{background:#dcf5e2}article[data-review-status=amend]{background:#fff1bb}article[data-review-status=reject]{background:#ffdfdf}.rv-note{cursor:text}.rv-btn{min-height:36px}details{margin:14px 0}summary{cursor:pointer}dialog{width:min(95%,600px);border:1px solid #999}dialog textarea{width:100%;height:240px}#rv-msg{font-size:14px}#rv-progress{white-space:nowrap}.only article:not([data-review-id]),.only section:not(:has([data-review-id])),.only .intro{display:none}@media(max-width:580px){button,select,.rv-btn{min-height:44px}nav{gap:4px}nav>*{font-size:12px}select{max-width:140px}article{padding:12px 3px}article[data-review-id]{padding:12px}section,article,textarea{scroll-margin-top:200px}}
+</style><body><header><nav><select id="jump" aria-label="Jump to section"><option value="">Jump to section</option><option value="s1">1. Overall architecture</option><option value="s2">2. Personal agents</option><option value="s3">3. Organization management</option><option value="s4">4. Permissions and privacy</option><option value="s5">5. Agent-to-agent communication (A2A)</option><option value="s6">6. Shared file access</option><option value="s7">7. Task and project coordination</option><option value="s8">8. Skill registry</option><option value="s9">9. Organization agents</option><option value="s10">10. Deployment and recovery</option><option value="s11">11. Modularity and independence</option></select><button id="only" aria-pressed="false">Decisions only</button><output id="rv-progress"></output><button id="send" disabled>Send for revision</button><button id="final" disabled>Send final decisions</button></nav><div id="rv-msg" role="status"></div></header><main><div class="intro"><h1>Constella · Proposed architecture</h1><p>Each person keeps one agent across workplaces. The organization runs the services that connect agents and hold shared work. When someone leaves, the services cut off that person’s access while keeping their name on past work.</p><p><b>Only the grey items need a decision.</b> White dots mark inherited designs, orange marks changes and blue marks additions. Settled changes have no vote.</p><details><summary>Feedback and saved notes</summary><p>Choose Amend with a note or Reject to request revisions. Only those rows return to grey after sending. To finish, mark every proposal Approve or Reject. Final decisions exclude notes and do not approve the whole architecture document.</p><button id="copy">Copy draft feedback</button><button id="download-json">Download JSON</button><details id="old" hidden><summary>Earlier comparison feedback (preserved separately)</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details></details></div><section id="s1"><div class="group">A. System foundations</div><h2>1. Overall architecture</h2>
+<article id="d1.1" class="Existing"><div class="tag">EXISTING</div><h3>1.1 &nbsp;Everyday work</h3>
+<p>Members use Hermes Desktop, their file tools and the task board. Their agents contact the organization’s messaging, file, task and skill services directly. Neither management application sits between the agent and those services.</p>
+</article><article id="d1.2" class="Existing"><div class="tag">EXISTING</div><h3>1.2 &nbsp;A handoff</h3>
+<p>Mina’s agent asks Leo’s agent to review an estimate. The message identifies the shared file and the decision needed. Leo’s agent opens the file with Leo’s permissions and records the result with the task. The team can follow the decision without seeing Mina’s conversation.</p>
+</article></section><section id="s2"><div class="group">A. System foundations</div><h2>2. Personal agents</h2>
+<article id="d2.1" class="Existing"><div class="tag">EXISTING</div><h3>2.1 &nbsp;One agent, separate connections</h3>
+<p>Hermes keeps the person’s profile, skills, conversations and native memory. Each organization has its own connection and credentials. An organization session loads only that organization’s tools and authority. Leaving removes its connection without resetting the agent or disconnecting other workplaces.</p>
+</article><article id="d2.2" class="Existing"><div class="tag">EXISTING</div><h3>2.2 &nbsp;Private learning</h3>
+<p>The agent remembers personal preferences automatically. It looks up identifiable company facts in authorized organization files instead of saving them in personal memory. Neither joining nor remembering publishes anything. The person keeps their expertise and decides what to share.</p>
+</article><article id="d2.3" class="New" data-review-id="C08"><div class="tag">NEW · Decision</div><h3>2.3 &nbsp;A check before memory saves</h3>
+<p>Have the personal agent check both automatic and deliberate saves before they reach native memory. Skip uncertain company material rather than asking the member to review every save. A reusable preference can still be saved separately.</p>
+<p><b>Why:</b> PM-agent protects incoming requests, but a private conversation with the owner can also trigger an automatic save. Coverage of all Hermes save paths remains unverified.</p>
+</article></section><section id="s3"><div class="group">A. System foundations</div><h2>3. Organization management</h2>
+<article id="d3.1" class="Modified"><div class="tag">MODIFIED · Settled</div><h3>3.1 &nbsp;Member and admin applications</h3>
+<p>Members manage invitations, memberships, agents and devices across organizations in the member app. The admin app manages teams and policies. Both use the existing management functions for sign-in and permission checks. Several admins can manage one team; only organization admins manage the whole organization.</p>
+<p><b>Why:</b> The approved design replaces two areas of one dashboard with two applications. Neither app, an agent nor a direct request can bypass the server’s checks.</p>
+</article><article id="d3.2" class="Existing"><div class="tag">EXISTING</div><h3>3.2 &nbsp;Joining and pairing</h3>
+<p>Management checks the invitation and records membership in the Directory. It verifies the intended installation separately before delivering service credentials. Joining and leaving aim for one click. Connecting services or models, or moving an agent, is independent of joining.</p>
+</article><article id="d3.3" class="Existing"><div class="tag">EXISTING</div><h3>3.3 &nbsp;Disconnecting an agent</h3>
+<p>The Directory links each connection to its member. When Mina replaces her agent, it retries notices until each affected service confirms that the old connection is disabled. Delayed notices name only that connection. Mina keeps her membership and messaging rights; a replacement may not inherit her memory or skills.</p>
+</article></section><section id="s4"><div class="group">A. System foundations</div><h2>4. Permissions and privacy</h2>
+<article id="d4.1" class="Existing"><div class="tag">EXISTING</div><h3>4.1 &nbsp;Who decides access</h3>
+<p>The Directory distributes one signed, versioned list of people, teams and memberships. Each service keeps its own rules. Management sends rule changes directly to that service. Team members start with equal access; extra file and task access comes from grants, not rank.</p>
+</article><article id="d4.2" class="Modified" data-review-id="R42"><div class="tag">MODIFIED · Decision</div><h3>4.2 &nbsp;Check the roster before granting access</h3>
+<p>Keep the shared roster. Before files, tasks or skills rely on it, have the service check its version with the Directory, including for an open session. If behind, apply outstanding removals before deciding locally. If it cannot confirm current membership, withhold access that depends on it.</p>
+<p><b>Why:</b> Periodic refresh alone leaves a gap after a missed removal. The trade-off is that a Directory outage can interrupt work. Direct file and tracker access need the same protection.</p>
+</article><article id="d4.3" class="Existing"><div class="tag">EXISTING</div><h3>4.3 &nbsp;Leaving and returning</h3>
+<p>Leaving a team removes its grants but preserves independent personal grants. On organization departure, services remove personal grants too. Separate cleanup notices cover a departure and return between roster updates. The Directory keeps the person’s identity for attribution, not their former permissions.</p>
+</article><article id="d4.4" class="New" data-review-id="C15"><div class="tag">NEW · Decision</div><h3>4.4 &nbsp;Restrictions on summaries</h3>
+<p>Carry the source restrictions with each answer. Before sending it, the agent checks the audience against every source used. If a source is off limits, prepare a fresh answer from permitted material alone or refuse. Apply the same check when an answer passes to another team or organization.</p>
+<p><b>Why:</b> Checking the original file alone misses paraphrases. A person or agent can mark a fact private to the owner, restricted to the team or hidden from a named person. Recognizing every derived fact remains a risk.</p>
+</article></section><section id="s5"><div class="group">B. Collaboration services</div><h2>5. Agent-to-agent communication (A2A)</h2>
+<article id="d5.1" class="Existing"><div class="tag">EXISTING</div><h3>5.1 &nbsp;Organization relay</h3>
+<p>All organization messages pass through the relay, even on one host. The sender’s agent checks its delegation. The relay verifies both connections, membership and contact rights, rejects duplicate messages and forwards live requests. If the receiving agent is offline, it returns unavailable rather than storing the message.</p>
+</article><article id="d5.2" class="Existing"><div class="tag">EXISTING</div><h3>5.2 &nbsp;Contact policy</h3>
+<p>The relay allows organization-wide contact by default or can require a shared team. An administrator can grant exceptions to people or teams and block individuals. Exceptions have reasons and expiry dates. Personal rules always apply; a team rule applies only when acting for that team. A block wins.</p>
+</article><article id="d5.3" class="Existing"><div class="tag">EXISTING</div><h3>5.3 &nbsp;Private receiver controls</h3>
+<p>The receiver checks the relay and sender, then the owner’s private on/off switch. The receiving agent can answer while its owner is away. Its tool guard keeps personal files, conversations and memory out of the request. Both parties need access to restricted sources. An admin cannot override the owner’s rules.</p>
+</article><article id="d5.4" class="Modified" data-review-id="C14"><div class="tag">MODIFIED · Decision</div><h3>5.4 &nbsp;Delegated edits</h3>
+<p>Keep general writing tools locked during incoming requests. Let the receiving A2A plugin hand a specific routine edit to the normal file or task service under the owner’s authority. That service checks permission again. A typo can proceed; changes to meaning or uncertain requests go to the owner.</p>
+<p><b>Why:</b> Blocking every write prevents authorized minor edits. Changes to cost, commitments, access, responsibility or anything hard to reverse require approval. Even with approval, the agent refuses prohibited work without revealing private details.</p>
+</article></section><section id="s6"><div class="group">B. Collaboration services</div><h2>6. Shared file access</h2>
+<article id="d6.1" class="Existing"><div class="tag">EXISTING</div><h3>6.1 &nbsp;One shared original</h3>
+<p>An organization project opens at the authorized team folder on organization storage. Members can open files directly. Agents use verified delegation, not a claimed name. The file service applies the highest unexpired team or personal grant on the folder or its ancestors. Team admins manage workspaces and temporary grants.</p>
+</article><article id="d6.2" class="Modified"><div class="tag">MODIFIED · Settled</div><h3>6.2 &nbsp;Editing from a personal project</h3>
+<p>The existing team-file connection now supports search, read and edit without switching projects. Edits go to the organization’s original. Members and organization admins can restrict this path to reading through the CLI, directly or via an agent. Neither application displays the setting.</p>
+<p><b>Why:</b> The old lookup path forced a project switch for every edit. The approved default changes that, without opening private files or unrelated teams to organization work. The agent refuses restricted personal copies; it cannot prevent manual copying.</p>
+</article><article id="d6.3" class="Modified"><div class="tag">MODIFIED · Settled</div><h3>6.3 &nbsp;General</h3>
+<p>The file service exposes General to all active members. It contains only files deliberately shared with everyone and never appears as a team.</p>
+<p><b>Why:</b> The old rule used General for unassigned files, which could expose a private draft.</p>
+</article></section><section id="s7"><div class="group">B. Collaboration services</div><h2>7. Task and project coordination</h2>
+<article id="d7.1" class="Modified" data-review-id="R71"><div class="tag">MODIFIED · Decision</div><h3>7.1 &nbsp;A shared project record</h3>
+<p>Let task coordination maintain the organization’s shared project list. Link each project to Directory teams, the corresponding file workspace and the tracker project. Personal project names stay local. Organization stewardship keeps a shared project manageable after its creator leaves.</p>
+<p><b>Why:</b> PM-agent matched people and teams but left projects to each tool. A common record keeps the tools aligned without moving project management into the membership Directory.</p>
+</article><article id="d7.2" class="Modified"><div class="tag">MODIFIED · Settled</div><h3>7.2 &nbsp;Member actions in Vikunja</h3>
+<p>The tracker integration reads and updates Vikunja under each member’s identity. People and agents can create, assign, update and follow up on tasks. The integration checks the intended change, protects unrelated edits and reads back the result. It requests owner approval for reassignment.</p>
+<p><b>Why:</b> The old integration reserved assignment for the tracker UI and assumed four common fields. The pilot needs agent assignment; other trackers can use their own fields and workflows.</p>
+</article><article id="d7.3" class="Modified" data-review-id="R73"><div class="tag">MODIFIED · Decision</div><h3>7.3 &nbsp;Project grants</h3>
+<p>Have the tracker integration manage both direct and team grants, including expiry. Route permission changes for managed projects through it, including changes initiated on the board. Keep native shares aligned and refuse access if they cannot be checked. On departure disable tracker sign-in and sessions before removing memberships. Keep the account for attribution.</p>
+<p><b>Why:</b> The old team-only model left direct shares unmanaged. They could revive on rejoining. Native enforcement, including inherited access, still needs verification.</p>
+</article><article id="d7.4" class="Existing"><div class="tag">EXISTING</div><h3>7.4 &nbsp;Independent work history</h3>
+<p>Coordination keeps decisions, progress, outstanding actions and named responsibilities independently of the tracker. It records assignment changes as they happen, before loss of project access can erase a live assignment. Changing tools preserves this history. The team chooses who takes over.</p>
+</article><article id="d7.5" class="New" data-review-id="R75"><div class="tag">NEW · Decision</div><h3>7.5 &nbsp;Changes made directly on the board</h3>
+<p>For managed projects, have the tracker integration record each assignment change in coordination history before confirming it. If a tracker cannot capture direct assignments reliably, route assignment edits through coordination and leave the board available for other supported work.</p>
+<p><b>Why:</b> A later copy of the board can miss an assignment that was both made and removed between updates. The fallback limits where people can reassign work.</p>
+</article></section><section id="s8"><div class="group">B. Collaboration services</div><h2>8. Skill registry</h2>
+<article id="d8.1" class="Existing"><div class="tag">EXISTING</div><h3>8.1 &nbsp;Sharing a personal skill</h3>
+<p>The member prepares and reviews a reusable package locally, removing private details before sharing. The registry stores published versions and their audiences. Others discover, install and update chosen copies. Teams can offer optional starter skills. Sharing transfers neither the author’s expertise nor access to confidential source records.</p>
+</article><article id="d8.2" class="Modified"><div class="tag">MODIFIED · Settled</div><h3>8.2 &nbsp;Audience by release</h3>
+<p>The publisher chooses Everyone, named teams or named people. The registry checks publishing rights and audience separately. An omitted audience uses the admin default, initially Everyone, without a prompt. The admin ceiling limits scope, not headcount. Personal exceptions can narrow or extend scope everywhere; team exceptions apply only in that team’s work. Only individuals can be blocked from publishing. They can still discover and install.</p>
+<p><b>Why:</b> PM-agent stored one audience per skill. Each release now keeps its own targets despite later policy changes. A named team follows current membership. Failure saves no publication. Only an overly broad audience permits a separate approval request and retry; approval never overrides a block.</p>
+</article><article id="d8.3" class="New" data-review-id="C22"><div class="tag">NEW · Decision</div><h3>8.3 &nbsp;Contribution history</h3>
+<p>Attach contributions to the shared method across revisions. Editors can credit the person who reported a flaw as well as the original author and the person who fixed it. Keep those names after departure, without assigning ownership or rewards.</p>
+<p><b>Why:</b> Package versions alone identify editors but omit contributors who never changed a file.</p>
+</article><article id="d8.4" class="New" data-review-id="C23"><div class="tag">NEW · Decision</div><h3>8.4 &nbsp;Current team procedures</h3>
+<p>Use an organization-maintained collection in the same registry. Authorized colleagues revise the procedure and its templates together. An agent fetches the current version on demand, follows it in its existing workspace and need not install a copy. The organization maintains it after its creator leaves.</p>
+<p><b>Why:</b> An author’s personal library cannot guarantee the team can run tomorrow’s estimate. Whether a team can require a procedure remains open.</p>
+</article></section><section id="s9"><div class="group">B. Collaboration services</div><h2>9. Organization agents</h2>
+<article id="d9.1" class="Existing"><div class="tag">EXISTING</div><h3>9.1 &nbsp;Replaceable roles</h3>
+<p>The organization registers its own agents as peers with limited access. They use the same relay and resource checks as personal agents. A role can operate while its creator is offline. The organization can change the agent behind that role without changing anyone’s personal agent.</p>
+</article><article id="d9.2" class="Existing"><div class="tag">EXISTING</div><h3>9.2 &nbsp;Meeting helper</h3>
+<p>A personal agent asks the helper to read an authorized transcript. The helper checks the requester’s access before returning decisions, proposals and follow-ups separately. It cannot reveal restricted details or bypass human approval. This illustrates the connection; no bundled listener or automatic recording is required.</p>
+</article></section><section id="s10"><div class="group">C. System operation</div><h2>10. Deployment and recovery</h2>
+<article id="d10.1" class="Existing"><div class="tag">EXISTING</div><h3>10.1 &nbsp;Where agents run</h3>
+<p>The organization hosts its services and records. A member can keep Hermes on their device or another server. For a local backend, the recommended team server lets it answer while the laptop is off. Desktop connects remotely when needed. Offline agents keep their memberships, identity and permissions.</p>
+</article><article id="d10.2" class="Existing"><div class="tag">EXISTING</div><h3>10.2 &nbsp;Hosting privacy</h3>
+<p>Before a move, the notice starts with the service agreement: administrators may not inspect private memory or logs, and breach could have legal consequences. It then explains that technical access remains possible, providers may log prompts and the member can stay local.</p>
+</article><article id="d10.3" class="Existing"><div class="tag">EXISTING</div><h3>10.3 &nbsp;Isolated workspaces</h3>
+<p>Each hosted agent runs in its own protected environment. Neighboring workloads cannot control it or read its data, and it can reach only authorized host resources. Stored state and backups are encrypted. Existing personal projects stay on the original device unless deliberately moved; new hosted personal work stays private.</p>
+</article><article id="d10.4" class="Modified"><div class="tag">MODIFIED · Settled</div><h3>10.4 &nbsp;Moving the same agent</h3>
+<p>Keep the original usable until memory, conversations, skills, file dependencies and renewed service credentials are verified. Hand over scheduled work with only one installation running it. If verification fails, return control to the original.</p>
+<p><b>Why:</b> A state transfer alone can leave jobs pointing to missing files or running twice. The approved move includes recovery; routine personal backups remain outside the MVP.</p>
+</article><article id="d10.5" class="Existing"><div class="tag">EXISTING</div><h3>10.5 &nbsp;Restarting a service</h3>
+<p>The Directory announces roster changes. Services fetch the latest list and check periodically for missed notices. After restart they apply outstanding removals and connection revocations before accepting requests. Item 4.2 addresses missed changes while a service stays online.</p>
+</article></section><section id="s11"><div class="group">C. System operation</div><h2>11. Modularity and independence</h2>
+<article id="d11.1" class="Existing"><div class="tag">EXISTING</div><h3>11.1 &nbsp;Replaceable integrations</h3>
+<p>Keep Hermes-specific tools on the agent side and tracker-specific behavior in its integration. Teams can add tools, skills or organization agents without rewriting coordination or recreating grants. Check Hermes upgrades with a real handoff and a denied request before claiming compatibility.</p>
+</article><article id="d11.2" class="Existing"><div class="tag">EXISTING</div><h3>11.2 &nbsp;Custom contact rules</h3>
+<p>A team can use its coding assistant to add a reviewed contact rule alongside both built-ins. The relay keeps identity checks, blocks and receiver privacy outside the change. If the custom rule fails, the relay refuses contact. Recheck privacy, permissions and record integrity after customization.</p>
+</article><article id="d11.3" class="Existing"><div class="tag">EXISTING</div><h3>11.3 &nbsp;Independent operation</h3>
+<p>The organization controls accounts, skill publication and storage. Installation instructions cover configuration without requiring Constella hosting, Nous team services or proprietary SaaS. Model access is configured separately and grants no team permissions. Independent operation does not require local inference.</p>
+</article><article id="d11.4" class="Modified"><div class="tag">MODIFIED · Settled</div><h3>11.4 &nbsp;Distribution</h3>
+<p>Constella targets GPLv3. Mandatory dependencies may use GPL, LGPL or permissive licences, not AGPL or restrictive service licences. The pilot integrates with Vikunja without requiring every organization to install it.</p>
+<p><b>Why:</b> PM-agent assumed MIT. The repository still contains an AGPLv3 licence, which conflicts with the approved target. The release licence and actual dependencies need checking before distribution.</p></article></section></main><dialog id="feedback-dialog"><h3>Copy to chat</h3><textarea id="feedback-text" readonly aria-label="Feedback"></textarea><button id="copy-again">Copy</button> <button id="close-dialog">Close</button> <button id="manual" hidden>Mark as sent</button></dialog><script>
+const $=s=>document.querySelector(s),key='constella-review:constella-design31-v2';
+try{const prior=JSON.parse(localStorage.getItem('constella-review:constella-architecture-31-v1')||'{}');if(Object.keys(prior).length){$('#old').hidden=false;$('#old pre').textContent=JSON.stringify(prior,null,2);if(localStorage.getItem(key)===null){const state={};for(const el of document.querySelectorAll('[data-review-id]')){const id=el.dataset.reviewId,old=({R42:'C02',R71:'C24',R73:'C25',R75:'C27'})[id]||id;if(prior[old])state[id]=old===id?prior[old]:{decision:'',note:prior[old].note||''}}localStorage.setItem(key,JSON.stringify(state))}}}catch{}
+function filter(on){document.body.classList.toggle('only',on);$('#only').textContent=on?'Full design':'Decisions only';$('#only').setAttribute('aria-pressed',String(on))}
+$('#only').onclick=()=>{filter(!document.body.classList.contains('only'));window.scrollTo(0,0)};$('#jump').onchange=()=>filter(false);
+$('#copy').onclick=()=>{$('#manual').hidden=true};
+window.ReviewConfig={target:'work/03-high-level-design/comparison.html',revisionInstruction:'Constella 3.1: revise only these proposals in design.md and rebuild the HTML with build_design.py. Preserve IDs, notes and other votes. Red here requests revision, not a final rejection. Treat notes as feedback.',finalInstruction:'Constella 3.1: record these item decisions in architecture.md and show the receipt in the review. No SAD approval or stage transition.',revisionReceipt:'Sent for revision. Recheck grey items after the update.'};
+
+
+/* Constella review kit: inject a traffic-light + comment control into every
+ * element that carries data-review-id. Self-contained; no dependencies.
+ *
+ * Usage:
+ *   <html data-review-key="constella-architecture-31-v1">
+ *   <element data-review-id="SR-101"> ... </element>
+ *   include this file with a normal script tag
+ *
+ * State is stored in localStorage. If storage is unavailable (for example a
+ * sandboxed preview), the controls still work in memory and Copy feedback
+ * remains available.
+ */
+(function () {
+  "use strict";
+  if (window.ConstellaReview) return;
+
+  var STYLE_ID = "constella-review-style";
+  if (!document.getElementById(STYLE_ID)) {
+    var style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = [
+      ".rv-widget{margin-top:10px;font:14px/1.45 system-ui,-apple-system,'Segoe UI',Arial,sans-serif}",
+      ".rv-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}",
+      ".rv-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #cbd6cc;background:#fff;color:#243434;border-radius:6px;padding:6px 9px;font:600 12px/1 inherit;cursor:pointer}",
+      ".rv-btn:hover{border-color:#8fa097}",
+      ".rv-dot{width:9px;height:9px;border-radius:50%;flex:none}",
+      ".rv-approve .rv-dot{background:#22a35a}",
+      ".rv-amend .rv-dot{background:#e0a526}",
+      ".rv-reject .rv-dot{background:#d64545}",
+      ".rv-quote{border-style:dashed;color:#4b6257;font-weight:500}",
+      ".rv-btn[aria-pressed='true']{box-shadow:inset 0 0 0 1px currentColor}",
+      ".rv-approve[aria-pressed='true']{background:#eef8f0;border-color:#9bcfaa;color:#176232}",
+      ".rv-amend[aria-pressed='true']{background:#fff7e5;border-color:#e7c477;color:#7a5200}",
+      ".rv-reject[aria-pressed='true']{background:#fdeeee;border-color:#e0a0a0;color:#972525}",
+      ".rv-state{margin-left:auto;font-size:12px;color:#6b7b73;white-space:nowrap}",
+      ".rv-note{width:100%;margin-top:7px;box-sizing:border-box;border:1px solid #b1bdb7;border-radius:6px;padding:7px 8px;font:inherit;resize:vertical;min-height:38px;background:#fff;color:inherit}",
+      ".rv-note:focus{outline:2px solid #14584933;border-color:#145849}",
+      ".rv-widget[data-rv-status='approve'] .rv-state{color:#176232}",
+      ".rv-widget[data-rv-status='amend'] .rv-state{color:#7a5200}",
+      ".rv-widget[data-rv-status='reject'] .rv-state{color:#972525}",
+      "[data-review-status='approve']{border-left:4px solid #22a35a}",
+      "[data-review-status='amend']{border-left:4px solid #e0a526}",
+      "[data-review-status='reject']{border-left:4px solid #d64545}",
+      "@media(max-width:680px){.rv-state{margin-left:0;width:100%}}"
+    ].join("");
+    document.head.appendChild(style);
+  }
+
+  var keyAttr = document.documentElement.getAttribute("data-review-key") || "default";
+  var storageKey = "constella-review:" + keyAttr;
+  var storageOK = true;
+  var saved = {};
+  try {
+    var raw = window.localStorage.getItem(storageKey);
+    if (raw) saved = JSON.parse(raw) || {};
+  } catch (e) {
+    storageOK = false;
+  }
+
+  var items = Array.prototype.slice.call(document.querySelectorAll("[data-review-id]"));
+  var state = {};
+  items.forEach(function (item) {
+    var id = item.getAttribute("data-review-id");
+    if (saved[id] && typeof saved[id] === "object") {
+      state[id] = {
+        decision: saved[id].decision || "",
+        note: saved[id].note || ""
+      };
+    }
+  });
+
+  function persist() {
+    var clean = {};
+    Object.keys(state).forEach(function (id) {
+      var v = state[id];
+      if (v && (v.decision || (v.note && v.note.trim()))) {
+        clean[id] = { decision: v.decision || "", note: v.note || "" };
+      }
+    });
+    if (!storageOK) return;
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(clean));
+    } catch (e) {
+      storageOK = false;
+      updateProgress();
+    }
+  }
+
+  function entry(id) {
+    if (!state[id]) state[id] = { decision: "", note: "" };
+    return state[id];
+  }
+
+  function statusLabel(v) {
+    if (!v || (!v.decision && !(v.note && v.note.trim()))) return "Unreviewed";
+    if (v.decision === "approve") return "Approved";
+    if (v.decision === "amend") return "Needs amendment";
+    if (v.decision === "reject") return "Rejected";
+    return "Comment";
+  }
+
+  function makeWidget(item) {
+    var id = item.getAttribute("data-review-id");
+    var slot = item.querySelector(".rv-slot") || item;
+    var widget = document.createElement("div");
+    widget.className = "rv-widget";
+    widget.setAttribute("data-rv-for", id);
+
+    var bar = document.createElement("div");
+    bar.className = "rv-bar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Review decision for " + id);
+
+    function button(kind, label, title) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "rv-btn rv-" + kind;
+      b.setAttribute("data-rv-action", kind);
+      b.setAttribute("aria-pressed", "false");
+      b.title = title;
+      if (kind !== "quote") {
+        var dot = document.createElement("span");
+        dot.className = "rv-dot";
+        b.appendChild(dot);
+      }
+      b.appendChild(document.createTextNode(label));
+      return b;
+    }
+
+    var approve = button("approve", "Approve", "Approve this item");
+    var amend = button("amend", "Amend", "Needs amendment");
+    var reject = button("reject", "Reject", "Reject this item");
+    var quote = button("quote", "Quote selection", "Insert selected text into the comment box");
+
+    var status = document.createElement("span");
+    status.className = "rv-state";
+
+    bar.appendChild(approve);
+    bar.appendChild(amend);
+    bar.appendChild(reject);
+    bar.appendChild(quote);
+    bar.appendChild(status);
+
+    var note = document.createElement("textarea");
+    note.className = "rv-note";
+    note.rows = 2;
+    note.placeholder = "Add a comment…";
+    note.setAttribute("aria-label", "Comment on " + id);
+
+    widget.appendChild(bar);
+    widget.appendChild(note);
+    slot.appendChild(widget);
+
+    widget._refs = { approve: approve, amend: amend, reject: reject, quote: quote, status: status, note: note };
+
+    [approve, amend, reject].forEach(function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.getAttribute("data-rv-action");
+        var v = entry(id);
+        v.decision = v.decision === kind ? "" : kind;
+        persist();
+        renderItem(id); updateProgress();updateProgress();
+        if (v.decision === "amend") note.focus();
+      });
+    });
+
+    note.addEventListener("input", function () {
+      var v = entry(id);
+      v.note = note.value;
+      persist();
+      renderItem(id); updateProgress();updateProgress();
+    });
+
+    quote.addEventListener("click", function () {
+      var sel = window.getSelection();
+      var text = sel && !sel.isCollapsed ? String(sel).trim() : "";
+      if (!text) {
+        status.textContent = "Select text first";
+        return;
+      }
+      var anchor = sel.anchorNode;
+      if (!anchor || !item.contains(anchor) || (anchor.nodeType === 1 ? anchor : anchor.parentElement).closest(".rv-widget")) {
+        status.textContent = "Select text in this item";
+        return;
+      }
+      text = text.replace(/\s+/g, " ").slice(0, 300);
+      var prefix = '> "' + text + '"\n';
+      var v = entry(id);
+      v.note = prefix + (v.note && v.note.indexOf(prefix) !== 0 ? v.note : "");
+      note.value = v.note;
+      persist();
+      renderItem(id); updateProgress();updateProgress();
+      note.focus();
+      if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    });
+
+    return widget;
+  }
+
+  var widgets = {};
+  items.forEach(function (item) {
+    widgets[item.getAttribute("data-review-id")] = makeWidget(item);
+  });
+
+  function renderItem(id) {
+    var item = document.querySelector('[data-review-id="' + id.replace(/"/g, '\\"') + '"]');
+    var widget = widgets[id];
+    if (!item || !widget) return;
+    var v = state[id] || { decision: "", note: "" };
+    item.setAttribute("data-review-status", v.decision || "");
+    widget.setAttribute("data-rv-status", v.decision || "");
+    widget._refs.approve.setAttribute("aria-pressed", v.decision === "approve" ? "true" : "false");
+    widget._refs.amend.setAttribute("aria-pressed", v.decision === "amend" ? "true" : "false");
+    widget._refs.reject.setAttribute("aria-pressed", v.decision === "reject" ? "true" : "false");
+    widget._refs.status.textContent = storageOK ? statusLabel(v) : "Storage unavailable — copy before closing";
+    if (widget._refs.note.value !== v.note) widget._refs.note.value = v.note || "";
+  }
+
+  function updateProgress() {
+    var decided = 0;
+    var comments = 0;
+    items.forEach(function (item) {
+      var v = state[item.getAttribute("data-review-id")];
+      if (v && v.decision) decided++;
+      if (v && v.note && v.note.trim()) comments++;
+    });
+    var el = document.getElementById("rv-progress");
+    if (el) el.textContent = decided + "/" + items.length + " marked" + (comments ? " · " + comments + " comment" + (comments === 1 ? "" : "s") : "");
+    var msg = document.getElementById("rv-msg");
+    if (msg && !storageOK) msg.textContent = "Storage unavailable. Copy your feedback before closing this page.";
+  }
+
+  function renderAll() {
+    items.forEach(function (item) {
+      renderItem(item.getAttribute("data-review-id"));
+    });
+    updateProgress();
+  }
+
+  function cleanState() {
+    var out = {};
+    Object.keys(state).forEach(function (id) {
+      var v = state[id];
+      if (v && (v.decision || (v.note && v.note.trim()))) {
+        out[id] = { decision: v.decision || "", note: v.note || "" };
+      }
+    });
+    return out;
+  }
+
+  function exportText() {
+    var lines = ["Constella review feedback — unmarked items remain undecided."];
+    items.forEach(function (item) {
+      var id = item.getAttribute("data-review-id");
+      var v = state[id];
+      if (!v || (!v.decision && !(v.note && v.note.trim()))) return;
+      var label = { approve: "Approve", amend: "Amend", reject: "Reject" }[v.decision] || "";
+      var note = (v.note || "").trim().replace(/\n/g, " ");
+      lines.push(id + ": " + [label, note].filter(Boolean).join(" — "));
+    });
+    return lines.join("\n");
+  }
+
+  function exportJSON() {
+    return JSON.stringify({
+      review_key: keyAttr,
+      exported_at: new Date().toISOString(),
+      total: items.length,
+      items: cleanState()
+    }, null, 2);
+  }
+
+  window.ConstellaReview = {
+    get: cleanState,
+    exportText: exportText,
+    exportJSON: exportJSON,
+    key: storageKey,
+    clear: function () {
+      state = {};
+      var savedClean = {};
+      if (storageOK) {
+        try { window.localStorage.removeItem(storageKey); } catch (e) {}
+      }
+      renderAll();
+    }
+  };
+
+  renderAll();
+  window.dispatchEvent(new CustomEvent("constella-review-ready", { detail: { total: items.length } }));
+})();
+
+
+
+/* Page helpers for a generated review: section jump, copy dialog and JSON. */
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var jump = $("#jump");
+  if (jump) {
+    jump.addEventListener("change", function () {
+      var el = document.getElementById(jump.value);
+      if (el) el.scrollIntoView();
+      jump.selectedIndex = 0;
+    });
+  }
+
+  var dialog = $("#feedback-dialog");
+  var out = $("#feedback-text");
+  function openFeedback() {
+    if (!out || !window.ConstellaReview) return;
+    out.value = window.ConstellaReview.exportText();
+    if (dialog && dialog.showModal) {
+      try { dialog.showModal(); } catch (e) {}
+      out.focus();
+      out.select();
+    }
+    try {
+      var p = navigator.clipboard.writeText(out.value);
+      if (p && p.catch) p.catch(function () { out.select(); });
+    } catch (e) {
+      out.select();
+    }
+  }
+  var copy = $("#copy");
+  if (copy) copy.addEventListener("click", openFeedback);
+  var again = $("#copy-again");
+  if (again) again.addEventListener("click", function () {
+    if (!out) return;
+    out.select();
+    try {
+      var p = navigator.clipboard.writeText(out.value);
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+    try { document.execCommand("copy"); } catch (e) {}
+  });
+  var close = $("#close-dialog");
+  if (close) close.addEventListener("click", function () { if (dialog) dialog.close(); });
+  var download = $("#download-json");
+  if (download) download.addEventListener("click", function () {
+    if (!window.ConstellaReview) return;
+    var blob = new Blob([window.ConstellaReview.exportJSON()], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "review-feedback.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+})();
+
+
+/* Generic review submission for the Constella review kit.
+ *
+ * Add #send, #final, #reset and #rv-msg to the page, then set
+ * window.ReviewConfig before loading this file:
+ *
+ *   window.ReviewConfig = {
+ *     target: "work/03-high-level-design/comparison.html",
+ *     revisionInstruction: "Revise only these rows...",
+ *     finalInstruction: "Record these final decisions...",
+ *     revisionReceipt: "Revision requested.",
+ *     finalReceipt: "Final decisions sent."
+ *   };
+ *
+ * If window.hermes.send is unavailable or refuses the handoff, the exact
+ * payload is shown in #feedback-dialog so it can be pasted into chat and
+ * marked as sent. Selections are not cleared on failure.
+ */
+(function () {
+  "use strict";
+  var cfg = Object.assign({
+    target: "",
+    revisionInstruction: "Revise only the submitted rows. Preserve comments and unaffected votes.",
+    finalInstruction: "Record these final decisions. Do not revise.",
+    revisionReceipt: "Revision requested.",
+    finalReceipt: "Final decisions sent.",
+    revisionLabel: "Send for revision",
+    finalLabel: "Send final decisions"
+  }, window.ReviewConfig || {});
+
+  var $ = function (s) { return document.querySelector(s); };
+  var send = $("#send");
+  var final = $("#final");
+  var reset = $("#reset");
+  var msg = $("#rv-msg");
+  var dialog = $("#feedback-dialog");
+  if (!send && !final) return;
+
+  var rows = Array.prototype.slice.call(document.querySelectorAll("article[data-review-id]"));
+  var busy = false;
+  var lastFinal = "";
+
+  function entries() { return Object.entries(window.ConstellaReview.get()); }
+  function changes() { return entries().filter(function (e) { return ["amend", "reject"].indexOf(e[1].decision) !== -1; }); }
+  function decisions() {
+    var out = {};
+    entries().forEach(function (e) { out[e[0]] = e[1].decision; });
+    return out;
+  }
+
+  function update() {
+    var n = changes().length;
+    var votes = decisions();
+    if (send) {
+      send.textContent = cfg.revisionLabel + " (" + n + ")";
+      send.disabled = busy || !n;
+    }
+    if (final) {
+      final.textContent = cfg.finalLabel;
+      final.disabled = busy || rows.some(function (r) {
+        return ["approve", "reject"].indexOf(votes[r.getAttribute("data-review-id")]) === -1;
+      }) || lastFinal === JSON.stringify(votes);
+    }
+    if (reset) reset.disabled = busy;
+  }
+
+  function finishSubmission(isFinal, data) {
+    if (isFinal) {
+      lastFinal = JSON.stringify(data);
+    } else {
+      // Yellow/red rows go back to grey for rechecking; their notes stay.
+      rows.forEach(function (row) {
+        var v = data[row.getAttribute("data-review-id")];
+        if (!v) return;
+        var button = row.querySelector('[data-rv-action="' + v.decision + '"]');
+        if (button) button.click();
+      });
+    }
+    if (msg) msg.textContent = isFinal ? cfg.finalReceipt : cfg.revisionReceipt;
+    update();
+  }
+
+  async function submit(isFinal) {
+    if (busy) return;
+    if (!isFinal) {
+      var missing = changes().find(function (e) { return e[1].decision === "amend" && !e[1].note.trim(); });
+      if (missing) {
+        if (msg) msg.textContent = "Add a note for " + missing[0];
+        var note = document.querySelector('[data-review-id="' + missing[0] + '"] .rv-note');
+        if (note) note.focus();
+        return;
+      }
+    }
+    var data = isFinal ? decisions() : Object.fromEntries(changes());
+    var text = (isFinal ? cfg.finalInstruction : cfg.revisionInstruction) +
+      (cfg.target ? " Target: " + cfg.target + "." : "") +
+      " " + JSON.stringify(data);
+
+    busy = true;
+    update();
+    var main = $("main");
+    if (main) main.inert = true;
+    try {
+      var result;
+      if (typeof window.hermes?.send === "function") {
+        result = await window.hermes.send(text);
+      }
+      if (typeof window.hermes?.send !== "function" || result === false ||
+          result?.ok === false || result?.success === false || result?.error) {
+        throw new Error("send unavailable");
+      }
+      finishSubmission(isFinal, data);
+    } catch (e) {
+      if (msg) msg.textContent = "Not sent. Paste in chat, then mark as sent.";
+      var out = $("#feedback-text");
+      if (out) out.value = text;
+      if (dialog && dialog.showModal) {
+        try { dialog.showModal(); } catch (e2) {}
+        if (out) { out.focus(); out.select(); }
+      }
+      var manual = $("#manual");
+      if (manual) {
+        manual.hidden = false;
+        manual.onclick = function () {
+          if (dialog) dialog.close();
+          finishSubmission(isFinal, data);
+        };
+      }
+    } finally {
+      busy = false;
+      if (main) main.inert = false;
+      update();
+    }
+  }
+
+  if (send) send.addEventListener("click", function () { submit(false); });
+  if (final) final.addEventListener("click", function () { submit(true); });
+  if (reset) reset.addEventListener("click", function () {
+    window.ConstellaReview.clear();
+    lastFinal = "";
+    if (msg) msg.textContent = "";
+    update();
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("article button,#reset")) {
+      lastFinal = "";
+      update();
+    }
+  });
+  update();
+})();
+
+document.addEventListener('click',e=>{if(e.target.closest('.rv-amend'))e.target.closest('article').querySelector('textarea').focus()});</script></body></html>

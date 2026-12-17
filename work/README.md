@@ -8,7 +8,7 @@
 
 **2026-12-16 · Stage 2 complete.** Jason approved the [Team MVP specification](../specs/spec.md) as a whole. It establishes 100 functional and non-functional requirements and 38 acceptance scenarios under GPLv3.
 
-**2026-12-16 · Stage 3 active.** Jason approved the [five-step high-level design plan](03-high-level-design/README.md). Develop the working architecture document throughout the review. Publish system responsibilities and boundaries in [docs/architecture.md](../docs/architecture.md) only after whole-document approval.
+**2026-12-16 · Stage 3 active.** Follow the [11-section architecture review](03-high-level-design/README.md). Review one complete editable diagram and its numbered changes at a time, starting with [Section 1 — Overall architecture](03-high-level-design/01-overall-architecture.drawio). On confirmation, update the working SAD and provisional overview. Wait for authorization to advance. After all sections, reconcile the views, scenarios and coverage for integrated review. Publish system responsibilities and boundaries in [docs/architecture.md](../docs/architecture.md) only after whole-document approval.
 
 ## What to bring forward and when
 

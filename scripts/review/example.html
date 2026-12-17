@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en" data-review-key="constella-review-example-v1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constella · review example</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#243434;background:#fffefa;font:15px/1.55 'Segoe UI',Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#f1f5ef;border-bottom:1px solid #cbd6cc}
+nav,main{max-width:1040px;margin:auto;padding:0 4%}
+nav{display:flex;align-items:center;gap:10px;padding-block:9px;flex-wrap:wrap}
+nav h1{font:600 15px/1.2 'Segoe UI',Arial,sans-serif;margin:0 8px 0 0;white-space:nowrap}
+select,button,textarea{font:inherit;border:1px solid #b1bdb7;border-radius:6px;padding:7px 9px;background:#fff;color:inherit;min-width:0}
+select{max-width:30%}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+#copy{background:#fff;color:#145849;border:1px solid #abc2bc}
+#send{background:#145849;color:#fff;border:0}
+#final{background:#243434;color:#fff;border:0}
+#reset{background:#fff;color:#7a2b2b;border:1px solid #d8b5b5}
+output{font:600 13px/1.2 ui-monospace,Consolas,monospace;color:#246154;white-space:nowrap}
+#rv-msg{font-size:12px;color:#8a4a00}
+main{padding-bottom:90px}
+.intro{padding:18px 0 6px}
+.intro p{margin:4px 0;color:#4b5c55}
+h2{font:normal 24px/1.2 Georgia,serif;color:#155549;margin:30px 0 4px;scroll-margin-top:76px}
+article.item{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr);gap:26px;border-top:1px solid #d5dad4;padding:17px 14px;border-left:4px solid transparent;scroll-margin-top:145px;background:#eff1f1;border-radius:8px;margin-block:10px}
+article.fixed{background:#fff;border:1px solid #cad6d2;border-radius:8px;padding:14px;margin-block:10px}
+article.item[data-review-status=approve]{background:#dcf5e2;border-left-color:#218348}
+article.item[data-review-status=amend]{background:#fff1b8;border-left-color:#b78b00}
+article.item[data-review-status=reject]{background:#ffdfdf;border-left-color:#cc4040}
+h3{margin:3px 0 5px;font-size:16px;line-height:1.35}
+h3 small{color:#246154;font:600 13px/1 ui-monospace,Consolas,monospace;margin-right:7px}
+article p{margin:4px 0}
+.src{font-size:12px;color:#51645c;overflow-wrap:anywhere}
+dialog{border:0;border-radius:10px;width:min(92%,620px);padding:16px}
+dialog::backdrop{background:#112e2c77}
+dialog h3{margin:0 0 8px;font-size:16px}
+dialog textarea{width:100%;height:260px;font:13px/1.45 ui-monospace,Consolas,monospace}
+.dialog-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.dialog-actions button{background:#145849;color:#fff;border:0}
+.dialog-actions button.ghost{background:#e7ede8;color:#243434}
+#rv-msg:not(:empty){order:5;width:100%}
+@media(max-width:760px){
+  article.item{grid-template-columns:1fr;gap:2px}
+  select{max-width:100%}
+  nav h1{display:none}
+  #jump{max-width:48%}
+  button,.rv-widget button{min-height:44px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<h1>Constella · review example</h1>
+<button hidden id="reset">Reset</button>
+<select aria-label="Jump to section" id="jump"><option value="">Jump to section</option><option value="area1">Membership and access</option></select>
+<output id="rv-progress">0/3 decided</output>
+<span id="rv-msg"></span>
+<button id="copy">Copy feedback</button>
+<button id="send" disabled>Send for revision</button>
+<button id="final" disabled>Send final decisions</button>
+</nav>
+</header>
+<main>
+<section class="intro"><h2>Membership and access</h2><p>A small example for the reusable review toolkit. It is not a project decision.</p><p>Use 1/2/3 or the buttons to mark each row. Select text and press Quote selection to anchor a comment. Send for revision submits only yellow and red rows; Send final decisions is enabled once every row is green or red.</p><details><summary>Sources and limits</summary>This page is generated from scripts/review/example.json. The live Stage 3 review remains at work/03-high-level-design/comparison.html.</details></section>
+<h2 id="area1">Membership and access</h2><article class="item" data-review-id="C01"><div class="item-body"><h3><small>C01 · RETAIN</small> One membership record</h3><p><b>Proposed:</b> Keep membership records in the Directory. Let the file service decide whether a member can edit a particular file.</p><p><b>Why:</b> Replacing Mina&#x27;s agent should not change her membership or give her extra file access.</p><p class="src">SR-306 · SR-312</p></div><div class="rv-slot"></div></article><article class="item" data-review-id="C02"><div class="item-body"><h3><small>C02 · CHANGE</small> Checks after someone leaves</h3><p><b>Proposed:</b> Check current membership before granting access instead of relying on periodic updates alone.</p><p><b>Why:</b> If the file service misses a removal, its last list could still show Mina as a team member.</p><p class="src">SR-414 · AS-13</p></div><div class="rv-slot"></div></article><article class="item" data-review-id="C03"><div class="item-body"><h3><small>C03 · ADD</small> A check for returning members</h3><p><b>Proposed:</b> Include a review scenario where Mina leaves and rejoins between two updates.</p><p><b>Why:</b> Her name appears on both lists, but her old permissions must not return automatically.</p><p class="src">SR-310 · AS-26</p></div><div class="rv-slot"></div></article><article class="fixed"><div class="item-body"><h3><small>C04 · REMOVE</small> One dashboard</h3><p><b>MVP constraint:</b> Use distinct member and admin applications; neither can bypass permission checks.</p><p class="src">SR-801 · SR-802</p></div></article>
+</main>
+<dialog id="feedback-dialog">
+<h3>Review feedback</h3>
+<textarea id="feedback-text" readonly aria-label="Review feedback"></textarea>
+<div class="dialog-actions">
+<button type="button" id="download-json">Download JSON</button>
+<button type="button" class="ghost" id="close-dialog">Close</button>
+<button type="button" class="ghost" id="manual" hidden>Mark as sent</button>
+<button type="button" id="copy-again">Copy</button>
+</div>
+</dialog>
+<script>
+
+/* Constella review kit: inject a traffic-light + comment control into every
+ * element that carries data-review-id. Self-contained; no dependencies.
+ *
+ * Usage:
+ *   <html data-review-key="constella-architecture-31-v1">
+ *   <element data-review-id="SR-101"> ... </element>
+ *   include this file with a normal script tag
+ *
+ * State is stored in localStorage. If storage is unavailable (for example a
+ * sandboxed preview), the controls still work in memory and Copy feedback
+ * remains available.
+ */
+(function () {
+  "use strict";
+  if (window.ConstellaReview) return;
+
+  var STYLE_ID = "constella-review-style";
+  if (!document.getElementById(STYLE_ID)) {
+    var style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = [
+      ".rv-widget{margin-top:10px;font:14px/1.45 system-ui,-apple-system,'Segoe UI',Arial,sans-serif}",
+      ".rv-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}",
+      ".rv-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #cbd6cc;background:#fff;color:#243434;border-radius:6px;padding:6px 9px;font:600 12px/1 inherit;cursor:pointer}",
+      ".rv-btn:hover{border-color:#8fa097}",
+      ".rv-dot{width:9px;height:9px;border-radius:50%;flex:none}",
+      ".rv-approve .rv-dot{background:#22a35a}",
+      ".rv-amend .rv-dot{background:#e0a526}",
+      ".rv-reject .rv-dot{background:#d64545}",
+      ".rv-quote{border-style:dashed;color:#4b6257;font-weight:500}",
+      ".rv-btn[aria-pressed='true']{box-shadow:inset 0 0 0 1px currentColor}",
+      ".rv-approve[aria-pressed='true']{background:#eef8f0;border-color:#9bcfaa;color:#176232}",
+      ".rv-amend[aria-pressed='true']{background:#fff7e5;border-color:#e7c477;color:#7a5200}",
+      ".rv-reject[aria-pressed='true']{background:#fdeeee;border-color:#e0a0a0;color:#972525}",
+      ".rv-state{margin-left:auto;font-size:12px;color:#6b7b73;white-space:nowrap}",
+      ".rv-note{width:100%;margin-top:7px;box-sizing:border-box;border:1px solid #b1bdb7;border-radius:6px;padding:7px 8px;font:inherit;resize:vertical;min-height:38px;background:#fff;color:inherit}",
+      ".rv-note:focus{outline:2px solid #14584933;border-color:#145849}",
+      ".rv-widget[data-rv-status='approve'] .rv-state{color:#176232}",
+      ".rv-widget[data-rv-status='amend'] .rv-state{color:#7a5200}",
+      ".rv-widget[data-rv-status='reject'] .rv-state{color:#972525}",
+      "[data-review-status='approve']{border-left:4px solid #22a35a}",
+      "[data-review-status='amend']{border-left:4px solid #e0a526}",
+      "[data-review-status='reject']{border-left:4px solid #d64545}",
+      "@media(max-width:680px){.rv-state{margin-left:0;width:100%}}"
+    ].join("");
+    document.head.appendChild(style);
+  }
+
+  var keyAttr = document.documentElement.getAttribute("data-review-key") || "default";
+  var storageKey = "constella-review:" + keyAttr;
+  var storageOK = true;
+  var saved = {};
+  try {
+    var raw = window.localStorage.getItem(storageKey);
+    if (raw) saved = JSON.parse(raw) || {};
+  } catch (e) {
+    storageOK = false;
+  }
+
+  var items = Array.prototype.slice.call(document.querySelectorAll("[data-review-id]"));
+  var state = {};
+  items.forEach(function (item) {
+    var id = item.getAttribute("data-review-id");
+    if (saved[id] && typeof saved[id] === "object") {
+      state[id] = {
+        decision: saved[id].decision || "",
+        note: saved[id].note || ""
+      };
+    }
+  });
+
+  function persist() {
+    var clean = {};
+    Object.keys(state).forEach(function (id) {
+      var v = state[id];
+      if (v && (v.decision || (v.note && v.note.trim()))) {
+        clean[id] = { decision: v.decision || "", note: v.note || "" };
+      }
+    });
+    if (!storageOK) return;
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(clean));
+    } catch (e) {
+      storageOK = false;
+      updateProgress();
+    }
+  }
+
+  function entry(id) {
+    if (!state[id]) state[id] = { decision: "", note: "" };
+    return state[id];
+  }
+
+  function statusLabel(v) {
+    if (!v || (!v.decision && !(v.note && v.note.trim()))) return "Unreviewed";
+    if (v.decision === "approve") return "Approved";
+    if (v.decision === "amend") return "Needs amendment";
+    if (v.decision === "reject") return "Rejected";
+    return "Comment";
+  }
+
+  function makeWidget(item) {
+    var id = item.getAttribute("data-review-id");
+    var slot = item.querySelector(".rv-slot") || item;
+    var widget = document.createElement("div");
+    widget.className = "rv-widget";
+    widget.setAttribute("data-rv-for", id);
+
+    var bar = document.createElement("div");
+    bar.className = "rv-bar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Review decision for " + id);
+
+    function button(kind, label, title) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "rv-btn rv-" + kind;
+      b.setAttribute("data-rv-action", kind);
+      b.setAttribute("aria-pressed", "false");
+      b.title = title;
+      if (kind !== "quote") {
+        var dot = document.createElement("span");
+        dot.className = "rv-dot";
+        b.appendChild(dot);
+      }
+      b.appendChild(document.createTextNode(label));
+      return b;
+    }
+
+    var approve = button("approve", "Approve", "Approve this item");
+    var amend = button("amend", "Amend", "Needs amendment");
+    var reject = button("reject", "Reject", "Reject this item");
+    var quote = button("quote", "Quote selection", "Insert selected text into the comment box");
+
+    var status = document.createElement("span");
+    status.className = "rv-state";
+
+    bar.appendChild(approve);
+    bar.appendChild(amend);
+    bar.appendChild(reject);
+    bar.appendChild(quote);
+    bar.appendChild(status);
+
+    var note = document.createElement("textarea");
+    note.className = "rv-note";
+    note.rows = 2;
+    note.placeholder = "Add a comment…";
+    note.setAttribute("aria-label", "Comment on " + id);
+
+    widget.appendChild(bar);
+    widget.appendChild(note);
+    slot.appendChild(widget);
+
+    widget._refs = { approve: approve, amend: amend, reject: reject, quote: quote, status: status, note: note };
+
+    [approve, amend, reject].forEach(function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.getAttribute("data-rv-action");
+        var v = entry(id);
+        v.decision = v.decision === kind ? "" : kind;
+        persist();
+        renderItem(id);updateProgress();
+        if (v.decision === "amend") note.focus();
+      });
+    });
+
+    note.addEventListener("input", function () {
+      var v = entry(id);
+      v.note = note.value;
+      persist();
+      renderItem(id);updateProgress();
+    });
+
+    quote.addEventListener("click", function () {
+      var sel = window.getSelection();
+      var text = sel && !sel.isCollapsed ? String(sel).trim() : "";
+      if (!text) {
+        status.textContent = "Select text first";
+        return;
+      }
+      var anchor = sel.anchorNode;
+      if (!anchor || !item.contains(anchor) || (anchor.nodeType === 1 ? anchor : anchor.parentElement).closest(".rv-widget")) {
+        status.textContent = "Select text in this item";
+        return;
+      }
+      text = text.replace(/\s+/g, " ").slice(0, 300);
+      var prefix = '> "' + text + '"\n';
+      var v = entry(id);
+      v.note = prefix + (v.note && v.note.indexOf(prefix) !== 0 ? v.note : "");
+      note.value = v.note;
+      persist();
+      renderItem(id);updateProgress();
+      note.focus();
+      if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    });
+
+    return widget;
+  }
+
+  var widgets = {};
+  items.forEach(function (item) {
+    widgets[item.getAttribute("data-review-id")] = makeWidget(item);
+  });
+
+  function renderItem(id) {
+    var item = document.querySelector('[data-review-id="' + id.replace(/"/g, '\\"') + '"]');
+    var widget = widgets[id];
+    if (!item || !widget) return;
+    var v = state[id] || { decision: "", note: "" };
+    item.setAttribute("data-review-status", v.decision || "");
+    widget.setAttribute("data-rv-status", v.decision || "");
+    widget._refs.approve.setAttribute("aria-pressed", v.decision === "approve" ? "true" : "false");
+    widget._refs.amend.setAttribute("aria-pressed", v.decision === "amend" ? "true" : "false");
+    widget._refs.reject.setAttribute("aria-pressed", v.decision === "reject" ? "true" : "false");
+    widget._refs.status.textContent = storageOK ? statusLabel(v) : "Storage unavailable — copy before closing";
+    if (widget._refs.note.value !== v.note) widget._refs.note.value = v.note || "";
+  }
+
+  function updateProgress() {
+    var decided = 0;
+    var comments = 0;
+    items.forEach(function (item) {
+      var v = state[item.getAttribute("data-review-id")];
+      if (v && v.decision) decided++;
+      if (v && v.note && v.note.trim()) comments++;
+    });
+    var el = document.getElementById("rv-progress");
+    if (el) el.textContent = decided + "/" + items.length + " decided" + (comments ? " · " + comments + " comment" + (comments === 1 ? "" : "s") : "");
+    var msg = document.getElementById("rv-msg");
+    if (msg && !storageOK) msg.textContent = "Storage unavailable. Copy your feedback before closing this page.";
+  }
+
+  function renderAll() {
+    items.forEach(function (item) {
+      renderItem(item.getAttribute("data-review-id"));
+    });
+    updateProgress();
+  }
+
+  function cleanState() {
+    var out = {};
+    Object.keys(state).forEach(function (id) {
+      var v = state[id];
+      if (v && (v.decision || (v.note && v.note.trim()))) {
+        out[id] = { decision: v.decision || "", note: v.note || "" };
+      }
+    });
+    return out;
+  }
+
+  function exportText() {
+    var lines = ["Constella review feedback — unmarked items remain undecided."];
+    items.forEach(function (item) {
+      var id = item.getAttribute("data-review-id");
+      var v = state[id];
+      if (!v || (!v.decision && !(v.note && v.note.trim()))) return;
+      var label = { approve: "Approve", amend: "Amend", reject: "Reject" }[v.decision] || "";
+      var note = (v.note || "").trim().replace(/\n/g, " ");
+      lines.push(id + ": " + [label, note].filter(Boolean).join(" — "));
+    });
+    return lines.join("\n");
+  }
+
+  function exportJSON() {
+    return JSON.stringify({
+      review_key: keyAttr,
+      exported_at: new Date().toISOString(),
+      total: items.length,
+      items: cleanState()
+    }, null, 2);
+  }
+
+  window.ConstellaReview = {
+    get: cleanState,
+    exportText: exportText,
+    exportJSON: exportJSON,
+    key: storageKey,
+    clear: function () {
+      state = {};
+      var savedClean = {};
+      if (storageOK) {
+        try { window.localStorage.removeItem(storageKey); } catch (e) {}
+      }
+      renderAll();
+    }
+  };
+
+  renderAll();
+  window.dispatchEvent(new CustomEvent("constella-review-ready", { detail: { total: items.length } }));
+})();
+
+
+</script>
+<script>
+/* Page helpers for a generated review: section jump, copy dialog and JSON. */
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var jump = $("#jump");
+  if (jump) {
+    jump.addEventListener("change", function () {
+      var el = document.getElementById(jump.value);
+      if (el) el.scrollIntoView();
+      jump.selectedIndex = 0;
+    });
+  }
+
+  var dialog = $("#feedback-dialog");
+  var out = $("#feedback-text");
+  function openFeedback() {
+    if (!out || !window.ConstellaReview) return;
+    out.value = window.ConstellaReview.exportText();
+    if (dialog && dialog.showModal) {
+      try { dialog.showModal(); } catch (e) {}
+      out.focus();
+      out.select();
+    }
+    try {
+      var p = navigator.clipboard.writeText(out.value);
+      if (p && p.catch) p.catch(function () { out.select(); });
+    } catch (e) {
+      out.select();
+    }
+  }
+  var copy = $("#copy");
+  if (copy) copy.addEventListener("click", openFeedback);
+  var again = $("#copy-again");
+  if (again) again.addEventListener("click", function () {
+    if (!out) return;
+    out.select();
+    try {
+      var p = navigator.clipboard.writeText(out.value);
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+    try { document.execCommand("copy"); } catch (e) {}
+  });
+  var close = $("#close-dialog");
+  if (close) close.addEventListener("click", function () { if (dialog) dialog.close(); });
+  var download = $("#download-json");
+  if (download) download.addEventListener("click", function () {
+    if (!window.ConstellaReview) return;
+    var blob = new Blob([window.ConstellaReview.exportJSON()], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "review-feedback.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+})();
+
+</script>
+<script>
+window.ReviewConfig = {
+  "target": "scripts/review/example.html",
+  "revisionInstruction": "Demo only. Revise only the submitted rows in scripts/review/example.html. Preserve comments and unaffected votes.",
+  "finalInstruction": "Demo only. Record these final example decisions. Do not revise.",
+  "revisionReceipt": "Revision requested.",
+  "finalReceipt": "Final decisions sent.",
+  "revisionLabel": "Send for revision",
+  "finalLabel": "Send final decisions"
+};
+</script>
+<script>
+/* Generic review submission for the Constella review kit.
+ *
+ * Add #send, #final, #reset and #rv-msg to the page, then set
+ * window.ReviewConfig before loading this file:
+ *
+ *   window.ReviewConfig = {
+ *     target: "work/03-high-level-design/comparison.html",
+ *     revisionInstruction: "Revise only these rows...",
+ *     finalInstruction: "Record these final decisions...",
+ *     revisionReceipt: "Revision requested.",
+ *     finalReceipt: "Final decisions sent."
+ *   };
+ *
+ * If window.hermes.send is unavailable or refuses the handoff, the exact
+ * payload is shown in #feedback-dialog so it can be pasted into chat and
+ * marked as sent. Selections are not cleared on failure.
+ */
+(function () {
+  "use strict";
+  var cfg = Object.assign({
+    target: "",
+    revisionInstruction: "Revise only the submitted rows. Preserve comments and unaffected votes.",
+    finalInstruction: "Record these final decisions. Do not revise.",
+    revisionReceipt: "Revision requested.",
+    finalReceipt: "Final decisions sent.",
+    revisionLabel: "Send for revision",
+    finalLabel: "Send final decisions"
+  }, window.ReviewConfig || {});
+
+  var $ = function (s) { return document.querySelector(s); };
+  var send = $("#send");
+  var final = $("#final");
+  var reset = $("#reset");
+  var msg = $("#rv-msg");
+  var dialog = $("#feedback-dialog");
+  if (!send && !final) return;
+
+  var rows = Array.prototype.slice.call(document.querySelectorAll("article[data-review-id]"));
+  var busy = false;
+  var lastFinal = "";
+
+  function entries() { return Object.entries(window.ConstellaReview.get()); }
+  function changes() { return entries().filter(function (e) { return ["amend", "reject"].indexOf(e[1].decision) !== -1; }); }
+  function decisions() {
+    var out = {};
+    entries().forEach(function (e) { out[e[0]] = e[1].decision; });
+    return out;
+  }
+
+  function update() {
+    var n = changes().length;
+    var votes = decisions();
+    if (send) {
+      send.textContent = cfg.revisionLabel + " (" + n + ")";
+      send.disabled = busy || !n;
+    }
+    if (final) {
+      final.textContent = cfg.finalLabel;
+      final.disabled = busy || rows.some(function (r) {
+        return ["approve", "reject"].indexOf(votes[r.getAttribute("data-review-id")]) === -1;
+      }) || lastFinal === JSON.stringify(votes);
+    }
+    if (reset) reset.disabled = busy;
+  }
+
+  function finishSubmission(isFinal, data) {
+    if (isFinal) {
+      lastFinal = JSON.stringify(data);
+    } else {
+      // Yellow/red rows go back to grey for rechecking; their notes stay.
+      rows.forEach(function (row) {
+        var v = data[row.getAttribute("data-review-id")];
+        if (!v) return;
+        var button = row.querySelector('[data-rv-action="' + v.decision + '"]');
+        if (button) button.click();
+      });
+    }
+    if (msg) msg.textContent = isFinal ? cfg.finalReceipt : cfg.revisionReceipt;
+    update();
+  }
+
+  async function submit(isFinal) {
+    if (busy) return;
+    if (!isFinal) {
+      var missing = changes().find(function (e) { return e[1].decision === "amend" && !e[1].note.trim(); });
+      if (missing) {
+        if (msg) msg.textContent = "Add a note for " + missing[0];
+        var note = document.querySelector('[data-review-id="' + missing[0] + '"] .rv-note');
+        if (note) note.focus();
+        return;
+      }
+    }
+    var data = isFinal ? decisions() : Object.fromEntries(changes());
+    var text = (isFinal ? cfg.finalInstruction : cfg.revisionInstruction) +
+      (cfg.target ? " Target: " + cfg.target + "." : "") +
+      " " + JSON.stringify(data);
+
+    busy = true;
+    update();
+    var main = $("main");
+    if (main) main.inert = true;
+    try {
+      var result;
+      if (typeof window.hermes?.send === "function") {
+        result = await window.hermes.send(text);
+      }
+      if (typeof window.hermes?.send !== "function" || result === false ||
+          result?.ok === false || result?.success === false || result?.error) {
+        throw new Error("send unavailable");
+      }
+      finishSubmission(isFinal, data);
+    } catch (e) {
+      if (msg) msg.textContent = "Not sent. Paste in chat, then mark as sent.";
+      var out = $("#feedback-text");
+      if (out) out.value = text;
+      if (dialog && dialog.showModal) {
+        try { dialog.showModal(); } catch (e2) {}
+        if (out) { out.focus(); out.select(); }
+      }
+      var manual = $("#manual");
+      if (manual) {
+        manual.hidden = false;
+        manual.onclick = function () {
+          if (dialog) dialog.close();
+          finishSubmission(isFinal, data);
+        };
+      }
+    } finally {
+      busy = false;
+      if (main) main.inert = false;
+      update();
+    }
+  }
+
+  if (send) send.addEventListener("click", function () { submit(false); });
+  if (final) final.addEventListener("click", function () { submit(true); });
+  if (reset) reset.addEventListener("click", function () {
+    window.ConstellaReview.clear();
+    lastFinal = "";
+    if (msg) msg.textContent = "";
+    update();
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("article button,#reset")) {
+      lastFinal = "";
+      update();
+    }
+  });
+  update();
+})();
+
+</script>
+</body>
+</html>
